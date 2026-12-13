@@ -27,6 +27,8 @@ CITATION_KEYS = frozenset(
 MACHINE_TYPES = ("lockstitch", "overlock", "flatlock", "other")
 PRESET_NAMES = ("complete", "typical", "poor")
 ROUNDING_MODES = ("exact", "hour", "day")
+HORIZONS_DAYS = (7, 14, 30)
+MAX_HORIZON_DAYS = max(HORIZONS_DAYS)
 NODE_KEYS = frozenset({"value", "source", "note", "refs"})
 _EXPERT = re.compile(r"^expert:\S+$")
 _CALIBRATED = re.compile(r"^calibrated:(\S+)$")
@@ -172,6 +174,17 @@ class SimConfig:
     targets: dict[str, Any]
     raw: dict = field(repr=False)  # full tree incl. sources, as loaded (after overrides)
     sources: dict[str, str] = field(repr=False)  # dotted path -> source
+    calibration_seed: Optional[int] = None  # from meta.calibration.seed, set by calibrate.py
+
+    def calibrated_paths(self) -> tuple[str, ...]:
+        """Parameters that must be calibrated before a run counts as calibrated."""
+        paths = [f"failure.modes.{k}.eta_hours" for k in self.failure.modes
+                 if f"failure.modes.{k}.eta_hours" in self.sources]
+        return tuple(paths) + ("minor_stops.lambda0_per_hour",)
+
+    @property
+    def is_calibrated(self) -> bool:
+        return all(self.sources.get(p, "").startswith("calibrated:") for p in self.calibrated_paths())
 
     def to_yaml(self) -> str:
         return yaml.safe_dump(self.raw, sort_keys=False, allow_unicode=True)
@@ -216,11 +229,14 @@ def _check_source_forms(sources: dict[str, str], values: dict, problems: list[st
             continue
         match = _CALIBRATED.match(source)
         if match:
-            target = match.group(1)
-            if target not in values:
-                problems.append(f"{path}: source {source!r} names unknown parameter {target!r}")
-            elif target == path:
-                problems.append(f"{path}: source {source!r} names itself")
+            targets = match.group(1).split("+")
+            if any(not t for t in targets):
+                problems.append(f"{path}: source {source!r} has an empty target")
+            for target in filter(None, targets):
+                if target not in values:
+                    problems.append(f"{path}: source {source!r} names unknown parameter {target!r}")
+                elif target == path:
+                    problems.append(f"{path}: source {source!r} names itself")
             continue
         problems.append(
             f"{path}: unknown source {source!r}; use a §9 citation key, expert:<id>, assumption, "
@@ -371,7 +387,7 @@ def _build(raw: dict, values: dict, sources: dict, problems: list[str]) -> Optio
         emitted_start=r.date_("calendar.emitted_start"),
         emitted_years=r.number("calendar.emitted_years", lo=1, integer=True),
         burn_in_years=r.number("calendar.burn_in_years", lo=0, integer=True),
-        tail_days=r.number("calendar.tail_days", lo=0, integer=True),
+        tail_days=r.number("calendar.tail_days", lo=MAX_HORIZON_DAYS - 1, integer=True),
         working_weekdays=tuple(weekdays or ()),
         shutdowns=tuple(shutdowns),
         shift_start=r.time_("calendar.shift_start"),
@@ -548,6 +564,11 @@ def _build(raw: dict, values: dict, sources: dict, problems: list[str]) -> Optio
             if not code:
                 problems.append(f"failure.modes.{m}.fault_code: no code for type {t!r}")
 
+    cal_meta = (raw.get("meta") or {}).get("calibration") or {}
+    calibration_seed = cal_meta.get("seed") if isinstance(cal_meta, Mapping) else None
+    if calibration_seed is not None and (isinstance(calibration_seed, bool) or not isinstance(calibration_seed, int)):
+        problems.append(f"meta.calibration.seed: expected an integer, got {calibration_seed!r}")
+
     if problems:
         return None
     return SimConfig(
@@ -555,7 +576,7 @@ def _build(raw: dict, values: dict, sources: dict, problems: list[str]) -> Optio
         calendar=calendar, fleet=fleet, failure=failure, repair=repair, pm=pm, minor_stops=minor,
         durations=durations, recording=recording,
         targets={p.removeprefix("calibration_targets."): v for p, v in values.items() if p.startswith("calibration_targets.")},
-        raw=raw, sources=sources,
+        raw=raw, sources=sources, calibration_seed=calibration_seed,
     )
 
 

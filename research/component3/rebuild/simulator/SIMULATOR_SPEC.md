@@ -185,7 +185,7 @@ used only for N2 analysis and simulator checks, never as a model feature.
 | Mean downtime per stop | 25–31 min | [SAHAL2019] |
 | Downtime % of operating time | 3–4.5% | [SAHAL2019] |
 | 7-day breakdown prevalence (true events) | 15–35% of machine-days | follows from rate; keeps the 7-day task non-trivial |
-| Machines with zero breakdowns in a year | small but > 0 | assumption |
+| Machines with zero breakdowns in a year | small but > 0 (report-only in v1, see §12) | assumption |
 | Fleet-level breakdowns / month for 300 machines | report only (compare with ~790/month across a fleet of unknown size in [HAEPRAKHON2012]) | [HAEPRAKHON2012] |
 | Calibration of truth | Monte Carlo check: among machine-days with p7_true in a bin, the realised 7-day breakdown frequency matches the bin mean | internal |
 
@@ -256,8 +256,9 @@ These settle points that §1–§8 leave open or get slightly wrong. Values intr
 
 ### Sources
 - Allowed `source` forms: a §9 citation key, `expert:<id>`, `assumption`, or
-  `calibrated:<param.path>`. The last names the target parameter the value was
-  calibrated to, so the target's own source carries the evidence.
+  `calibrated:<param.path>[+<param.path>...]`. The last names the target parameter(s)
+  the value was calibrated to, so the targets' own sources carry the evidence. Example:
+  `calibrated:calibration_targets.breakdowns_per_machine_month_point+calibration_targets.lockstitch_mode_shares`.
 - Every leaf of the config is a `{value, source, note?}` node, including dates, lists
   and preset values. A bare value is rejected.
 
@@ -368,3 +369,64 @@ These settle points that §1–§8 leave open or get slightly wrong. Values intr
 - Recorded rows keep the true event_id.
 - Truth is written as `true_risk.csv.gz` instead of parquet, which avoids a pyarrow
   dependency.
+
+### True risk
+- **Window.** p_h_true for machine i on date t starts at 00:00 of t and covers the days
+  t … t+h−1 (h days). In timestamp terms this is (t, t+h] with t = 00:00 of the date.
+  Phase 4 must use 00:00 landmarks with inclusive (t, t+h] labels, or truth and labels
+  will not line up.
+- **Computation.** From the state at the start of day t (before that day's PM), the
+  engine's own daily steps are replayed with no breakdowns: the realised (fixed) PM,
+  then ΔH from the same hazard function with that day's age and hours, then the day's
+  wear. p_h = 1 − exp(−ΣΔH).
+- **Exactness.** Given no breakdown, the state changes deterministically (minor stops
+  do not affect v). So p_h is exactly the engine's probability of at least one breakdown
+  in the window. It is not an approximation, and p7 ≤ p14 ≤ p30 holds by construction.
+- **Coverage.** Every machine on every emitted day, whatever its record window. The
+  file is identical under every preset and is never a model feature.
+- `tail_days` must be at least 29, or p30 cannot be computed for the last days.
+
+### Calibration
+- **Separate, frozen step.** `python -m simulator.calibrate` reads `config/v1.yaml`
+  (the inputs the expert edits) and writes `config/v1_calibrated.yaml`. Runs use the
+  calibrated file.
+  - Calibrated values get `source: calibrated:<target>[+<target>]`.
+  - The procedure settings and the values achieved go in `meta.calibration`.
+- **Calibration seed.** Fixed (900001), with a fleet 5× the configured size to reduce
+  noise. The CLI refuses a run seed equal to the calibration seed.
+- **η (hard target).**
+  - The six base modes are solved so that the fleet breakdown rate meets
+    `breakdowns_per_machine_month_point` and the lockstitch mode shares match
+    `lockstitch_mode_shares`, with OTHER dropped and the rest renormalised.
+  - Each update is η_m ← η_m·(observed/target)^(1/k_m), computed on expected counts
+    (Σ daily breakdown probabilities). The same random numbers are used in every
+    iteration.
+  - It stops when the fleet rate is within 0.5% and each share within 0.005, after at
+    most 25 iterations. If it does not converge, it fails and writes nothing.
+  - KNIFE and LOOPER_PLAY follow FEED through `eta_from`.
+- **λ0 (soft target).** Solved after η, in one exact step. The minor-stop rate is
+  linear in λ0 and the wear path does not depend on it, so
+  λ0 ← λ0·(all_stops_point − breakdown rate) / expected minor stops per machine-month.
+- **Target basis.** Targets taken from an expert or a logbook describe *recorded*
+  events, not true ones.
+  - When expert values arrive, calibration should target the recorded rate under the
+    preset matching that factory's record-keeping, not the true rate.
+  - `calibrate.py --target-basis true|recorded:<preset>`, default `true`. v1 implements
+    only `true`; `recorded:<preset>` is reserved and raises NotImplementedError.
+  - The v1 targets are assumptions applied to true events.
+
+### Calibration report and checks
+- Each run writes `calibration_report.md`. It is labelled SIMULATED, and marked
+  UNCALIBRATED if any η or λ0 is still an assumption.
+- A machine-month is the emitted days ÷ 30.4375 for each machine. Operating hours are
+  scheduled hours, because downtime is not subtracted.
+- **Zero-breakdown machine-years** ("small but > 0" in §8) are report-only. At 10–18
+  breakdowns per machine-year, P(0) ≈ e^−12 even for low-frailty machines, so the share
+  is effectively 0, and "small" is not defined. This is marked for the expert review.
+- **Truth calibration.**
+  - Statistical check: for each horizon, machine-days are binned by deciles of p_h. The
+    realised frequency of at least one true breakdown in the window must be within 4 SE
+    of the bin's mean p_h. Windows overlap, so a bin's effective size is n/h. The
+    overall mean of y must also be within 4 SE of the mean of p.
+  - Exact check: for windows that contain no breakdown, 1 − exp(−Σ realised daily
+    hazard) must equal p_true to about 1e-12.

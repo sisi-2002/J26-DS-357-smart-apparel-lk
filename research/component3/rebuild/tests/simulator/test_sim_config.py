@@ -72,6 +72,30 @@ def test_valid_source_forms_accepted(v1_raw, good):
     assert parse_config(v1_raw).sources["repair.rho_pm"] == good
 
 
+def test_multi_target_calibrated_source(v1_raw):
+    good = ("calibrated:calibration_targets.breakdowns_per_machine_month_point"
+            "+calibration_targets.lockstitch_mode_shares")
+    v1_raw["failure"]["modes"]["FEED"]["eta_hours"]["source"] = good
+    assert parse_config(v1_raw).sources["failure.modes.FEED.eta_hours"] == good
+    v1_raw["failure"]["modes"]["FEED"]["eta_hours"]["source"] = good + "+calibration_targets.nope"
+    assert any("names unknown parameter 'calibration_targets.nope'" in p for p in problems_of(v1_raw))
+    v1_raw["failure"]["modes"]["FEED"]["eta_hours"]["source"] = good + "+"
+    assert any("empty target" in p for p in problems_of(v1_raw))
+
+
+def test_uncalibrated_v1_and_calibration_seed(v1_raw):
+    cfg = parse_config(v1_raw)
+    assert not cfg.is_calibrated and cfg.calibration_seed is None
+    assert "failure.modes.KNIFE.eta_hours" not in cfg.calibrated_paths()  # follows FEED via eta_from
+    v1_raw["meta"]["calibration"] = {"seed": "x"}
+    assert any(p.startswith("meta.calibration.seed") for p in problems_of(v1_raw))
+
+
+def test_tail_must_cover_longest_horizon(v1_raw):
+    assert any(p.startswith("calendar.tail_days") for p in problems_of(v1_raw, {"calendar.tail_days": 28}))
+    parse_config(v1_raw, {"calendar.tail_days": 29})
+
+
 def test_dangling_calibrated_source_rejected(v1_raw):
     v1_raw["failure"]["modes"]["FEED"]["eta_hours"]["source"] = "calibrated:calibration_targets.nope"
     assert any("names unknown parameter" in p for p in problems_of(v1_raw))
