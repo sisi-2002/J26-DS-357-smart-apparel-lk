@@ -43,7 +43,18 @@ class TrueHistory:
     pm: PMSchedule
     events: pd.DataFrame  # true events in the emitted period, TRUE_EVENT_COLUMNS
     burnin_check: pd.DataFrame
-    v_start: Optional[np.ndarray]  # (D, n, M) state at the start of each day, before PM (if kept)
+    v_start: Optional[np.ndarray]  # (D, n, M) float64 state at the start of each day, before PM (if kept)
+    hazard_total: np.ndarray  # (D, n) realised total cumulative hazard accrued each day
+    failed_day: np.ndarray  # (D, n) bool: true breakdown that day (burn-in and tail included)
+    # Emitted-period diagnostics used by calibration and the report:
+    expected_breakdowns: np.ndarray  # (n, M) sum of daily P(breakdown) split by mode
+    expected_minor_stops: np.ndarray  # (n,) sum of daily expected minor-stop counts
+    operating_hours: np.ndarray  # (n,) scheduled operating hours
+
+    @property
+    def machine_months(self) -> float:
+        cal = self.calendar
+        return self.fleet.n * ((cal.emitted_end - cal.emitted_start).days + 1) / 30.4375
 
 
 def _snapshot(v: np.ndarray, modes: ModeTable, installed: np.ndarray) -> dict[str, float]:
@@ -73,7 +84,12 @@ def simulate_truth(config: SimConfig, seed: int, *, keep_state: bool = False) ->
     n, m, n_days = fleet.n, len(modes.keys), cal.n_days
     install_idx = (fleet.install_date - np.datetime64(cal.burn_in_start, "D")).astype(int)
     v = np.zeros((n, m))
-    v_start = np.empty((n_days, n, m), dtype=np.float32) if keep_state else None
+    v_start = np.empty((n_days, n, m)) if keep_state else None
+    hazard_total = np.zeros((n_days, n))
+    failed_day = np.zeros((n_days, n), dtype=bool)
+    exp_bd = np.zeros((n, m))
+    exp_minor = np.zeros(n)
+    op_hours = np.zeros(n)
     repair, minor = config.repair, config.minor_stops
 
     bd_rows, bd_days, bd_modes, bd_part, bd_poor = [], [], [], [], []
@@ -104,10 +120,22 @@ def simulate_truth(config: SimConfig, seed: int, *, keep_state: bool = False) ->
 
         age = fleet.age_years + (d - cal.emitted_start_idx) / 365.25
         dh = hazard_increment(v, hours, modes, hazard_scale(fleet, age, config.failure.hazard_ratio_per_year))
-        counts = streams["minor_count"].poisson(minor_stop_rate(v, hours, modes, minor))
+        rate = minor_stop_rate(v, hours, modes, minor)
+        counts = streams["minor_count"].poisson(rate)
+
+        total = dh.sum(axis=1)
+        hazard_total[d] = total
+        if cal.emitted_start_idx <= d <= cal.emitted_end_idx:
+            p_day = -np.expm1(-total)
+            with np.errstate(invalid="ignore", divide="ignore"):
+                share = np.where(total[:, None] > 0, dh / total[:, None], 0.0)
+            exp_bd += p_day[:, None] * share
+            exp_minor += rate
+            op_hours += hours
 
         v += hours[:, None] * modes.available
         failed, mode = draw_breakdowns(dh, u_fail, u_mode)
+        failed_day[d] = failed
         part, poor = apply_repairs(v, failed, mode, u_rep[:, 0], u_rep[:, 1], repair)
 
         if failed.any():
@@ -134,7 +162,8 @@ def simulate_truth(config: SimConfig, seed: int, *, keep_state: bool = False) ->
         [{"checkpoint": name, "date": day, "mode": key, "mean_v_over_eta": val}
          for name, day, snap in snapshots for key, val in snap.items()]
     )
-    return TrueHistory(config, seed, cal, fleet, modes, pm, events, burnin, v_start)
+    return TrueHistory(config, seed, cal, fleet, modes, pm, events, burnin, v_start,
+                       hazard_total, failed_day, exp_bd, exp_minor, op_hours)
 
 
 def _emitted(cal: SimCalendar, days: np.ndarray) -> np.ndarray:

@@ -59,10 +59,10 @@ def hazard_increment(v: np.ndarray, hours: np.ndarray, modes: ModeTable, scale: 
     """
     with np.errstate(invalid="ignore"):
         eta = np.where(modes.available, modes.eta, 1.0)
-        after = np.power((v + hours[:, None]) / eta, modes.shape)
+        after = np.power((v + hours[..., None]) / eta, modes.shape)
         before = np.power(v / eta, modes.shape)
-    dh = scale[:, None] * (after - before)
-    return np.where(modes.available & (hours[:, None] > 0), dh, 0.0)
+    dh = scale[..., None] * (after - before)
+    return np.where(modes.available & (hours[..., None] > 0), dh, 0.0)
 
 
 def draw_breakdowns(dh: np.ndarray, u_fail: np.ndarray, u_mode: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
