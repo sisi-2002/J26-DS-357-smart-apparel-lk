@@ -1,0 +1,599 @@
+# SIMULATED DATA config, written by simulator/calibrate.py. Do not edit by hand:
+# edit v1.yaml and re-run calibration.
+meta:
+  name: v1_calibrated
+  spec: SIMULATOR_SPEC.md v1
+  calibration:
+    seed: 900001
+    fleet_multiplier: 5
+    n_machines: 1500
+    target_basis: 'true'
+    rate_tolerance: 0.005
+    share_tolerance: 0.005
+    iterations: 3
+    input_config: v1.yaml
+    input_config_sha256: 937f882c3eec7e51d92b33008e0f6fa6cea1b3e0ffc417cbcd286ab1deebcff3
+    simulator_version: 0.1.0
+    git_commit: cc0dcd0a69c53d2f9553707648a70cb5d181edf0
+    targets:
+      breakdowns_per_machine_month: 1.0
+      lockstitch_mode_shares:
+        TENSION: 0.2631578947368421
+        NEEDLE: 0.21052631578947367
+        TIMING: 0.21052631578947367
+        FEED: 0.1263157894736842
+        LUBRICATION: 0.10526315789473684
+        MOTOR_ELECTRICAL: 0.08421052631578947
+      all_stops_per_machine_month: 14.0
+    achieved:
+      breakdowns_per_machine_month: 0.996408787178657
+      all_stops_per_machine_month: 14.00001364637527
+      lockstitch_mode_shares:
+        FEED: 0.1266209494704698
+        LUBRICATION: 0.10552921660258166
+        MOTOR_ELECTRICAL: 0.0844399884882677
+        NEEDLE: 0.21035242789237604
+        TENSION: 0.26272473926668266
+        TIMING: 0.21033267827962218
+      basis: expected counts on true events, calibration seed
+calendar:
+  emitted_start:
+    value: '2023-01-01'
+    source: assumption
+  emitted_years:
+    value: 3
+    source: assumption
+  burn_in_years:
+    value: 1
+    source: assumption
+    note: simulated but not emitted; machines start at v = 0
+  tail_days:
+    value: 30
+    source: assumption
+    note: simulated after the end for p30 truth; not emitted
+  working_weekdays:
+    value:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    source: assumption
+    note: Mon=0 ... Sat=5; Sunday off
+  shutdowns:
+    value:
+    - - 04-13
+      - 04-19
+    - - 12-24
+      - 12-31
+    source: assumption
+    note: inclusive MM-DD ranges, every year
+  shift_start:
+    value: 07:30
+    source: assumption
+  base_shift_hours:
+    value: 9.0
+    source: assumption
+    note: 07:30-16:30
+  max_shift_end:
+    value: '18:30'
+    source: assumption
+    note: overtime limit
+fleet:
+  n_machines:
+    value: 300
+    source: assumption
+  n_lines:
+    value: 10
+    source: assumption
+  type_mix:
+    value:
+      lockstitch: 0.5
+      overlock: 0.25
+      flatlock: 0.15
+      other: 0.1
+    source: assumption
+    refs:
+    - HAEPRAKHON2012
+    - SAHAL2019
+    - SILVA2012
+    note: shares are an assumption; the type set comes from the refs. other = bartack,
+      buttonhole, kansai
+  age_years_min:
+    value: 0.0
+    source: assumption
+  age_years_max:
+    value: 12.0
+    source: assumption
+  hours_per_day:
+    mean:
+      value: 9.0
+      source: assumption
+    sd:
+      value: 0.8
+      source: assumption
+    min:
+      value: 7.0
+      source: assumption
+    max:
+      value: 11.0
+      source: assumption
+  frailty_sigma:
+    value: 0.35
+    source: assumption
+    refs:
+    - MADUSHANI2015
+    note: lognormal, median 1; brand effect reported in ref
+  criticality_high_types:
+    value:
+    - flatlock
+    - other
+    source: assumption
+    note: also high if the only machine of its type on its line
+  criticality_medium_types:
+    value:
+    - overlock
+    source: assumption
+failure:
+  hazard_ratio_per_year_of_age:
+    value: 1.04
+    source: assumption
+    note: beta_age = ln(1.04)
+  type_eta_multiplier:
+    value:
+      lockstitch: 1.0
+      overlock: 0.85
+      flatlock: 0.85
+      other: 1.0
+    source: assumption
+    note: other = 1.0 is not in the spec (SIMULATOR_SPEC §12)
+  type_modes:
+    value:
+      lockstitch:
+      - NEEDLE
+      - TIMING
+      - TENSION
+      - FEED
+      - LUBRICATION
+      - MOTOR_ELECTRICAL
+      overlock:
+      - NEEDLE
+      - TIMING
+      - TENSION
+      - FEED
+      - LUBRICATION
+      - KNIFE
+      - MOTOR_ELECTRICAL
+      flatlock:
+      - NEEDLE
+      - TIMING
+      - TENSION
+      - FEED
+      - LUBRICATION
+      - MOTOR_ELECTRICAL
+      - LOOPER_PLAY
+      other:
+      - NEEDLE
+      - TIMING
+      - TENSION
+      - FEED
+      - LUBRICATION
+      - KNIFE
+      - MOTOR_ELECTRICAL
+    source: assumption
+    refs:
+    - COATS
+    - SILVA2012
+  modes:
+    NEEDLE:
+      shape:
+        value: 1.5
+        source: assumption
+        note: k > 1 = wear-out
+      eta_hours:
+        value: 1499.0
+        source: calibrated:calibration_targets.breakdowns_per_machine_month_point+calibration_targets.lockstitch_mode_shares
+        note: solved by calibrate.py (input value 1600.0)
+      fault_code:
+        value: NEEDLE
+        source: assumption
+        refs:
+        - COATS
+        - SILVA2012
+      component:
+        value: needle_bar
+        source: assumption
+    TIMING:
+      shape:
+        value: 1.5
+        source: assumption
+      eta_hours:
+        value: 1510.7
+        source: calibrated:calibration_targets.breakdowns_per_machine_month_point+calibration_targets.lockstitch_mode_shares
+        note: solved by calibrate.py (input value 1600.0)
+      fault_code:
+        value:
+          lockstitch: HOOK_TIMING
+          overlock: LOOPER_TIMING
+          flatlock: LOOPER_TIMING
+          other: HOOK_TIMING
+        source: assumption
+        refs:
+        - COATS
+      component:
+        value: hook_or_looper
+        source: assumption
+    TENSION:
+      shape:
+        value: 1.5
+        source: assumption
+      eta_hours:
+        value: 1253.6
+        source: calibrated:calibration_targets.breakdowns_per_machine_month_point+calibration_targets.lockstitch_mode_shares
+        note: solved by calibrate.py (input value 1400.0)
+      fault_code:
+        value: TENSION
+        source: assumption
+        refs:
+        - COATS
+      component:
+        value: tension_assembly
+        source: assumption
+    FEED:
+      shape:
+        value: 1.5
+        source: assumption
+      eta_hours:
+        value: 2230.4
+        source: calibrated:calibration_targets.breakdowns_per_machine_month_point+calibration_targets.lockstitch_mode_shares
+        note: solved by calibrate.py (input value 2200.0)
+      fault_code:
+        value: FEED
+        source: assumption
+        refs:
+        - COATS
+      component:
+        value: feed_mechanism
+        source: assumption
+    LUBRICATION:
+      shape:
+        value: 1.5
+        source: assumption
+      eta_hours:
+        value: 2561.2
+        source: calibrated:calibration_targets.breakdowns_per_machine_month_point+calibration_targets.lockstitch_mode_shares
+        note: solved by calibrate.py (input value 2500.0)
+      fault_code:
+        value: LUBRICATION
+        source: assumption
+        refs:
+        - SILVA2012
+      component:
+        value: oil_system
+        source: assumption
+    KNIFE:
+      shape:
+        value: 1.5
+        source: assumption
+      eta_from:
+        value: FEED
+        source: assumption
+        note: uses FEED's eta (SIMULATOR_SPEC §12)
+      fault_code:
+        value: KNIFE
+        source: assumption
+      component:
+        value: knife
+        source: assumption
+    MOTOR_ELECTRICAL:
+      shape:
+        value: 1.0
+        source: assumption
+        note: 'k = 1: random failures'
+      eta_hours:
+        value: 4365.4
+        source: calibrated:calibration_targets.breakdowns_per_machine_month_point+calibration_targets.lockstitch_mode_shares
+        note: solved by calibrate.py (input value 3800.0)
+      fault_code:
+        value: MOTOR_ELECTRICAL
+        source: assumption
+      component:
+        value: motor
+        source: assumption
+    LOOPER_PLAY:
+      shape:
+        value: 1.5
+        source: assumption
+      eta_from:
+        value: FEED
+        source: assumption
+        note: uses FEED's eta (SIMULATOR_SPEC §12)
+      fault_code:
+        value: LOOPER_PLAY
+        source: assumption
+        refs:
+        - SILVA2012
+      component:
+        value: looper
+        source: assumption
+repair:
+  rho_adjust:
+    value: 0.6
+    source: assumption
+  p_part_replaced:
+    value: 0.35
+    source: assumption
+  rho_pm:
+    value: 0.3
+    source: assumption
+  p_poor_repair:
+    value: 0.12
+    source: assumption
+    refs:
+    - MADUSHANI2015
+    note: applies to adjustments only
+  rho_poor:
+    value: 0.1
+    source: assumption
+pm:
+  interval_working_days:
+    value: 30
+    source: assumption
+    refs:
+    - MANGOAPPS
+  p_on_time:
+    value: 0.85
+    source: assumption
+  p_delayed:
+    value: 0.1
+    source: assumption
+  p_skipped:
+    value: 0.05
+    source: assumption
+  delay_working_days_min:
+    value: 1
+    source: assumption
+  delay_working_days_max:
+    value: 10
+    source: assumption
+  duration_median_min:
+    value: 30.0
+    source: assumption
+  duration_sigma:
+    value: 0.5
+    source: assumption
+    note: not in the spec (SIMULATOR_SPEC §12)
+minor_stops:
+  lambda0_per_hour:
+    value: 0.041771
+    source: calibrated:calibration_targets.all_stops_per_machine_month_point
+    note: solved by calibrate.py (input value 0.038); target is a soft assumption
+  gamma:
+    value: 1.0
+    source: assumption
+    note: 'N2/ablation knob: 0 = no precursor signal'
+  precursor_modes:
+    value:
+    - TENSION
+    - NEEDLE
+    - TIMING
+    source: assumption
+  duration_median_min:
+    value: 8.0
+    source: assumption
+  duration_sigma:
+    value: 0.5
+    source: assumption
+    note: not in the spec (SIMULATOR_SPEC §12)
+  fault_code_shares:
+    value:
+      TENSION: 0.5
+      NEEDLE: 0.3
+      JAM: 0.2
+    source: assumption
+  fault_code_component:
+    value:
+      TENSION: tension_assembly
+      NEEDLE: needle_bar
+      JAM: null
+    source: assumption
+    note: a jam names no component
+durations:
+  waiting_median_min:
+    value: 8.0
+    source: assumption
+  waiting_p90_min:
+    value: 30.0
+    source: assumption
+    note: lognormal sigma = ln(p90/median) / 1.2816
+  repair_adjust_median_min:
+    value: 20.0
+    source: assumption
+  repair_adjust_sigma:
+    value: 0.5
+    source: assumption
+    note: not in the spec (SIMULATOR_SPEC §12)
+  repair_part_median_min:
+    value: 45.0
+    source: assumption
+  repair_part_sigma:
+    value: 0.5
+    source: assumption
+    note: not in the spec (SIMULATOR_SPEC §12)
+  repair_mode_multiplier:
+    value:
+      MOTOR_ELECTRICAL: 2.0
+      TIMING: 1.5
+      TENSION: 0.7
+    source: assumption
+    note: modes not listed use 1.0; applies to repair time, not waiting
+calibration_targets:
+  breakdowns_per_machine_month:
+    value:
+    - 0.8
+    - 1.5
+    source: assumption
+    note: hard target; first question for the expert
+  breakdowns_per_machine_month_point:
+    value: 1.0
+    source: assumption
+  all_stops_per_machine_month:
+    value:
+    - 12.0
+    - 16.0
+    source: assumption
+    refs:
+    - SAHAL2019
+    note: soft target; derived from SAHAL2019, interpretation unconfirmed (SIMULATOR_SPEC
+      §8)
+  all_stops_per_machine_month_point:
+    value: 14.0
+    source: assumption
+    refs:
+    - SAHAL2019
+  lockstitch_mode_shares:
+    value:
+      TENSION: 0.25
+      NEEDLE: 0.2
+      TIMING: 0.2
+      FEED: 0.12
+      LUBRICATION: 0.1
+      MOTOR_ELECTRICAL: 0.08
+      OTHER: 0.05
+    source: assumption
+    note: raw spec values; OTHER names no mode and is dropped and renormalised by
+      calibrate.py
+  mean_downtime_per_stop_min:
+    value:
+    - 25.0
+    - 31.0
+    source: SAHAL2019
+    note: report-only (SIMULATOR_SPEC §8)
+  downtime_pct_of_operating:
+    value:
+    - 3.0
+    - 4.5
+    source: SAHAL2019
+    note: report-only (SIMULATOR_SPEC §8)
+  prevalence_7d:
+    value:
+    - 0.15
+    - 0.35
+    source: assumption
+recording:
+  day_rounding_time:
+    value: 08:00
+    source: assumption
+  records_start_stagger_days:
+    value: 730
+    source: assumption
+    note: staggered starts are uniform over the first 730 emitted days
+  presets:
+    complete:
+      records_from_start_fraction:
+        value: 1.0
+        source: assumption
+      p_early_end:
+        value: 0.0
+        source: assumption
+        note: retirement not modelled in v1
+      p_breakdown_unlogged:
+        value: 0.0
+        source: assumption
+      minor_stop_logged_fraction:
+        value: 1.0
+        source: assumption
+      p_missing_fault_code:
+        value: 0.0
+        source: assumption
+      p_missing_downtime:
+        value: 0.0
+        source: assumption
+      p_missing_component:
+        value: 0.0
+        source: assumption
+      p_fault_misclassified:
+        value: 0.0
+        source: assumption
+      timestamp_rounding:
+        value: exact
+        source: assumption
+      p_pm_unlogged:
+        value: 0.0
+        source: assumption
+      line_multiplier_sigma:
+        value: 0.0
+        source: assumption
+    typical:
+      records_from_start_fraction:
+        value: 0.6
+        source: assumption
+      p_early_end:
+        value: 0.0
+        source: assumption
+        note: retirement not modelled in v1
+      p_breakdown_unlogged:
+        value: 0.1
+        source: assumption
+      minor_stop_logged_fraction:
+        value: 0.5
+        source: assumption
+      p_missing_fault_code:
+        value: 0.15
+        source: assumption
+      p_missing_downtime:
+        value: 0.2
+        source: assumption
+      p_missing_component:
+        value: 0.3
+        source: assumption
+      p_fault_misclassified:
+        value: 0.05
+        source: assumption
+      timestamp_rounding:
+        value: hour
+        source: assumption
+      p_pm_unlogged:
+        value: 0.05
+        source: assumption
+      line_multiplier_sigma:
+        value: 0.4
+        source: assumption
+        note: lognormal with mean 1
+    poor:
+      records_from_start_fraction:
+        value: 0.3
+        source: assumption
+      p_early_end:
+        value: 0.0
+        source: assumption
+        note: retirement not modelled in v1
+      p_breakdown_unlogged:
+        value: 0.3
+        source: assumption
+      minor_stop_logged_fraction:
+        value: 0.0
+        source: assumption
+      p_missing_fault_code:
+        value: 0.4
+        source: assumption
+      p_missing_downtime:
+        value: 0.5
+        source: assumption
+      p_missing_component:
+        value: 0.6
+        source: assumption
+      p_fault_misclassified:
+        value: 0.15
+        source: assumption
+      timestamp_rounding:
+        value: day
+        source: assumption
+      p_pm_unlogged:
+        value: 0.2
+        source: assumption
+      line_multiplier_sigma:
+        value: 0.4
+        source: assumption
+        note: lognormal with mean 1
