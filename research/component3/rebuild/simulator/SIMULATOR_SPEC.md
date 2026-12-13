@@ -279,8 +279,14 @@ These settle points that §1–§8 leave open or get slightly wrong. Values intr
 - **Competing risks, one breakdown per machine per day.**
   P(breakdown today) = 1 − exp(−Σ_m ΔH_m), and the failing mode is drawn with
   probability ∝ ΔH_m. This matches the §7 first-event truth definition exactly.
-- **Mode shares.** The seven lockstitch shares are renormalised to 100%, dropping
-  "other 5%", which names no mode.
+- **Mode shares.** The six named lockstitch shares are renormalised to 100%, dropping
+  "other 5%", which names no mode. The config keeps the spec's raw values, including
+  OTHER = 0.05, and calibration does the renormalising.
+- **Mode keys.** Internally the hook/looper timing mode is one mode, `TIMING`. Its
+  fault_code is HOOK_TIMING on lockstitch and "other", and LOOPER_TIMING on overlock
+  and flatlock.
+- **Poor repair** (p_bad, ρ = 0.1) applies to adjustment repairs only. A part
+  replacement always sets v_m = 0.
 - **Type multipliers on η.** Overlock and flatlock 0.85×, "other" 1.0×.
 - **KNIFE and LOOPER_PLAY** use FEED's η.
 - **Fault codes.** Type "other" uses the code HOOK_TIMING.
@@ -311,7 +317,10 @@ These settle points that §1–§8 leave open or get slightly wrong. Values intr
   subtracted from wear hours.
 
 ### Minor stops
-- s_i(t) = the mean of v_m/η_m over the TENSION, NEEDLE and HOOK/LOOPER modes.
+- s_i(t) = the mean of v_m/η_m over the TENSION, NEEDLE and HOOK/LOOPER modes. It is
+  taken at the start of the day, after any PM and before that day's wear.
+- Component of a minor stop: TENSION → tension_assembly, NEEDLE → needle_bar,
+  JAM → blank, because a jam names no component.
 
 ### Burn-in
 - Age is measured at the start of the emitted period.
