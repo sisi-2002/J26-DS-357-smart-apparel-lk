@@ -77,6 +77,18 @@ coverage: no events inside it = observed none; outside it = unknown.
 Missing values are allowed and must stay missing (never silently imputed in
 the raw tables).
 
+## Record windows are mandatory downstream
+Raw tables may leave records_start/records_end blank, but the feature, label
+and survival pipelines must refuse to run until every machine has both. Each
+adapter sets them:
+- Simulator: the simulated period, known exactly.
+- Factory logbook: first and last entry for that machine, or the book's date
+  range, confirmed with the factory.
+- Azure: undecided. In Phase 3, first report the first and last date of each
+  Azure file, then choose. Likely one window for all machines, starting when
+  every stream is present, with earlier maintenance kept as past history only
+  (so months without failure records do not read as "no failures").
+
 ## Environment
 Windows, CMD. Python per backend/requirements.txt (numpy 2.2.6, pandas 2.3.2,
 scikit-learn 1.7.1). New research code under research/component3/rebuild/.

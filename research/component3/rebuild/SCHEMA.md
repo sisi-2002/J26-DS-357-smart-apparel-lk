@@ -59,9 +59,21 @@ kept for that machine. Both dates are inclusive of the whole day.
   window as censored or missing (Phase 4).
 - An event that falls outside its machine's window is an error
   (`outside_record_window`).
-- When the window is missing, coverage is not declared. Later phases have to
-  decide how to handle that explicitly; it must not be assumed complete
-  without a decision.
+- The raw tables may leave the window blank, and the validator accepts that.
+  The feature, label and survival pipelines must **refuse to run** until every
+  machine has both `records_start` and `records_end`.
+
+Each adapter sets the window:
+
+| source | window |
+|---|---|
+| Simulator | the simulated period, known exactly |
+| Factory logbook | first and last entry for that machine, or the book's date range, confirmed with the factory |
+| Azure PdM | undecided: in Phase 3, report the first and last date of each file first. Likely one window for all machines, starting when every stream is present. |
+
+With the Azure option above, earlier maintenance is past history only, yet the
+current rule rejects any event outside the window (`outside_record_window`).
+Phase 3 has to settle how that history is carried.
 
 ## General rules
 
