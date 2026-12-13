@@ -66,6 +66,27 @@ def test_true_events_identical_across_presets(out):
         pd.testing.assert_frame_equal(latent[0][true_cols], other[true_cols])
 
 
+def test_true_risk_file(out):
+    paths = [run_dir(out, p) / "ground_truth" / "true_risk.csv.gz" for p in PRESETS]
+    assert len({_sha256(p) for p in paths}) == 1  # identical under every preset
+    risk = pd.read_csv(paths[0], parse_dates=["date"])
+    assert list(risk.columns) == ["machine_id", "date", "p7_true", "p14_true", "p30_true"]
+    assert len(risk) == SMALL["fleet.n_machines"] * 365
+    assert ((risk.p7_true <= risk.p14_true) & (risk.p14_true <= risk.p30_true)).all()
+    assert risk.machine_id.str.startswith("SIM-").all()
+
+
+def test_calibration_report_file(out):
+    for p in PRESETS:
+        text = (run_dir(out, p) / "calibration_report.md").read_text(encoding="utf-8")
+        assert "SIMULATED DATA" in text and "UNCALIBRATED" in text
+        assert f"preset `{p}`" in text
+    meta = json.loads((run_dir(out, "typical") / "run_meta.json").read_text(encoding="utf-8"))
+    assert "calibration_report.md" in meta["files"] and "ground_truth/true_risk.csv.gz" in meta["files"]
+    assert meta["calibrated_config"] is False and meta["calibration_seed"] is None
+    assert meta["checks"]["truth_calibration"] in ("PASS", "MISS")
+
+
 def test_same_seed_gives_identical_files(out, tmp_path):
     assert run_cli(tmp_path) == 0
     for p in PRESETS:

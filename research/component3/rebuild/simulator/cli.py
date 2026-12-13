@@ -16,7 +16,8 @@ import yaml
 
 from .config import PRESET_NAMES, ConfigError, load_config
 from .engine import simulate_truth
-from .output import InvalidOutputError, write_run
+from .truth import calibration_check, compute_true_risk
+from .output import InvalidOutputError, SharedFiles, write_run
 from .recording import record
 
 
@@ -50,13 +51,21 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     t0 = time.perf_counter()
-    history = simulate_truth(cfg, args.seed)
-    print(f"Simulated true history: {len(history.events)} events, {history.fleet.n} machines "
+    history = simulate_truth(cfg, args.seed, keep_state=True)
+    risk = compute_true_risk(history)
+    check = calibration_check(history, risk)
+    print(f"Simulated true history and risk: {len(history.events)} events, {history.fleet.n} machines "
           f"({time.perf_counter() - t0:.1f} s). SIMULATED DATA.")
+    if not cfg.is_calibrated:
+        print("  note: UNCALIBRATED config (eta/lambda0 placeholders); see calibration_report.md")
+    if not check.ok.all():
+        print("  warning: truth calibration check MISSED; see calibration_report.md", file=sys.stderr)
+    shared = SharedFiles(history, risk)
     for name in dict.fromkeys(args.preset):
         run = record(history, cfg.recording.presets[name])
         try:
-            run_dir = write_run(history, run, args.out, config_path=args.config, overwrite=args.overwrite)
+            run_dir = write_run(history, run, args.out, config_path=args.config, overwrite=args.overwrite,
+                                check=check, shared=shared)
         except (InvalidOutputError, FileExistsError) as exc:
             print(exc, file=sys.stderr)
             return 1
