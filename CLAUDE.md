@@ -63,11 +63,17 @@ new pipeline reproduces equivalent results on Azure.
    prediction on uploaded/simulated data, decision states
    (Monitor / Priority Review / Manual Review), risk trend + survival plots.
 
-## Canonical format (draft – Phase 1 finalises)
+## Canonical format (finalised in Phase 1)
+Authoritative spec: research/component3/rebuild/SCHEMA.md
+(code: research/component3/rebuild/canonical/).
 machines: machine_id, machine_type, line_id, criticality, install_date,
-          hours_per_day, data_source
-events:   event_id, machine_id, timestamp, event_type {breakdown, pm, repair},
-          fault_code, component, downtime_min, repair_min, data_source
+          records_start, records_end, hours_per_day, data_source
+events:   event_id, machine_id, timestamp, end_time,
+          event_type {breakdown, pm, minor_stop}, fault_code, component,
+          downtime_min, repair_min, data_source
+No `repair` type: a repair is a breakdown's end_time. minor_stop is optional
+per source. The [records_start, records_end] window defines observation
+coverage: no events inside it = observed none; outside it = unknown.
 Missing values are allowed and must stay missing (never silently imputed in
 the raw tables).
 
