@@ -1,0 +1,64 @@
+"""Command line entry point (run from research/component3/rebuild).
+
+    python -m simulator.cli --config simulator/config/v1.yaml --preset typical --seed 42 --out simulator/runs
+
+Several presets in one call share one simulated true history:
+    python -m simulator.cli ... --preset complete typical poor
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+import time
+from pathlib import Path
+
+import yaml
+
+from .config import PRESET_NAMES, ConfigError, load_config
+from .engine import simulate_truth
+from .output import InvalidOutputError, write_run
+from .recording import record
+
+
+def _parse_override(text: str) -> tuple[str, object]:
+    if "=" not in text:
+        raise argparse.ArgumentTypeError(f"override must be path=value, got {text!r}")
+    path, value = text.split("=", 1)
+    return path.strip(), yaml.safe_load(value)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m simulator.cli",
+                                 description="Apparel maintenance simulator (SIMULATED DATA).")
+    ap.add_argument("--config", required=True, type=Path)
+    ap.add_argument("--preset", required=True, nargs="+", choices=PRESET_NAMES)
+    ap.add_argument("--seed", required=True, type=int)
+    ap.add_argument("--out", required=True, type=Path)
+    ap.add_argument("--override", action="append", default=[], type=_parse_override, metavar="PATH=VALUE",
+                    help="replace a parameter value, e.g. fleet.n_machines=40 (its source is kept)")
+    ap.add_argument("--overwrite", action="store_true", help="replace existing run folders")
+    args = ap.parse_args(argv)
+
+    try:
+        cfg = load_config(args.config, dict(args.override))
+    except ConfigError as exc:
+        print(exc, file=sys.stderr)
+        return 2
+
+    t0 = time.perf_counter()
+    history = simulate_truth(cfg, args.seed)
+    print(f"Simulated true history: {len(history.events)} events, {history.fleet.n} machines "
+          f"({time.perf_counter() - t0:.1f} s). SIMULATED DATA.")
+    for name in dict.fromkeys(args.preset):
+        run = record(history, cfg.recording.presets[name])
+        try:
+            run_dir = write_run(history, run, args.out, config_path=args.config, overwrite=args.overwrite)
+        except (InvalidOutputError, FileExistsError) as exc:
+            print(exc, file=sys.stderr)
+            return 1
+        print(f"  {name:8s} -> {run_dir}  ({len(run.events)} recorded events)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
