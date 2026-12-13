@@ -83,7 +83,11 @@ daily probability of mode m failing = 1 − exp(−h_m · operating_hours_today)
 | β_age | ln(1.04) per year (≈ +4% hazard per year of age) | assumption |
 | Type multiplier on η | overlock and flatlock 0.85× lockstitch (more complex, fail sooner) | assumption |
 
-### 3.3 Effect of maintenance (imperfect repair, Kijima type I virtual age [KIJIMA1989])
+### 3.3 Effect of maintenance (imperfect repair, Kijima type II virtual age [KIJIMA1989])
+
+The rule `v ← (1 − ρ)·v` reduces the whole accumulated age, which is Kijima type II
+(arithmetic reduction of age, ARA∞). Type I would reduce only the age added since the
+last repair. v1 of this spec said "type I"; the formula is kept and the label corrected.
 
 | Action | Effect on virtual age | v1 value | Source |
 |---|---|---|---|
@@ -158,7 +162,7 @@ runs/<run_id>/
   events.csv              canonical events table (recorded view only)
   ground_truth/
     true_events.csv       every true event incl. unlogged ones, with true fault mode
-    true_risk.parquet     machine_id, date, p7_true, p14_true, p30_true (daily)
+    true_risk.csv.gz      machine_id, date, p7_true, p14_true, p30_true (daily; see §12)
     machine_latent.csv    frailty, mode scales, line recording multipliers
   config_resolved.yaml    full parameters incl. source tags
   run_meta.json           seed, preset, git commit, simulator version, timestamp, file hashes
@@ -186,6 +190,25 @@ used only for N2 analysis and simulator checks, never as a model feature.
 | Calibration of truth | Monte Carlo check: among machine-days with p7_true in a bin, the realised 7-day breakdown frequency matches the bin mean | internal |
 
 If a target is missed, the run still completes but the report flags it.
+
+> **Open question for the expert review: the SAHAL2019 targets conflict.**
+> SAHAL2019's stoppages average about 31 min (SN) and 26 min (OL), so they are most
+> likely mechanic-attended stops. In this simulator those are breakdowns (0.8–1.5 per
+> machine-month). Yet the all-stops target above (12–16) treats the same stoppages as
+> covering minor stops too. With minor stops at a median of 8 min (§4), the mean
+> downtime per stop over all stops comes out near 12 min and downtime near 1.2%, so the
+> 25–31 min and 3–4.5% checks cannot both hold.
+>
+> Handling in v1:
+> - **Hard calibration target:** the breakdown rate only (0.8–1.5 per machine-month).
+> - **Soft target:** all stops at 12–16 per machine-month sets λ0, with
+>   `source: assumption` (derived from SAHAL2019, interpretation unconfirmed).
+> - **Report-only checks:** mean downtime per stop and downtime % of operating time.
+>   Each is shown twice, over all stops and over breakdowns only. The breakdown-only
+>   figure is the one to compare with SAHAL's 25–31 min.
+>
+> The expert should confirm what a SAHAL "stoppage" covers and how long an
+> operator-cleared stop takes.
 
 ## 9. Sources (citation keys used in `source:` fields)
 
@@ -225,3 +248,113 @@ If a target is missed, the run still completes but the report flags it.
 §2–§6 tables become the questionnaire: for each `assumption` row, show the v1 value and ask
 realistic / too high / too low + their own low–typical–high estimate. Update the YAML with
 `source: expert:<id>` and keep the change log (git) as evidence.
+
+## 12. v1 implementation decisions
+
+These settle points that §1–§8 leave open or get slightly wrong. Values introduced here are
+`source: assumption` in `config/v1.yaml` unless stated otherwise.
+
+### Sources
+- Allowed `source` forms: a §9 citation key, `expert:<id>`, `assumption`, or
+  `calibrated:<param.path>`. The last names the target parameter the value was
+  calibrated to, so the target's own source carries the evidence.
+- Every leaf of the config is a `{value, source, note?}` node, including dates, lists
+  and preset values. A bare value is rejected.
+
+### Time and calendar
+- Emitted period 2023-01-01 to 2025-12-31, burn-in during 2022, and a 30-day tail
+  after the end that is simulated for later truth computation but not emitted.
+- Shutdowns: 13–19 April and 24–31 December. No other holidays.
+- The shift starts at 07:30 and lasts max(9, hours_per_day) hours, so it ends by 18:30.
+- The stops-per-month target does not match this calendar exactly:
+  0.075 stops/h × about 225 operating h/month ≈ 17. λ0 is calibrated to the midpoint
+  of the target (14), and the report also gives stops per operating hour.
+
+### Failure process
+- **Exact hazard increment.** The daily cumulative hazard of mode m is the exact
+  Weibull increment
+  `ΔH_m = frailty · exp(β_age · age) · [((v+Δ)/η)^k − (v/η)^k]`, with Δ = today's
+  operating hours. This replaces "hazard at start of day × hours", which gives zero
+  risk all day after a part replacement when k > 1. The two agree for small Δ.
+- **Competing risks, one breakdown per machine per day.**
+  P(breakdown today) = 1 − exp(−Σ_m ΔH_m), and the failing mode is drawn with
+  probability ∝ ΔH_m. This matches the §7 first-event truth definition exactly.
+- **Mode shares.** The seven lockstitch shares are renormalised to 100%, dropping
+  "other 5%", which names no mode.
+- **Type multipliers on η.** Overlock and flatlock 0.85×, "other" 1.0×.
+- **KNIFE and LOOPER_PLAY** use FEED's η.
+- **Fault codes.** Type "other" uses the code HOOK_TIMING.
+- **Age.** Machine age affects risk only through β_age, not through the starting
+  virtual age. This is a deliberate simplification: every machine starts at v = 0.
+
+### Order within a day
+1. PM, if done today. Its timestamp falls in the first shift hour.
+2. The day's wear: v += operating hours.
+3. The breakdown draw, made on that day's ΔH.
+4. The repair of the failed mode. The rest of that day is not simulated again.
+
+### Maintenance and durations
+- **PM schedule is fixed in advance** and never moved by breakdowns.
+  - A staggered start of U{0..29} working days.
+  - An interval of 30 working days counted from the *planned* date.
+  - Compliance: 85% on time, 10% delayed by U{1..10} working days, 5% skipped.
+  - Because the schedule is fixed, "PM events actually realised in (t, t+h]" is a
+    valid assumption for truth.
+- **Missing σ.** PM duration, minor-stop duration and both repair times use
+  lognormal σ = 0.5. Waiting σ = ln(30/8)/1.2816 ≈ 1.03, from the given median and
+  90th percentile.
+- **repair_min.**
+  - Breakdown: the repair time, not counting waiting.
+  - PM: the PM duration.
+  - Minor stop: blank.
+- **Not modelled.** Minor stops do not change virtual age, and downtime is not
+  subtracted from wear hours.
+
+### Minor stops
+- s_i(t) = the mean of v_m/η_m over the TENSION, NEEDLE and HOOK/LOOPER modes.
+
+### Burn-in
+- Age is measured at the start of the emitted period.
+- Machines with age < 1 year are installed during burn-in and start at v = 0 on
+  their install date. All others start at v = 0 when burn-in starts.
+- `ground_truth/burnin_check.csv` reports the fleet mean of v_m/η_m per mode at
+  three points: the start of burn-in, the end of burn-in, and the end of the first
+  emitted quarter. It is report-only, with no pass/fail yet.
+
+### Recording layer
+- **Record window.** records_start "staggered in year 1–2" means uniform over the
+  first 730 days of the emitted period. records_end is the end of the emitted period.
+  The retirement knob exists but is off in v1, which has no retirement process.
+- **Line multiplier.** One lognormal multiplier per line with **mean 1**
+  (μ = −σ²/2), not median 1, so the preset value stays the fleet average.
+  - It is shared by every `p_*` knob.
+  - Results are clipped to [0,1].
+  - It is not applied to minor-stop logging or rounding.
+- **Rules that keep the output valid.**
+  - Rounding is floor-to-the-hour, or 08:00 on the same date.
+  - The recorded `end_time` = recorded timestamp + downtime.
+  - An event whose end_time would pass records_end keeps its timestamp, with its
+    time fields left blank.
+  - Events outside the record window are not recorded.
+- **`p_missing_downtime`** blanks downtime_min, end_time and repair_min together.
+- **Fault codes and components.**
+  - PM rows have a blank fault_code and component, because they do not apply.
+  - The fault and component knobs apply to breakdowns and minor stops only.
+  - Misclassification draws a different code valid for that machine type and event
+    type, and leaves the component unchanged.
+- **Common random numbers.** Each recording decision uses one uniform per true
+  event, drawn whatever the preset, and an item is dropped when u < p. Presets are
+  therefore nested: every breakdown left unlogged under `typical` is also unlogged
+  under `poor`.
+- **Whether minor stops are logged** is recorded in `run_meta.json`
+  (`recording.minor_stops_logged` and the logged fraction). The canonical schema has
+  no per-source field for it.
+
+### Outputs
+- The run folder is `simulated_<config>_<preset>_s<seed>/`, and machine IDs are
+  `SIM-0001…`.
+- `ground_truth/recording_log.csv` holds the preset-dependent recording outcomes,
+  so `true_events.csv` is identical across presets.
+- Recorded rows keep the true event_id.
+- Truth is written as `true_risk.csv.gz` instead of parquet, which avoids a pyarrow
+  dependency.
