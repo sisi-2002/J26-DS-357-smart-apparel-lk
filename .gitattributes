@@ -1,5 +1,5 @@
 # Line-ending policy: Python sources and the Component 3 rebuild use LF.
-research/component3/rebuild/** text eol=lf
+research/component3/rebuild/** text=auto eol=lf
 *.py text eol=lf
 
 # Exact-byte inference sources pinned by the Component 3 v3 model manifest.

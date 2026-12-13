@@ -1,5 +1,7 @@
-# Same pins as backend/requirements.txt.
+# numpy/pandas/pydantic/pytest: same pins as backend/requirements.txt.
 numpy==2.2.6
 pandas==2.3.2
 pydantic==2.13.4
 pytest==8.3.5
+# Simulator config files. Installed in the backend venv but not pinned there.
+PyYAML==6.0.4
