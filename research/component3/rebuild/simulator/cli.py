@@ -44,6 +44,10 @@ def main(argv: list[str] | None = None) -> int:
     except ConfigError as exc:
         print(exc, file=sys.stderr)
         return 2
+    if cfg.calibration_seed is not None and args.seed == cfg.calibration_seed:
+        print(f"Seed {args.seed} is this config's calibration seed (meta.calibration.seed); "
+              "use a different seed so runs are not evaluated on calibration data.", file=sys.stderr)
+        return 2
 
     t0 = time.perf_counter()
     history = simulate_truth(cfg, args.seed)
