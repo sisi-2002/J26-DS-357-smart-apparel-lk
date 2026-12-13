@@ -332,7 +332,8 @@ These settle points that §1–§8 leave open or get slightly wrong. Values intr
 
 ### Recording layer
 - **Record window.** records_start "staggered in year 1–2" means uniform over the
-  first 730 days of the emitted period. records_end is the end of the emitted period.
+  first 730 days of the emitted period, or over the whole period if it is shorter, so a
+  window never starts after it ends. records_end is the end of the emitted period.
   The retirement knob exists but is off in v1, which has no retirement process.
 - **Line multiplier.** One lognormal multiplier per line with **mean 1**
   (μ = −σ²/2), not median 1, so the preset value stays the fleet average.

@@ -204,8 +204,8 @@ def _build_events(config, cal, fleet, modes, streams, *, breakdowns, pms, minors
     ev = ev.sort_values(["timestamp", "machine_id", "_type_order"], kind="stable").reset_index(drop=True)
     ev["event_id"] = [f"T{i + 1:08d}" for i in range(len(ev))]
     ev["data_source"] = "simulated"
-    ev["timestamp"] = pd.to_datetime(ev["timestamp"])
-    ev["end_time"] = pd.to_datetime(ev["end_time"])
+    ev["timestamp"] = pd.to_datetime(ev["timestamp"]).astype("datetime64[ns]")
+    ev["end_time"] = pd.to_datetime(ev["end_time"]).astype("datetime64[ns]")
     for col in ("part_replaced", "poor_repair"):
         ev[col] = ev[col].astype("boolean")
     for col in ("fault_code", "component", "mode"):
