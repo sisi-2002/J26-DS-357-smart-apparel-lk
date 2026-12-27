@@ -63,6 +63,8 @@ new pipeline reproduces equivalent results on Azure.
 8. App update: serve selected model only (remove feature flags), "as of now"
    prediction on uploaded/simulated data, decision states
    (Monitor / Priority Review / Manual Review), risk trend + survival plots.
+   Display rules: research/component3/rebuild/protocol/app_display_v1.yaml
+   (forecasts for Mondays only; no median of 10 days or less).
 
 ## Canonical format (finalised in Phase 1)
 Authoritative spec: research/component3/rebuild/SCHEMA.md

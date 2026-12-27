@@ -9,6 +9,11 @@ PyYAML==6.0.4
 scikit-learn==1.7.1
 xgboost==3.0.5
 matplotlib==3.11.2
+# Explanations (explain/). The last three are needed by shap.
+shap==0.54.1
+tqdm==4.70.2
+slicer==0.0.8
+cloudpickle==3.1.3
 # Survival analysis (survival/). Not in this list, because a normal install fails: it wants ecos,
 # which has no build for Python 3.13 on Windows. Only its SVM code, not used here, needs ecos, osqp
 # and numexpr, so pip check lists those three as missing. Licence GPL-3: research use only, not a

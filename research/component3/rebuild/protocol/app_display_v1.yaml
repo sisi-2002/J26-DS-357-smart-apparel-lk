@@ -1,0 +1,22 @@
+# Display rules for the app (Phase 8). They are stricter than survival_v1.yaml and change neither that file
+# nor any model. Decided by the Component 3 owner after Phase 6b.
+name: app_display_v1
+declared: 2026-12-27
+adds_to: [survival_v1, explanations_v1]
+
+median:
+  hide_if_days_at_most: 10
+  why: >
+    SURVIVAL.md: medians of 10 days or less came from 2 machines and 28 machine-weeks, too few to judge
+    (43% observed against 52% forecast).
+  show_instead: "the risks for 7, 14 and 30 days, and that there is too little evidence for a median"
+  curve: "also hidden for these machines, because the median can be read from it"
+  careful: "these are the highest-risk machines, so the message must not read as good news"
+
+forecast_dates:
+  allowed: "Mondays, 00:00"
+  why: "every model was fitted, calibrated and checked on Mondays only"
+  as_of_now: >
+    Use the latest Monday on or before today and only events before it. Show that date, and say that later
+    events are not included yet.
+  other_dates: "refused, never moved silently"

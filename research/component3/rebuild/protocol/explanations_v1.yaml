@@ -1,0 +1,93 @@
+# Phase 7b: explanations. Definitions, checks and limits, committed before any explanation is computed.
+# Used under protocol_v1.yaml and candidates_v1.yaml. Any change after a result has been seen needs a
+# new file and a reason. SIMULATED DATA only.
+name: explanations_v1
+protocol: protocol_v1
+candidates: candidates_v1
+declared: 2026-12-27
+
+scope:
+  data: "seed 42, evaluation blocks of F1-F4. No reserved seed. No simulator or model change."
+  preset: factory_like
+  feature_set: breakdown_only
+  selected: shrunk_rate                         # Phase 6a, refitted from its saved settings
+  compared: [logistic_regression, xgboost]      # same
+  must_reproduce: "the saved Phase 6a forecasts within 1e-8"
+  already_seen: >
+    Phase 6b: machine type alone ranks machines worse than the full model (C-index 0.542 against 0.581), so
+    "own record" was expected to come out above "type". Closure weeks per fold were counted beforehand.
+  meaning: "Model-attributed risk drivers. They describe the forecast, never why a machine breaks down."
+
+groups:
+  type: "machine type"
+  record: "the machine's own record: breakdowns and days observed together"
+  calendar: "planned working days"
+  learned_models: >
+    type = one-hot machine type; calendar = working_days_next_*; record = every other feature, including
+    downtime, waiting time and recent counts, which the selected model does not use. Their part is also reported.
+
+bootstrap: {draws: 2000, seed: 42, cluster: machine, interval: 0.95}
+
+part1_selected:
+  method: "exact Shapley values of p7, p14 and p30 over the 8 combinations of the three groups"
+  comparison_machine:
+    type: "the average rate of all machines (the model's own value for an unknown type)"
+    record: "average rate x days observed breakdowns, in the same days observed as the machine itself"
+    calendar: {7: 6, 14: 12, 30: 26}            # a normal week, no closure
+    why: >
+      rate = own share x own rate + (1 - own share) x type rate, own share = days / (days + k). With this
+      comparison machine the split follows those weights: a machine without records gets 0 from "record", an
+      unknown type 0 from "type", a normal week 0 from "calendar". The comparison machine's forecast does not
+      depend on the days observed. Comparing with an EMPTY record would credit the type for what the model
+      takes from the machine's own record.
+  adds_up_within: 1.0e-9
+
+part2_comparison:
+  scale: >
+    Calibrated log-odds of each stage (days 1-7, 8-14, 15-30), where SHAP adds up exactly for logistic
+    regression and XGBoost. Stage values cannot be added up into p14 or p30.
+  compared_with: >
+    The average training week: for the learned models as SHAP defines it (training rows of the stage); for the
+    selected model part 1's comparison machine with the mean planned working days of its training rows.
+  importance: "mean absolute contribution of the group"
+  judged_rows: >
+    Machine-weeks with no closure in the next 30 days. In a fully closed week the risk is 0, which is minus
+    infinity on the log-odds scale (cut at 1e-6), so a single week could decide the order. All weeks are
+    reported beside it. The calendar is therefore not judged; it is also the same for every machine in a week.
+  permutation:
+    how: "each group's columns shuffled together across the rows of a fold; the same shuffles for every model"
+    repeats: 50
+    seed: 42
+    score: "rise in Brier of p7, p14 and p30, recorded labels"
+  checks:
+    models_agree: "the same group is largest in all three models, in every stage (mean over folds)"
+    permutation_agrees: "for each model, the largest group of stage h is the group whose shuffling raises the Brier score of p_h most (mean over folds)"
+    stable_folds: "record and type keep their order in all 4 folds, in every stage"
+    stable_machines: {min_share: 0.95, draws: "2000 draws of evaluated machines, mean over folds", refits: "100 refits on redrawn training machines, saved settings, mean over folds"}
+    stable_refit: {min_share: 0.90, what: "selected model: the driver named by the sentence, with this fold's model and with the previous fold's model, on the same machine-weeks (F2-F4, all weeks, pooled per horizon); only where this fold's sentence names a driver"}
+  refits: {number: 100, seed: 42}
+  also_reported: ["part of XGBoost's SHAP total that comes from effects between groups", "downtime and waiting time inside record", "Spearman correlation of the record contribution between models"]
+
+part3_truth:                  # possible only in the simulator
+  contribution: "record, from part 1"
+  pairs: >
+    Two machines of the same type in the same week, because the record contribution also contains part of the
+    type effect. Share of pairs in which the machine with the higher contribution has the higher true value;
+    equal contributions count half. 0.5 is a coin toss.
+  truths: {quality: "the machine's lasting hidden quality (frailty), against the 30-day contribution", risk: "true p7, p14, p30, each against its own horizon"}
+  verdict: {follows: "95% interval entirely above 0.60", weakly: "entirely above 0.50", otherwise: "does not follow"}
+  limits: {follows: 0.60, weakly: 0.50}
+  days_bins: [0, 90, 180, 365, 730]            # both machines of a pair in the same group
+  judged_if: {min_rows: 200, min_machines: 20}
+  descriptive: "slope of true risk on the contribution, both minus the mean of the same type and week; 1 = right size"
+  partly_built_in: "The simulator gives every machine a lasting hidden quality, which is what the shrunk rate assumes."
+
+part4_wording:
+  default_horizon: 30
+  about_average_within: 0.02                    # of the comparison machine's forecast
+  driver: "the group with the largest contribution in the direction of the difference; none is named when about average"
+  little_history: "own share below 0.5 (days observed below k)"
+  max_sentences: 2
+  banned: [cause, because, confidence, confident, reliability, reliable]
+  pass: "every evaluation row and horizon: level, driver, direction and numbers agree with the contributions, at most two sentences, no banned word"
+  cases: ["high", "low", "new machine", "unknown type", "closure week", "new machine of unknown type"]
