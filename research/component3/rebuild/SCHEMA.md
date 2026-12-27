@@ -140,10 +140,11 @@ report.to_frame()           # one row per issue
 report.raise_if_invalid()   # CanonicalValidationError if any error
 ```
 
-## Planned source mappings (implemented in Phase 3)
+## Source mappings (Azure is planned for Phase 3)
 
 | source | machines | events |
 |---|---|---|
 | Azure PdM (`data_source=azure_pdm`) | `PdM_machines` → machine_id = str(machineID), machine_type = model | `PdM_failures` → breakdown (component = failure), `PdM_maint` → pm (component = comp), `PdM_errors` → minor_stop (fault_code = errorID). Azure has no install date (only age), downtime or end_time. |
 | Simulator (`data_source=simulated`) | generated fleet, with record window = simulated period | generated events; hidden ground-truth probabilities are kept outside these tables |
 | Factory logbook (`data_source=factory`) | machine register | logbook / recording-form rows; record window = period the logbook covers |
+| Factory rent list + downtime book (`data_source=factory`, `adapters/factory.py`) | rent list; blank type → `unknown`; arrival date is **not** an install date | every book row → breakdown (fault_code = problem as written, wait_min = mechanic's delay); no PM or minor stops; end_time and repair_min blank |

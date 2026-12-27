@@ -1,0 +1,9 @@
+machine_no,machine_type,line,date_brought_in,rent_end_date
+TEST-001,overlock,LINE A,2022-05-01,
+TEST-002,,LINE A,2024-01-10,2024-02-15
+TEST-003,lockstitch,,2023-11-01,2030-01-01
+,lockstitch,LINE B,2024-01-01,
+TEST-004,flatlock,LINE B,2024-01-01,
+TEST-004,flatlock,LINE B,2024-02-01,
+TEST-005,lockstitch,LINE B,01/02/2024,
+TEST-006,lockstitch,LINE B,2023-01-01,2023-06-30
