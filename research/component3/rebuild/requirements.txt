@@ -9,8 +9,8 @@ PyYAML==6.0.4
 scikit-learn==1.7.1
 xgboost==3.0.5
 matplotlib==3.11.2
-# Survival analysis (survival/). Install with: pip install --no-deps scikit-survival==0.26.0
-# A normal install fails: it wants ecos, which has no build for Python 3.13 on Windows. Only its
-# SVM code, not used here, needs ecos, osqp and numexpr, so pip check lists those three as missing.
-# Licence GPL-3: research use only, not a backend dependency.
-scikit-survival==0.26.0
+# Survival analysis (survival/). Not in this list, because a normal install fails: it wants ecos,
+# which has no build for Python 3.13 on Windows. Only its SVM code, not used here, needs ecos, osqp
+# and numexpr, so pip check lists those three as missing. Licence GPL-3: research use only, not a
+# backend dependency. After installing this file, run:
+#   pip install --no-deps scikit-survival==0.26.0
