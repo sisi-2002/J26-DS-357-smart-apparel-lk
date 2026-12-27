@@ -12,9 +12,9 @@ meta:
     share_tolerance: 0.005
     iterations: 3
     input_config: v1.yaml
-    input_config_sha256: 937f882c3eec7e51d92b33008e0f6fa6cea1b3e0ffc417cbcd286ab1deebcff3
-    simulator_version: 0.1.0
-    git_commit: cc0dcd0a69c53d2f9553707648a70cb5d181edf0
+    input_config_sha256: 77801477644cb1acdba9f2cf4cc6c168bf1f24bf2f19e52a71b9e495b57b9236
+    simulator_version: 0.2.0
+    git_commit: a46ea735fada9f9ee39e7652cff223a44f4f7bdc
     targets:
       breakdowns_per_machine_month: 1.0
       lockstitch_mode_shares:
@@ -489,6 +489,10 @@ recording:
     value: 730
     source: assumption
     note: staggered starts are uniform over the first 730 emitted days
+  early_end_min_days:
+    value: 90
+    source: assumption
+    note: shortest time between records_start and an early records_end
   presets:
     complete:
       records_from_start_fraction:
@@ -497,7 +501,7 @@ recording:
       p_early_end:
         value: 0.0
         source: assumption
-        note: retirement not modelled in v1
+        note: no early ends in this preset
       p_breakdown_unlogged:
         value: 0.0
         source: assumption
@@ -525,6 +529,15 @@ recording:
       line_multiplier_sigma:
         value: 0.0
         source: assumption
+      pm_logged:
+        value: true
+        source: assumption
+      p_missing_wait:
+        value: 0.0
+        source: assumption
+      fields_not_kept:
+        value: []
+        source: assumption
     typical:
       records_from_start_fraction:
         value: 0.6
@@ -532,7 +545,7 @@ recording:
       p_early_end:
         value: 0.0
         source: assumption
-        note: retirement not modelled in v1
+        note: no early ends in this preset
       p_breakdown_unlogged:
         value: 0.1
         source: assumption
@@ -561,6 +574,17 @@ recording:
         value: 0.4
         source: assumption
         note: lognormal with mean 1
+      pm_logged:
+        value: true
+        source: assumption
+      p_missing_wait:
+        value: 0.0
+        source: assumption
+      fields_not_kept:
+        value:
+        - wait_min
+        source: assumption
+        note: general logs rarely record waiting time
     poor:
       records_from_start_fraction:
         value: 0.3
@@ -568,7 +592,7 @@ recording:
       p_early_end:
         value: 0.0
         source: assumption
-        note: retirement not modelled in v1
+        note: no early ends in this preset
       p_breakdown_unlogged:
         value: 0.3
         source: assumption
@@ -597,3 +621,71 @@ recording:
         value: 0.4
         source: assumption
         note: lognormal with mean 1
+      pm_logged:
+        value: true
+        source: assumption
+      p_missing_wait:
+        value: 0.0
+        source: assumption
+      fields_not_kept:
+        value:
+        - wait_min
+        source: assumption
+        note: general logs rarely record waiting time
+    factory_like:
+      records_from_start_fraction:
+        value: 0.3
+        source: assumption
+        note: the rest arrive (rent start) during the stagger period
+      p_early_end:
+        value: 0.25
+        source: assumption
+        note: machine goes back at rent end
+      p_breakdown_unlogged:
+        value: 0.1
+        source: assumption
+      minor_stop_logged_fraction:
+        value: 0.0
+        source: assumption
+      p_missing_fault_code:
+        value: 0.9
+        source: assumption
+        note: about 0.8 after the line multiplier and clipping
+      p_missing_downtime:
+        value: 0.05
+        source: assumption
+      p_missing_component:
+        value: 0.9
+        source: assumption
+        note: about 0.8 after the line multiplier and clipping
+      p_fault_misclassified:
+        value: 0.05
+        source: assumption
+      timestamp_rounding:
+        value: hour
+        source: assumption
+      p_pm_unlogged:
+        value: 0.0
+        source: assumption
+        note: 'unused: pm_logged is false'
+      line_multiplier_sigma:
+        value: 0.4
+        source: assumption
+        note: lognormal with mean 1
+      pm_logged:
+        value: false
+        source: assumption
+        note: the factory has no PM records
+      p_missing_wait:
+        value: 0.1
+        source: assumption
+      fields_not_kept:
+        value:
+        - install_date
+        - line_id
+        - criticality
+        - hours_per_day
+        - end_time
+        - repair_min
+        source: assumption
+        note: in neither document; machines are rented, so true age is unknown
