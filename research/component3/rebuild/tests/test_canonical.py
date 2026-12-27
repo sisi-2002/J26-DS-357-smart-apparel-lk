@@ -45,6 +45,7 @@ def events_df(**overrides) -> pd.DataFrame:
         "fault_code": ["F01", NaN, "thread_break"],
         "component": ["hook", NaN, NaN],
         "downtime_min": [120.0, NaN, 5.0],
+        "wait_min": [NaN, NaN, NaN],
         "repair_min": [90.0, NaN, NaN],
         "data_source": ["simulated", "simulated", "simulated"],
     }
@@ -391,3 +392,52 @@ def test_inputs_are_not_mutated_and_missing_values_stay_missing():
     pd.testing.assert_frame_equal(events, events_before)
     assert events["fault_code"].isna().sum() == 1
     assert machines["install_date"].isna().sum() == 1
+
+
+# ----------------------------------------------------------------- waiting time
+
+
+def wait_report(event_type="breakdown", downtime=60.0, wait=20.0, repair=40.0, **kwargs):
+    events = events_df(
+        event_type=[event_type, "pm", "minor_stop"],
+        end_time=[pd.NaT] * 3,
+        downtime_min=[downtime, NaN, NaN],
+        wait_min=[wait, NaN, NaN],
+        repair_min=[repair, NaN, NaN],
+    )
+    return validate_events(events, machines_df(), **kwargs)
+
+
+@pytest.mark.parametrize("wait, repair", [(20.0, 40.0), (0.0, 60.0), (60.0, 0.0), (60.0, NaN), (NaN, 40.0), (20.0, 41.0)])
+def test_valid_wait(wait, repair):
+    assert wait_report(wait=wait, repair=repair).issues == ()
+
+
+def test_wait_without_downtime_is_allowed():
+    assert wait_report(downtime=NaN).issues == ()
+
+
+def test_negative_wait():
+    [issue] = wait_report(wait=-1.0, repair=NaN).issues
+    assert (issue.rule, issue.column) == ("out_of_range", "wait_min")
+
+
+@pytest.mark.parametrize("event_type", ["breakdown", "pm", "minor_stop"])
+def test_wait_exceeds_downtime(event_type):
+    [issue] = wait_report(event_type, wait=60.5, repair=NaN).issues
+    assert (issue.rule, issue.column, issue.key) == ("wait_exceeds_downtime", "wait_min", "E1")
+
+
+def test_wait_plus_repair_must_match_downtime():
+    [issue] = wait_report(repair=50.0).issues
+    assert issue.rule == "wait_repair_mismatch" and "70.0" in issue.message
+    assert wait_report(repair=50.0, downtime_tolerance_min=10.0).ok
+
+
+def test_wait_repair_rule_is_for_breakdowns_only():
+    assert wait_report("pm", repair=50.0).ok
+
+
+def test_wait_column_must_be_present():
+    report = validate_events(events_df().drop(columns="wait_min"), machines_df())
+    assert [(i.rule, i.column) for i in report.issues] == [("missing_column", "wait_min")]

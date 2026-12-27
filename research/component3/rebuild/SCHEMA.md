@@ -31,14 +31,17 @@ The format is implemented in `canonical/schema.py` and checked by
 | fault_code | str | no | |
 | component | str | no | |
 | downtime_min | float | no | ≥ 0; within tolerance (default 1 min) of `end_time − timestamp` when both are given |
-| repair_min | float | no | ≥ 0 |
+| wait_min | float | no | ≥ 0; ≤ downtime_min when both are given |
+| repair_min | float | no | ≥ 0; for a breakdown, wait_min + repair_min must be within tolerance of downtime_min when all three are given |
 | data_source | str | yes | same set as machines; must equal its machine's data_source |
 
 ### Event types
 
 - **breakdown**: an unplanned failure that needed a repair. The repair is not
   a separate event. Its completion is the breakdown's `end_time`, and the time
-  spent on it goes in `downtime_min` / `repair_min`.
+  spent on it goes in `downtime_min`, split into `wait_min` (waiting for the
+  mechanic) and `repair_min` (the repair itself). `downtime_min` counts from
+  when the machine stopped, so it includes the wait.
 - **pm**: planned or preventive maintenance.
 - **minor_stop**: a short stoppage or warning cleared without a full breakdown
   repair, such as a thread break or a jam fixed by the operator. It is
@@ -47,13 +50,25 @@ The format is implemented in `canonical/schema.py` and checked by
   treat "this source records no minor stops" as missing, not as zero
   (Phase 4).
 
+### Event types a source does not record
+
+A source may not record some event types at all. The factory downtime book, for
+example, holds breakdowns only: no PM and no minor stops. The tables have no
+field for this, so each source states it beside them as
+`recording.event_types_recorded`, in the simulator's `run_meta.json` and in the
+factory import's `import_meta.json`. A type that is not listed is **unknown**
+for that source, including inside the record window. Phase 4 must read this
+list and must never turn an unlisted type into a zero count or a "never
+serviced" feature.
+
 ## Record window: observation coverage and censoring
 
 `records_start` and `records_end` give the period during which records were
 kept for that machine. Both dates are inclusive of the whole day.
 
-- **Inside the window**, the record is taken as complete. No events of a type
-  means *observed, none occurred*.
+- **Inside the window**, the record is taken as complete for the event types the
+  source records (see above). No events of such a type means *observed, none
+  occurred*.
 - **Outside the window**, nothing is known. Having no events there means
   *unknown*, not "no events". Labels and features must treat time outside the
   window as censored or missing (Phase 4).
@@ -69,6 +84,7 @@ Each adapter sets the window:
 |---|---|
 | Simulator | the simulated period, known exactly |
 | Factory logbook | first and last entry for that machine, or the book's date range, confirmed with the factory |
+| Factory rent list + downtime book | the overlap of the rent period and the book's dates (`adapters/README.md`) |
 | Azure PdM | undecided: in Phase 3, report the first and last date of each file first. Likely one window for all machines, starting when every stream is present. |
 
 With the Azure option above, earlier maintenance is past history only, yet the
@@ -106,6 +122,8 @@ Phase 3 has to settle how that history is carried.
 | after_as_of | error | timestamp or end_time is after `as_of` (only when `as_of` is passed) |
 | end_before_start | error | end_time is before timestamp |
 | downtime_mismatch | error | downtime_min disagrees with end_time − timestamp beyond the tolerance |
+| wait_exceeds_downtime | error | wait_min is greater than downtime_min |
+| wait_repair_mismatch | error | breakdown only: wait_min + repair_min disagrees with downtime_min beyond the tolerance |
 | duplicate_event | warning | same machine_id + timestamp + event_type more than once (legitimate in Azure, where simultaneous component failures are separate rows) |
 | long_downtime | warning | downtime_min above the threshold (default 1440 min = 24 h, configurable) |
 

@@ -163,7 +163,8 @@ def _map_error(err: dict[str, Any]) -> tuple[Optional[str], str, str]:
     # Custom rules raised by model/field validators keep their own code.
     if kind in {"tz_aware"}:
         return column, kind, f"{err['msg']} (got {value!r})"
-    if kind in {"end_before_start", "downtime_mismatch", "records_end_before_start", "records_before_install"}:
+    if kind in {"end_before_start", "downtime_mismatch", "wait_exceeds_downtime", "wait_repair_mismatch",
+                "records_end_before_start", "records_before_install"}:
         return column, kind, err["msg"]
     return column, "bad_value", f"{err['msg']} (got {value!r})"
 

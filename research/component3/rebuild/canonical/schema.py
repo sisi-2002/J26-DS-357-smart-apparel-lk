@@ -61,6 +61,7 @@ EVENT_COLUMNS: tuple[str, ...] = (
     "fault_code",
     "component",
     "downtime_min",
+    "wait_min",
     "repair_min",
     "data_source",
 )
@@ -135,6 +136,7 @@ class EventRecord(BaseModel):
     fault_code: Optional[str] = None
     component: Optional[str] = None
     downtime_min: Optional[float] = Field(default=None, ge=0)
+    wait_min: Optional[float] = Field(default=None, ge=0)
     repair_min: Optional[float] = Field(default=None, ge=0)
     data_source: DataSource
 
@@ -163,6 +165,33 @@ class EventRecord(BaseModel):
                         "column": "downtime_min",
                         "downtime": self.downtime_min,
                         "elapsed": round(elapsed, 3),
+                        "tolerance": tolerance,
+                    },
+                )
+        return self
+
+    @model_validator(mode="after")
+    def _waiting(self, info: ValidationInfo) -> "EventRecord":
+        if self.wait_min is None or self.downtime_min is None:
+            return self
+        if self.wait_min > self.downtime_min:
+            raise PydanticCustomError(
+                "wait_exceeds_downtime",
+                "wait_min {wait} is greater than downtime_min {downtime}",
+                {"column": "wait_min", "wait": self.wait_min, "downtime": self.downtime_min},
+            )
+        if self.event_type is EventType.BREAKDOWN and self.repair_min is not None:
+            tolerance = (info.context or {}).get("downtime_tolerance_min", DEFAULT_DOWNTIME_TOLERANCE_MIN)
+            total = self.wait_min + self.repair_min
+            if abs(total - self.downtime_min) > tolerance:
+                raise PydanticCustomError(
+                    "wait_repair_mismatch",
+                    "wait_min + repair_min = {total} min disagrees with downtime_min {downtime} "
+                    "(tolerance {tolerance} min)",
+                    {
+                        "column": "wait_min",
+                        "total": round(total, 3),
+                        "downtime": self.downtime_min,
                         "tolerance": tolerance,
                     },
                 )

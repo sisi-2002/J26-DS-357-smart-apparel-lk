@@ -117,6 +117,7 @@ def record(history: TrueHistory, preset: RecordingPreset) -> RecordedRun:
         "fault_code": codes,
         "component": component,
         "downtime_min": downtime,
+        "wait_min": np.nan,
         "repair_min": repair,
         "data_source": "simulated",
     })
