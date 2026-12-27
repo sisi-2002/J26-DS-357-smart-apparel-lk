@@ -124,7 +124,9 @@ def test_high_and_low():
 
 def test_little_history():
     text = explain(facts(days_observed=60, breakdowns=5, average_breakdowns=1.7, own_share=0.25))
-    assert text.endswith("(about 2 is average). With 60 days of records, this is still mostly based on the average for its type.")
+    assert text.endswith("(about 2 is average). Only 60 days of records, so the average for its type still counts for more than its own record.")
+    assert "Only 1 day of records, so" in explain(facts(days_observed=1, breakdowns=1, average_breakdowns=0.03, own_share=1 / 181))
+    assert "counts for more" not in explain(facts(own_share=0.5))  # exactly half is not less than half
 
 
 def test_new_machine_and_unknown_type():
@@ -136,7 +138,8 @@ def test_new_machine_and_unknown_type():
     assert explain(both) == ("About average for the next 30 days. There are no records yet and its type is not known to the model, "
                              "so this is based on the average of all machines.")
     assert "Its type is not known to the model" in explain(facts(type_known=False))
-    assert explain(facts(type_known=False, own_share=0.3)).count("not known") == 1
+    assert explain(facts(type_known=False, days_observed=60, own_share=0.25)).endswith(
+        "Only 60 days of records and its type is not known to the model, so the average of all machines still counts for more than its own record.")
 
 
 def test_closure_week():

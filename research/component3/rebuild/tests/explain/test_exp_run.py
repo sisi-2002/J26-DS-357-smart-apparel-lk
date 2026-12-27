@@ -100,12 +100,21 @@ GOOD = Facts(horizon=30, risk=0.70, comparison=0.60, contributions={"type": 0.02
     (("Higher", "Lower"), "level"), (("its own record, 18", "its machine type (overlock), with more breakdowns than average. 18"), "driver"),
     (("18", "17"), "numbers of the record"), (("about 12", "about 14"), "numbers of the record"), (("30 days;", "14 days;"), "horizon"),
     (("main risk driver", "because of the main risk driver"), "banned word"), (("average).", "average). One. Two."), "too long"),
-    (("average).", "average). There are no records yet."), "new machine"), (("average).", "average), still mostly based on the average."), "little history"),
+    (("average).", "average). There are no records yet."), "new machine"), (("average).", "average). Only 400 days of records, so the average for its type still counts for more than its own record."), "little history"),
     (("average).", "average), type not known to the model."), "unknown type")])
 def test_the_sentence_check_finds_mistakes(change, problem):
     rules, text = RULES["part4_wording"], explain(GOOD)
     assert problems(text, GOOD, rules) == []
     assert change[0] in text and problem in problems(text.replace(*change), GOOD, rules)
+
+
+def test_the_sentence_check_reads_the_little_history_sentence():
+    rules, f = RULES["part4_wording"], replace(GOOD, days_observed=150, breakdowns=9, average_breakdowns=4.5, own_share=0.29)
+    text = explain(f)
+    assert problems(text, f, rules) == []
+    for a, b, problem in (("Only 150", "Only 160", "numbers of the little history"), ("for its type", "of all machines", "numbers of the little history"),
+                          ("so the average", "and the average", "little history")):
+        assert a in text and problem in problems(text.replace(a, b), f, rules)
 
 
 def test_the_check_agrees_with_the_template_on_random_facts():

@@ -60,8 +60,12 @@ def problems(text: str, f: Facts, rules: dict) -> list[str]:
         bad.append("horizon")
     if (f.days_observed == 0) != ("There are no records yet" in text):
         bad.append("new machine")
-    if (0 < f.days_observed and f.own_share < 0.5) != ("still mostly based on" in text):
+    m = re.search(r"Only (\d+) days? of records( and its type is not known to the model)?, so the average (for its type|of all machines) "
+                  r"still counts for more than its own record\.", text)
+    if (0 < f.days_observed and f.own_share < 0.5) != bool(m) or bool(m) != ("counts for more" in text):
         bad.append("little history")
+    if m and (int(m[1]) != f.days_observed or (m[3] == "for its type") != f.type_known):
+        bad.append("numbers of the little history")
     if f.type_known == ("not known to the model" in text):
         bad.append("unknown type")
     if any(w in text.lower() for w in rules["banned"]):

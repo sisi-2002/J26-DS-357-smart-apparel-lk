@@ -66,14 +66,14 @@ def _driver_text(f: Facts, group: str) -> str:
 
 
 def _basis(f: Facts) -> Optional[str]:
-    """Said when the forecast rests mostly on an average, not on this machine's own record."""
+    """Said when an average counts for more than this machine's own record."""
     average = "the average for its type" if f.type_known else "the average of all machines"
+    unknown = "" if f.type_known else " and its type is not known to the model"
     if f.days_observed == 0:
-        known = "" if f.type_known else " and its type is not known to the model"
-        return f"There are no records yet{known}, so this is based on {average}."
+        return f"There are no records yet{unknown}, so this is based on {average}."
     if f.own_share < 0.5:
-        records = f"With {_count(f.days_observed, 'day', 'days')} of records, this is still mostly based on {average}"
-        return f"{records}." if f.type_known else f"{records}, as its type is not known to the model."
+        return (f"Only {_count(f.days_observed, 'day', 'days')} of records{unknown}, so {average} still counts for more "
+                "than its own record.")
     return None if f.type_known else "Its type is not known to the model, so the average of all machines is used for that part."
 
 
