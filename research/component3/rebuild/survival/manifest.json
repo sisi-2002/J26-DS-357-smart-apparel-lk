@@ -1,0 +1,29 @@
+{
+ "simulated": true,
+ "protocol": "7d5134bdae337296e4de78e9f387c653208317d5bd97a2fb7bfb8c070ba342df",
+ "rules": "f0bd033f200740e2531361ec5b17ceca5a5098d3a7d4f8b75a7e8eab7b8b1f44",
+ "code": "8bb21667d31f38405bdb261c7b18728961035b5cd5049bf919620efafc2fb2f4",
+ "results": "ae1ad1c414745e18cea2fbb49a66c04a8ae79ab55dc5afeab146047b653ec25f",
+ "data": {
+  "simulated_v1_calibrated_factory_like_s42/features.csv.gz": "40ad8f40a5b627bdfeed388dfe9043c2fbe7af22482e089b2078c44a70a92ce1",
+  "simulated_v1_calibrated_factory_like_s42/labels_recorded.csv.gz": "62723467ca7fec0b80848716a7f4a086cc40d9346718719cf71bd50afb9b10d0",
+  "simulated_v1_calibrated_complete_s42/features.csv.gz": "adbc649dcabc205089109805af6c14ce926834c2d4341d3e755a8b05942e0f3d",
+  "simulated_v1_calibrated_complete_s42/labels_recorded.csv.gz": "3db735fb6467034a3aae20cd7a89c562d27723e18fdc468feb4d4c246c79f833",
+  "simulated_v1_calibrated_typical_s42/features.csv.gz": "7c518c7584aebc6ba6d9fe53f7609c85377e126a5a89d6cda0ef7da647a8e972",
+  "simulated_v1_calibrated_typical_s42/labels_recorded.csv.gz": "00ab34fd57b0ed51e4f881689b6aed6da20040cee14f0d18aabe0ec85c8e2fb4",
+  "simulated_v1_calibrated_poor_s42/features.csv.gz": "81ab5491af5b654fc29db2a0e361bc1ed9f2b6b7e815f01f2b1656bfdc8aad72",
+  "simulated_v1_calibrated_poor_s42/labels_recorded.csv.gz": "a101895b5406cb5615a602a1f15da235efb169bcecc1ad22ee6edeaf82ec1d0a"
+ },
+ "environment": {
+  "python": "3.13.2",
+  "numpy": "2.2.6",
+  "pandas": "2.3.2",
+  "scikit-learn": "1.7.1",
+  "scipy": "1.18.1",
+  "xgboost": "3.0.5",
+  "git_commit": "ee106cdd73ae3fb94053e2d23aea87fe874f1dc9",
+  "uncommitted_code": false,
+  "scikit-survival": "0.26.0",
+  "matplotlib": "3.11.2"
+ }
+}
