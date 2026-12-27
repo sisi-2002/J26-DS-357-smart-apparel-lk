@@ -264,6 +264,16 @@ If a target is missed, the run still completes but the report flags it.
 realistic / too high / too low + their own low–typical–high estimate. Update the YAML with
 `source: expert:<id>` and keep the change log (git) as evidence.
 
+`python -m simulator.review_pack --config simulator/config/v1_calibrated.yaml --seed 42 --out
+simulator/runs` writes the pack: a printable questionnaire, a CSV for the answers, three simulated
+machine histories laid out like a downtime book, and interviewer notes.
+- The main part has the most important questions for a 30-45 minute interview. The rest of the
+  parameters an expert can judge are in the appendix.
+- Every `assumption` parameter must have a question or a stated modelling reason
+  (`review_questions.py`), or the command fails. Parameters already sourced to an expert drop out.
+- The histories show true simulated breakdowns with faults filled in, for machines at the 10th,
+  50th and 90th percentile of breakdown count. All files are labelled SIMULATED.
+
 ## 12. v1 implementation decisions
 
 These settle points that §1–§8 leave open or get slightly wrong. Values introduced here are
