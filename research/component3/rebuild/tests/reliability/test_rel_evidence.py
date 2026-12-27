@@ -7,7 +7,7 @@ from scipy.special import expit
 from comparison.metrics import machine_draws, top10, weighted_ap
 from reliability.evidence import clustered_covariance, design, evidence_test, fit_logit, holm, verdict
 from reliability.plan import load_plan
-from reliability.ranking import preset_minus_complete, ranking_verdict, weighted_top10
+from reliability.ranking import preset_minus_complete, ranking_verdict, top10_interval, weighted_top10
 
 
 def panel(seed, machines=250, weeks=9, c=0.0, d=0.0, shared=0.3):
@@ -95,6 +95,15 @@ def test_same_order_but_too_low_reads_as_ranking_survives():
     assert m.at["average_precision", "complete"] == pytest.approx(direct)
     v = ranking_verdict(t, load_plan()["D_ranking_vs_probability"])
     assert v["wording"] == "ranking survives, probabilities do not"
+
+
+def test_seed_check_is_the_same_interval_under_another_seed():
+    r = np.random.default_rng(3)
+    blocks = [pd.DataFrame({"machine_id": [f"M{i % 40:02d}" for i in range(160)], "landmark": np.repeat(pd.date_range("2024-07-01", periods=4, freq="7D"), 40),
+                            **{f"y{h}": r.integers(0, 2, 160) for h in (7, 14, 30)}, **{f"{s}{h}": r.random(160).round(1) for s in "ab" for h in (7, 14, 30)}})]
+    t = preset_minus_complete(blocks, draws=200, seed=5).query("metric == 'top10_hits' and horizon == 'mean'").iloc[0]
+    assert top10_interval(blocks, draws=200, seed=5) == pytest.approx((t.low, t.high))
+    assert top10_interval(blocks, draws=200, seed=6) != pytest.approx((t.low, t.high))
 
 
 def test_a_narrow_miss_is_not_called_survival():

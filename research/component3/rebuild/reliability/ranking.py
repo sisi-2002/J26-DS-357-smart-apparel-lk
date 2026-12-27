@@ -41,6 +41,18 @@ def _score(metric: str, y: np.ndarray, p: np.ndarray, date: np.ndarray, w: np.nd
     return (w @ ((p - y) ** 2 if metric == "brier" else p - y)) / w.sum(axis=1)
 
 
+def top10_interval(blocks: Sequence[pd.DataFrame], *, draws: int, seed: int) -> tuple[float, float]:
+    """The Top-10 interval of ``preset_minus_complete`` under another bootstrap seed, to see how stable a verdict is."""
+    names = np.unique(np.concatenate([d["machine_id"].to_numpy(dtype=str) for d in blocks]))
+    weights, per_fold = machine_draws(names, draws, seed), []
+    for d in blocks:
+        w, date = weights[:, np.searchsorted(names, d["machine_id"].to_numpy(dtype=str))], d["landmark"].to_numpy()
+        per_fold.append(np.mean([weighted_top10(d[f"y{h}"].to_numpy(dtype=float), d[f"a{h}"].to_numpy(), date, w)
+                                 - weighted_top10(d[f"y{h}"].to_numpy(dtype=float), d[f"b{h}"].to_numpy(), date, w) for h in HORIZONS], axis=0))
+    low, high = np.quantile(np.mean(per_fold, axis=0), [0.025, 0.975])
+    return float(low), float(high)
+
+
 def preset_minus_complete(blocks: Sequence[pd.DataFrame], *, draws: int, seed: int) -> pd.DataFrame:
     """Per metric and horizon (and their mean): preset minus complete, with 95% intervals.
 
