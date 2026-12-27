@@ -14,6 +14,8 @@ from pathlib import Path
 
 import yaml
 
+from dataset.protocol import ReservedSeedError, refuse_reserved_seed
+
 from .config import PRESET_NAMES, ConfigError, load_config
 from .engine import simulate_truth
 from .truth import calibration_check, compute_true_risk
@@ -38,7 +40,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--override", action="append", default=[], type=_parse_override, metavar="PATH=VALUE",
                     help="replace a parameter value, e.g. fleet.n_machines=40 (its source is kept)")
     ap.add_argument("--overwrite", action="store_true", help="replace existing run folders")
+    ap.add_argument("--final-evaluation", action="store_true",
+                    help="allow a seed reserved for the final test (protocol/protocol_v1.yaml); final evaluation only")
     args = ap.parse_args(argv)
+    try:
+        refuse_reserved_seed(args.seed, final_evaluation=args.final_evaluation)
+    except ReservedSeedError as exc:
+        print(exc, file=sys.stderr)
+        return 2
 
     try:
         cfg = load_config(args.config, dict(args.override))

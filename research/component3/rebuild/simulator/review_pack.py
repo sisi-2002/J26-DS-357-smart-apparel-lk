@@ -19,6 +19,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from dataset.protocol import refuse_reserved_seed
+
 from .config import ConfigError, SimConfig, load_config
 from .engine import TrueHistory, simulate_truth
 from .review_questions import (
@@ -222,6 +224,7 @@ def interviewer_notes(cfg: SimConfig, seed: int, questions: list[Question], pick
 def write_pack(cfg: SimConfig, seed: int, out: Path, *, overwrite: bool = False) -> Path:
     if not cfg.is_calibrated:
         raise ValueError(f"config {cfg.name!r} is not calibrated; the histories would not match our stated rates")
+    refuse_reserved_seed(seed)
     if seed == cfg.calibration_seed:
         raise ValueError(f"seed {seed} is this config's calibration seed; use another")
     folder = Path(out) / f"simulated_review_pack_{cfg.name}_s{seed}"

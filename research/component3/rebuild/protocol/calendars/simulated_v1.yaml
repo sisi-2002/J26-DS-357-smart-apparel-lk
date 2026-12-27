@@ -1,0 +1,11 @@
+# Planned factory calendar of the SIMULATED fleet (config v1). A real factory publishes its
+# holidays in advance, so features may use this file. It is declared here by hand and never
+# read from the simulator's config; a test checks that the two agree.
+name: simulated_v1
+valid_from: 2023-01-01   # a window outside valid_from..valid_to is an error, never a blank
+valid_to: 2026-01-30
+working_weekdays: [0, 1, 2, 3, 4, 5]   # Mon=0 ... Sat=5
+yearly_closures:         # inclusive, MM-DD, every year
+  - ["04-13", "04-19"]
+  - ["12-24", "12-31"]
+closures: []             # inclusive, YYYY-MM-DD, for closures that move from year to year

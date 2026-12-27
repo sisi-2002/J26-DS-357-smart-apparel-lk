@@ -19,6 +19,8 @@ from typing import Optional
 
 import yaml
 
+from dataset.protocol import refuse_reserved_seed
+
 from . import SIMULATOR_VERSION
 from .config import PRESET_NAMES, ConfigError, SimConfig, parse_config
 from .engine import TrueHistory, simulate_truth
@@ -94,6 +96,7 @@ def _overrides(n_machines: int, eta: dict[str, float], lambda0: float) -> dict:
 def calibrate(config_path: Path, *, seed: int = DEFAULT_SEED, fleet_multiplier: int = DEFAULT_FLEET_MULTIPLIER,
               target_basis: str = "true", rate_tol: float = 0.005, share_tol: float = 0.005,
               max_iter: int = 25) -> CalibrationResult:
+    refuse_reserved_seed(seed)
     basis, preset = parse_target_basis(target_basis)
     if basis == "recorded":
         raise NotImplementedError(

@@ -1,0 +1,103 @@
+# Validation protocol v1, Component 3. Committed before any model is run.
+# Any change after a model has been run needs a new file (protocol_v2.yaml) and a reason.
+name: protocol_v1
+
+landmarks:
+  first: 2023-01-02        # a Monday; the weekly grid runs both ways from this date
+  step_days: 7             # always at 00:00
+horizons_days: [7, 14, 30]
+label: "at least one breakdown on days t .. t+h-1, i.e. in [t, t+h) with t at 00:00"
+
+eligibility:
+  # The outcome is never consulted. Machines with little or no history are kept.
+  shared: "days t .. t+29 are all inside the machine's record window; one cohort for 7, 14 and 30 days"
+  per_horizon: "days t .. t+h-1 are inside the record window, separately for each h; row counts are reported per horizon"
+  by_source: {simulated: shared, azure_pdm: shared, factory: per_horizon}
+
+data:
+  development_seed: 42
+  development_end: 2025-06-30   # later rows of the development seed are never written
+  # Declared 2026-12-27. Not generated until the final evaluation: the simulator CLI, the review
+  # pack, calibration and the dataset builder refuse them. The simulator config must be final
+  # (expert review done) first. If it changes, the seed-42 data and all development are redone.
+  reserved_seeds: [910101, 910102, 910103, 910104, 910105]
+  presets: [complete, typical, poor, factory_like]
+  simulated_calendar: calendars/simulated_v1.yaml
+
+# A landmark is in a block only if days t .. t+29 are all inside it, whatever the horizon,
+# so no label window crosses into the next block. All dates are inclusive.
+folds:
+  - {name: F1, train: [2023-01-01, 2024-03-31], calibration: [2024-04-01, 2024-06-30], evaluation: [2024-07-01, 2024-09-30]}
+  - {name: F2, train: [2023-01-01, 2024-06-30], calibration: [2024-07-01, 2024-09-30], evaluation: [2024-10-01, 2024-12-31]}
+  - {name: F3, train: [2023-01-01, 2024-09-30], calibration: [2024-10-01, 2024-12-31], evaluation: [2025-01-01, 2025-03-31]}
+  - {name: F4, train: [2023-01-01, 2024-12-31], calibration: [2025-01-01, 2025-03-31], evaluation: [2025-04-01, 2025-06-30]}
+final: {name: FINAL, train: [2023-01-01, 2025-03-31], calibration: [2025-04-01, 2025-06-30], evaluation: [2025-07-01, 2025-12-31]}
+
+feature_sets:
+  breakdown_only: "what factory_like and the factory import can supply, plus planned working days"
+  breakdown_only_nocal: "breakdown_only without working_days_next_*"
+  full: "breakdown_only plus PM, minor stops, faults, repair time and machine age where recorded"
+  missing_calendar_rule: >
+    A model trained with working_days_next_* is never given blanks for them. A source without a
+    declared calendar can only use breakdown_only_nocal.
+
+training:
+  labels: recorded          # all a real factory would have
+  rows: "each preset trains and calibrates on its own eligible rows"
+  tuning: >
+    Inside the training block only. Phase 6 commits its model list and parameter grids before the
+    first run.
+calibration:
+  method: sigmoid           # the same method for every model
+  fit_on: "the calibration block only; never the training or evaluation block"
+
+selection:
+  data: "seed 42, development folds F1-F4, evaluation blocks"
+  labels: recorded
+  probabilities: calibrated
+  cell: {preset: factory_like, feature_set: breakdown_only}
+  score: "mean Brier with equal weight per horizon and per fold; lowest wins"
+  tie: {max_brier_difference: 0.001, then: "highest mean average precision, same weights"}
+  result: >
+    One model type. It is refitted in every preset x feature-set cell, including
+    breakdown_only_nocal, so only record quality varies between presets.
+  secondary: "the winner of each cell by the same rule, to show whether conclusions depend on the model type"
+
+comparisons_between_presets:
+  evaluate_on: true_labels   # recorded labels differ between presets
+  rows: >
+    Primary: only (machine, landmark) rows eligible in all four presets. Each preset still trains on
+    its own eligible rows. Secondary: each preset's own evaluation rows.
+  primary: "train on recorded labels, evaluate on true labels: the total effect of poor records"
+  diagnostic:
+    what: "train and calibrate on true labels with the same recorded features, evaluate on true labels"
+    why: "separates damage to the features from damage to the training labels"
+    status: "secondary; IMPOSSIBLE IN A REAL FACTORY; never used for selection or for any served model"
+
+final_evaluation:
+  runs: once
+  primary: "refit the frozen procedure on each reserved seed, then test on that seed's July-December 2025"
+  secondary: "apply the frozen seed-42 model (FINAL train and calibration blocks) unchanged to the same rows"
+  report: "each seed, and the mean and range over the five seeds"
+
+reporting:
+  metrics: [brier, average_precision, roc_auc, ece, top10_capture, ordering_violations]
+  beside_every_metric: [rows, machines, positives, prevalence]
+  uncertainty: "paired bootstrap clustered by machine (machine within seed for the final evaluation)"
+  closures: >
+    Every result is given for all rows, and again without rows whose own horizon window includes a
+    planned closure day.
+
+real_factory:
+  model: "the frozen seed-42 factory_like model, fitted on the FINAL train and calibration blocks"
+  feature_set: >
+    breakdown_only if the factory gives its closure dates before predictions are made, otherwise
+    breakdown_only_nocal. Never the calendar model with blanks.
+  rules:
+    - "No fitting, recalibration, tuning or threshold choice on the records used for testing."
+    - "Machine-type names are mapped to the model's types in a file committed before predictions are made."
+    - "Every eligible week is reported, including machines with no history, with row counts per horizon."
+    - "Held-out book rows, rows without a machine number and weeks with no entries are reported beside the results."
+  limitations:
+    - "Rent end may depend on breakdowns, so dropping a machine's last weeks may not be neutral."
+    - "Missing pages and unassigned rows read as 'no breakdown' inside the record window."
