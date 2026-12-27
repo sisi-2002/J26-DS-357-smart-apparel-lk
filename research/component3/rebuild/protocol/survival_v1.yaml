@@ -1,0 +1,135 @@
+# Phase 6b: survival analysis. Candidates, rules and limits, committed before any result is computed.
+# Used under protocol_v1.yaml. Any change after a result has been seen needs a new file and a reason.
+# SIMULATED DATA only.
+name: survival_v1
+protocol: protocol_v1
+candidates: candidates_v1
+declared: 2026-12-27
+
+scope:
+  data: "seed 42, folds F1-F4. No reserved seed. No simulator change."
+  already_seen: >
+    MODEL_COMPARISON.md: the shrunk rate has a lower Brier score than logistic regression and Random Forest at
+    7, 14 and 30 days in the same cell. Cox and Random Survival Forest are close relatives of those, so the
+    selection rule below is not blind. RELIABILITY.md: bias and calibration of the shrunk rate per preset.
+  known_limits:
+    - >
+      Every row has at least 30 days of follow-up inside its block (protocol eligibility: shared), so up to
+      day 30 nothing is censored. This phase tests curve shape and model type, not the handling of censoring.
+    - "All landmarks are Mondays, so Kaplan-Meier, Cox and the forest learn that day 7 is a Sunday."
+    - "The curves are for RECORDED breakdowns. Unlogged breakdowns make them too optimistic."
+
+outcome:
+  name: "time to next breakdown"        # never "remaining useful life": machines are repaired and keep running
+  days: >
+    T = whole days from the landmark (00:00) to the first recorded breakdown, counted from 1, so T = 1 is a
+    breakdown on day t. S(h) = P(T > h) = no recorded breakdown on days t .. t+h-1, so S(7) = 1 - p7.
+  censored: "at the machine's record end or the end of the row's block, whichever is earlier"
+  events_after_block_end: "never read; the seed-42 files continue into the locked final period"
+  must_reproduce: [y7, y14, y30]
+  supported_horizon_days: 30
+  fit_and_score: "days 1-30 only; longer follow-up is cut at day 30. A block has 9 weekly dates with 30 days of follow-up but only 4 or 5 with 60."
+
+rows: "those of Phase 6a: Protocol.block_rows, horizon 30"
+features: "the feature set of the cell; machine type one-hot; a column blank in all training rows is dropped"
+
+models:
+  kaplan_meier:
+    what: "Kaplan-Meier curve of the machine type on the training rows (all types together for an unseen type)"
+    grid: [{}]
+  shrunk_rate:
+    what: >
+      The model selected in Phase 6a with its saved settings per fold. The risk of each stage is spread over the
+      planned working days in it, or evenly over the days if none is planned. Must pass through the saved p7,
+      p14 and p30 (within 1e-8).
+    grid: "none: the saved k per fold"
+  cox:
+    what: "Cox proportional hazards, ridge penalty, Efron ties (scikit-survival)"
+    preparation: "median fill with missing flags, scaling, one-hot machine type, as logistic regression in Phase 6a"
+    grid: [{alpha: 1000}, {alpha: 100}, {alpha: 10}, {alpha: 1}]
+  random_survival_forest:
+    what: "Random Survival Forest (scikit-survival); missing values handled by the trees"
+    preparation: >
+      One-hot machine type. Numbers are grouped into at most 64 levels at the training quantiles, as histogram
+      boosting does, because the log-rank split is slow with many distinct values (checked on made-up data:
+      15 to 20 times faster, same accuracy).
+    fixed: {n_estimators: 200, max_features: sqrt, max_samples: 0.25, levels: 64}
+    grid: [{min_samples_leaf: 150}, {min_samples_leaf: 50}, {min_samples_leaf: 20}]
+common: {random_state: 42, threads_per_model: 1}
+
+tuning:
+  inner_validation: "the last two whole quarters of the training block, as in Phase 6a"
+  score: "mean IBS over days 1-30, uncalibrated, equal weight per quarter"
+  exact_tie: "the setting listed first"
+
+calibration:
+  how: >
+    Phase 6a's sigmoid on the log-odds of each stage's probability (days 1-7, 8-14, 15-30), fitted on the
+    calibration block's rows for that stage, for all four candidates. Inside a stage each candidate keeps its
+    own shape: S(t) = S(a) * (raw S(t) / raw S(a)) ^ g, with g chosen so that the stage's end matches.
+  secondary: "scores without calibration"
+
+metrics:
+  ibs: "mean Brier score of S over days 1, 2, ..., 30, equal weight per day and fold; lower is better"
+  c_index:
+    risk_score: "expected days lost within 30 days = sum over days 1-30 of 1 - S(day)"
+    pairs: "one row has a breakdown by day 30 and the other a later one, or none by day 30; equal scores count half"
+    versions: ["all pairs in the fold", "pairs from the same week: the choice a maintenance team makes"]
+  uncertainty: {draws: 2000, seed: 42, cluster: machine, interval: 0.95, paired: "the same draws for every model"}
+
+selection:
+  cell: {preset: factory_like, feature_set: breakdown_only}
+  labels: recorded
+  probabilities: calibrated
+  reference: shrunk_rate
+  adds_something_if: "mean IBS more than 0.001 below the reference AND the 95% interval of the paired difference entirely below 0"
+  min_improvement: 0.001
+  several: "the lowest mean IBS"
+  otherwise: "the shrunk-rate curve is kept, even if another model has a higher C-index"
+
+proportional_hazards:
+  test: >
+    Robust score test of feature x log(day), one feature at a time and for the overall risk score, on the Cox
+    model's training rows of each fold, contributions summed per machine, Holm-adjusted within a fold. The
+    Schoenfeld residuals are the building block.
+  size: "Cox refitted separately for each stage, same penalty and calibration"
+  matters_if: "the per-stage version lowers the mean IBS of Cox by more than 0.001"
+  status: "diagnostic only, never a candidate; if it would pass the selection rule, that is reported for a decision"
+
+app:
+  curve:
+    show_if: "selected model, recorded labels: |mean forecast - observed share| <= 0.02 on every day 1-30, mean over folds"
+    max_gap: 0.02
+    otherwise: "risks at 7, 14 and 30 days only"
+  median:
+    value: "the first day m with S(m) <= 0.5; 'more than 30 days' if S(30) > 0.5"
+    show_if: "share with a breakdown by day m minus the forecast 1 - S(m), all folds pooled"
+    overall_within: 0.05
+    every_group_within: 0.10
+    groups: [[1, 10], [11, 15], [16, 20], [21, 25], [26, 30]]
+    group_counts_if: {min_rows: 200, min_machines: 20}
+    otherwise: "no median"
+  wording: "about half of machines with this record have a breakdown recorded within m days"
+  never: "a curve or a number beyond day 30"
+  correction: "S(t)^(1/c) only with c from an audit (reliability_v1.yaml, part C)"
+  example_figure: "last evaluation week of F4: the machines with the highest, upper-quartile, median and lowest 30-day risk"
+
+secondary:                # never used for selection
+  - "true labels, with and without the correction with c from the 4-week audit"
+  - {cells: {breakdown_only: [complete, typical, poor], full: [complete, typical, poor]}, note: "factory_like lacks the extra records of full"}
+  - "rows whose 30-day window contains no closure"
+
+gaps:                     # descriptive only: not used for selection, tuning or the app's forecasts
+  what: "Kaplan-Meier curve of the gap from one recorded breakdown to the next, by machine type"
+  data: "factory_like records, only events before 2025-07-01"
+  events_before: 2025-07-01
+  gap: "calendar days between the two breakdown dates, start to start; 0 if both are on the same day"
+  start: "only from a recorded breakdown. The time before a machine's first one is left out, and the report says so."
+  censored: "the last gap of each machine, at its record end or 2025-06-30, whichever is earlier; the number is reported"
+  max_days: 180
+  median: "the first day m by which at least half of the gaps have ended"
+  intervals: "2000 draws of whole machines, seed 42, because one machine has many gaps"
+  report: ["gaps, censored gaps and machines per type", "median gap per type with interval", "one figure"]
+  must_say: >
+    Unlogged breakdowns make the gaps look longer. Machines that break down often contribute more gaps, so the
+    curve describes gaps, not machines.
