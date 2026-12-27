@@ -12,7 +12,7 @@ from simulator.cli import main
 from simulator.config import load_config, parse_config
 from simulator.output import _sha256
 
-PRESETS = ["complete", "typical", "poor"]
+PRESETS = ["complete", "typical", "poor", "factory_like"]
 OVERRIDES = [arg for k, v in SMALL.items() for arg in ("--override", f"{k}={v}")]
 
 
@@ -115,6 +115,15 @@ def test_run_meta_contents(out):
     assert "run_meta.json" not in meta["files"]
     typical = json.loads((run_dir(out, "typical") / "run_meta.json").read_text(encoding="utf-8"))
     assert typical["recording"]["minor_stops_logged"] is True
+
+
+def test_run_meta_states_what_factory_like_does_not_record(out):
+    meta = json.loads((run_dir(out, "factory_like") / "run_meta.json").read_text(encoding="utf-8"))
+    rec = meta["recording"]
+    assert rec["event_types_recorded"] == ["breakdown"]
+    assert rec["pm_logged"] is False and rec["minor_stops_logged"] is False
+    assert "install_date" in rec["fields_not_kept"]
+    assert set(meta["counts"]["recorded"]) == {"breakdown"} and meta["counts"]["true"]["pm"] > 0
 
 
 def test_resolved_config_reloads_with_sources(out):

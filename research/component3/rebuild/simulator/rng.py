@@ -35,6 +35,8 @@ STREAM_NAMES: tuple[str, ...] = (
     "rec_misclass_pick",
     "rec_downtime_missing",
     "rec_component_missing",
+    "rec_early_end",
+    "rec_wait_missing",
 )
 FIRST_RECORDING_STREAM = "rec_window"
 

@@ -184,8 +184,12 @@ def write_run(history: TrueHistory, run: RecordedRun, out_dir: Path, *, config_p
         "calibration_seed": history.config.calibration_seed,
         "checks": summary_status(history, check),
         "recording": {
+            "event_types_recorded": list(run.preset.event_types_recorded),
+            "pm_logged": run.preset.pm_logged,
             "minor_stops_logged": run.minor_stops_logged,
             "minor_stop_logged_fraction": run.preset.minor_stop_logged_fraction,
+            "fields_not_kept": list(run.preset.fields_not_kept),
+            "note": "Event types not in event_types_recorded are unknown, not zero (SCHEMA.md).",
             "timestamp_rounding": run.preset.timestamp_rounding,
             "validator_warnings": len(report.warnings),
         },

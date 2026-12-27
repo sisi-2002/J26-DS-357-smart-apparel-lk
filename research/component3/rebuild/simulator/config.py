@@ -25,7 +25,9 @@ CITATION_KEYS = frozenset(
     {"SAHAL2019", "HAEPRAKHON2012", "SILVA2012", "MADUSHANI2015", "COATS", "MANGOAPPS", "KIJIMA1989"}
 )
 MACHINE_TYPES = ("lockstitch", "overlock", "flatlock", "other")
-PRESET_NAMES = ("complete", "typical", "poor")
+PRESET_NAMES = ("complete", "typical", "poor", "factory_like")
+# Optional canonical columns that a preset may never fill (recording.presets.*.fields_not_kept).
+OMITTABLE_FIELDS = ("install_date", "line_id", "criticality", "hours_per_day", "end_time", "wait_min", "repair_min")
 ROUNDING_MODES = ("exact", "hour", "day")
 HORIZONS_DAYS = (7, 14, 30)
 MAX_HORIZON_DAYS = max(HORIZONS_DAYS)
@@ -151,12 +153,25 @@ class RecordingPreset:
     timestamp_rounding: str
     p_pm_unlogged: float
     line_multiplier_sigma: float
+    pm_logged: bool
+    p_missing_wait: float
+    fields_not_kept: tuple[str, ...]
+
+    @property
+    def event_types_recorded(self) -> tuple[str, ...]:
+        kept = ["breakdown"]
+        if self.pm_logged:
+            kept.append("pm")
+        if self.minor_stop_logged_fraction > 0:
+            kept.append("minor_stop")
+        return tuple(kept)
 
 
 @dataclass(frozen=True)
 class RecordingParams:
     day_rounding_time: time
     records_start_stagger_days: int
+    early_end_min_days: int
     presets: dict[str, RecordingPreset]
 
 
@@ -311,6 +326,13 @@ class _Reader:
             return None
         return v
 
+    def boolean(self, path: str) -> Any:
+        v = self._get(path)
+        if v is not None and not isinstance(v, bool):
+            self.problems.append(f"{path}: expected true or false, got {v!r}")
+            return None
+        return v
+
     def date_(self, path: str) -> Any:
         v = self._get(path)
         if isinstance(v, date) and not isinstance(v, datetime):
@@ -329,10 +351,10 @@ class _Reader:
             self.problems.append(f"{path}: expected HH:MM, got {v!r}")
             return None
 
-    def str_list(self, path: str, choices: Optional[tuple] = None) -> Any:
+    def str_list(self, path: str, choices: Optional[tuple] = None, *, allow_empty=False) -> Any:
         v = self._get(path)
-        if not isinstance(v, list) or not v or not all(isinstance(x, str) for x in v):
-            self.problems.append(f"{path}: expected a non-empty list of strings, got {v!r}")
+        if not isinstance(v, list) or not (v or allow_empty) or not all(isinstance(x, str) for x in v):
+            self.problems.append(f"{path}: expected a {'' if allow_empty else 'non-empty '}list of strings, got {v!r}")
             return None
         if choices is not None and not set(v) <= set(choices):
             self.problems.append(f"{path}: {sorted(set(v) - set(choices))} not in {list(choices)}")
@@ -536,12 +558,14 @@ def _build(raw: dict, values: dict, sources: dict, problems: list[str]) -> Optio
             timestamp_rounding=r.string(f"{b}.timestamp_rounding", ROUNDING_MODES),
             p_pm_unlogged=r.prob(f"{b}.p_pm_unlogged"),
             line_multiplier_sigma=r.number(f"{b}.line_multiplier_sigma", lo=0),
+            pm_logged=r.boolean(f"{b}.pm_logged"),
+            p_missing_wait=r.prob(f"{b}.p_missing_wait"),
+            fields_not_kept=r.str_list(f"{b}.fields_not_kept", OMITTABLE_FIELDS, allow_empty=True),
         )
-        if presets[name].p_early_end:
-            problems.append(f"{b}.p_early_end: retirement is not modelled in v1; must be 0")
     recording = RecordingParams(
         day_rounding_time=r.time_("recording.day_rounding_time"),
         records_start_stagger_days=r.number("recording.records_start_stagger_days", lo=0, integer=True),
+        early_end_min_days=r.number("recording.early_end_min_days", lo=1, integer=True),
         presets=presets,
     )
 

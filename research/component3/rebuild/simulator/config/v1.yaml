@@ -157,10 +157,11 @@ calibration_targets:
 recording:
   day_rounding_time: {value: "08:00", source: assumption}
   records_start_stagger_days: {value: 730, source: assumption, note: "staggered starts are uniform over the first 730 emitted days"}
+  early_end_min_days: {value: 90, source: assumption, note: "shortest time between records_start and an early records_end"}
   presets:
     complete:
       records_from_start_fraction: {value: 1.0, source: assumption}
-      p_early_end: {value: 0.0, source: assumption, note: "retirement not modelled in v1"}
+      p_early_end: {value: 0.0, source: assumption, note: "no early ends in this preset"}
       p_breakdown_unlogged: {value: 0.0, source: assumption}
       minor_stop_logged_fraction: {value: 1.0, source: assumption}
       p_missing_fault_code: {value: 0.0, source: assumption}
@@ -170,9 +171,12 @@ recording:
       timestamp_rounding: {value: exact, source: assumption}
       p_pm_unlogged: {value: 0.0, source: assumption}
       line_multiplier_sigma: {value: 0.0, source: assumption}
+      pm_logged: {value: true, source: assumption}
+      p_missing_wait: {value: 0.0, source: assumption}
+      fields_not_kept: {value: [], source: assumption}
     typical:
       records_from_start_fraction: {value: 0.6, source: assumption}
-      p_early_end: {value: 0.0, source: assumption, note: "retirement not modelled in v1"}
+      p_early_end: {value: 0.0, source: assumption, note: "no early ends in this preset"}
       p_breakdown_unlogged: {value: 0.10, source: assumption}
       minor_stop_logged_fraction: {value: 0.5, source: assumption}
       p_missing_fault_code: {value: 0.15, source: assumption}
@@ -182,9 +186,12 @@ recording:
       timestamp_rounding: {value: hour, source: assumption}
       p_pm_unlogged: {value: 0.05, source: assumption}
       line_multiplier_sigma: {value: 0.4, source: assumption, note: "lognormal with mean 1"}
+      pm_logged: {value: true, source: assumption}
+      p_missing_wait: {value: 0.0, source: assumption}
+      fields_not_kept: {value: [wait_min], source: assumption, note: "general logs rarely record waiting time"}
     poor:
       records_from_start_fraction: {value: 0.3, source: assumption}
-      p_early_end: {value: 0.0, source: assumption, note: "retirement not modelled in v1"}
+      p_early_end: {value: 0.0, source: assumption, note: "no early ends in this preset"}
       p_breakdown_unlogged: {value: 0.30, source: assumption}
       minor_stop_logged_fraction: {value: 0.0, source: assumption}
       p_missing_fault_code: {value: 0.40, source: assumption}
@@ -194,3 +201,24 @@ recording:
       timestamp_rounding: {value: day, source: assumption}
       p_pm_unlogged: {value: 0.20, source: assumption}
       line_multiplier_sigma: {value: 0.4, source: assumption, note: "lognormal with mean 1"}
+      pm_logged: {value: true, source: assumption}
+      p_missing_wait: {value: 0.0, source: assumption}
+      fields_not_kept: {value: [wait_min], source: assumption, note: "general logs rarely record waiting time"}
+    factory_like:  # a machine rent list plus a production downtime book (SIMULATOR_SPEC §6, §12)
+      records_from_start_fraction: {value: 0.3, source: assumption, note: "the rest arrive (rent start) during the stagger period"}
+      p_early_end: {value: 0.25, source: assumption, note: "machine goes back at rent end"}
+      p_breakdown_unlogged: {value: 0.10, source: assumption}
+      minor_stop_logged_fraction: {value: 0.0, source: assumption}
+      p_missing_fault_code: {value: 0.90, source: assumption, note: "about 0.8 after the line multiplier and clipping"}
+      p_missing_downtime: {value: 0.05, source: assumption}
+      p_missing_component: {value: 0.90, source: assumption, note: "about 0.8 after the line multiplier and clipping"}
+      p_fault_misclassified: {value: 0.05, source: assumption}
+      timestamp_rounding: {value: hour, source: assumption}
+      p_pm_unlogged: {value: 0.0, source: assumption, note: "unused: pm_logged is false"}
+      line_multiplier_sigma: {value: 0.4, source: assumption, note: "lognormal with mean 1"}
+      pm_logged: {value: false, source: assumption, note: "the factory has no PM records"}
+      p_missing_wait: {value: 0.10, source: assumption}
+      fields_not_kept:
+        value: [install_date, line_id, criticality, hours_per_day, end_time, repair_min]
+        source: assumption
+        note: "in neither document; machines are rented, so true age is unknown"

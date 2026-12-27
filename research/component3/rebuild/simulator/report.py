@@ -174,8 +174,11 @@ def render(history: TrueHistory, check: pd.DataFrame, run: Optional[RecordedRun]
             n_rec = int(rec.get(kind, 0))
             lines.append(f"| {kind} | {n_true} | {n_rec} | {_f(n_rec / n_true if n_true else float('nan'))} |")
         lines += ["", f"Minor stops logged: {'yes' if run.minor_stops_logged else 'no'} "
-                  f"(fraction {run.preset.minor_stop_logged_fraction:g}). Timestamp rounding: "
-                  f"`{run.preset.timestamp_rounding}`."]
+                  f"(fraction {run.preset.minor_stop_logged_fraction:g}). "
+                  f"PM logged: {'yes' if run.preset.pm_logged else 'no'}. Timestamp rounding: "
+                  f"`{run.preset.timestamp_rounding}`.",
+                  "", "An event type that is not logged is unknown in the records, not zero. Fields this preset "
+                  f"never fills: {', '.join(run.preset.fields_not_kept) or 'none'}."]
     return "\n".join(lines) + "\n"
 
 

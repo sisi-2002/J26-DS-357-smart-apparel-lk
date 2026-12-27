@@ -3,7 +3,9 @@
 Uses only the recording streams, so the true history is untouched. Every decision
 draws one uniform per true event (or per machine / line) in a fixed order whatever
 the preset, and an item is dropped when u < p. Presets are therefore nested: an
-event left unlogged under ``typical`` is also unlogged under ``poor``.
+event left unlogged under ``typical`` is also unlogged under ``poor``. ``factory_like``
+shares the same random numbers but describes a different kind of source, so it is not
+part of that nesting.
 """
 from __future__ import annotations
 
@@ -33,6 +35,16 @@ def _clip01(x: np.ndarray) -> np.ndarray:
     return np.clip(x, 0.0, 1.0)
 
 
+def _blank(table: pd.DataFrame, columns: tuple[str, ...]) -> None:
+    """Blank the columns this source does not keep (in place)."""
+    for col in columns:
+        if col in table.columns:
+            if pd.api.types.is_datetime64_any_dtype(table[col]):
+                table[col] = pd.NaT
+            else:
+                table[col] = np.nan if pd.api.types.is_float_dtype(table[col]) else None
+
+
 def record(history: TrueHistory, preset: RecordingPreset) -> RecordedRun:
     streams = make_streams(history.seed)
     cfg, cal, fleet, modes = history.config, history.calendar, history.fleet, history.modes
@@ -48,7 +60,14 @@ def record(history: TrueHistory, preset: RecordingPreset) -> RecordedRun:
     stagger = min(cfg.recording.records_start_stagger_days, emitted_days)
     offset_days = np.where(from_start, 0, np.floor(u_offset * stagger)).astype(int)
     records_start = np.datetime64(cal.emitted_start, "D") + offset_days.astype("timedelta64[D]")
-    records_end = np.full(n, np.datetime64(cal.emitted_end, "D"))
+    # Early end (e.g. rent end): only observation stops, the true history goes on.
+    # Uniform over the days from start + minimum stay up to, not including, the period end.
+    u_early, u_end = streams["rec_early_end"].random(n), streams["rec_early_end"].random(n)
+    room = emitted_days - 1 - (offset_days + cfg.recording.early_end_min_days)
+    early = (u_early < preset.p_early_end) & (room > 0)
+    end_offset = np.where(early, offset_days + cfg.recording.early_end_min_days + np.floor(u_end * room),
+                          emitted_days - 1).astype(int)
+    records_end = np.datetime64(cal.emitted_start, "D") + end_offset.astype("timedelta64[D]")
 
     # Line-level recording quality: lognormal with mean 1.
     sigma = preset.line_multiplier_sigma
@@ -57,7 +76,7 @@ def record(history: TrueHistory, preset: RecordingPreset) -> RecordedRun:
 
     # One uniform per true event per decision, drawn whatever the preset.
     u = {name: streams[name].random(n_ev) for name in
-         ("rec_logged", "rec_fault_missing", "rec_misclass", "rec_misclass_pick", "rec_downtime_missing",
+         ("rec_logged", "rec_wait_missing", "rec_fault_missing", "rec_misclass", "rec_misclass_pick", "rec_downtime_missing",
           "rec_component_missing")}
 
     machine_idx = pd.Index(fleet.machine_id).get_indexer(ev["machine_id"])
@@ -68,7 +87,7 @@ def record(history: TrueHistory, preset: RecordingPreset) -> RecordedRun:
     has_fault = is_bd | is_ms
 
     logged = np.where(is_bd, u["rec_logged"] >= p(preset.p_breakdown_unlogged),
-                      np.where(is_pm, u["rec_logged"] >= p(preset.p_pm_unlogged),
+                      np.where(is_pm, preset.pm_logged & (u["rec_logged"] >= p(preset.p_pm_unlogged)),
                                u["rec_logged"] < preset.minor_stop_logged_fraction))
     day = ev["timestamp"].dt.normalize().to_numpy().astype("datetime64[D]")
     in_window = (day >= records_start[machine_idx]) & (day <= records_end[machine_idx])
@@ -93,6 +112,7 @@ def record(history: TrueHistory, preset: RecordingPreset) -> RecordedRun:
     component[component_missing] = None
 
     downtime_missing = u["rec_downtime_missing"] < p(preset.p_missing_downtime)
+    wait_missing = is_bd & (u["rec_wait_missing"] < p(preset.p_missing_wait))
 
     # Timestamp rounding; end_time follows the recorded timestamp so the row stays consistent.
     ts = ev["timestamp"]
@@ -102,11 +122,14 @@ def record(history: TrueHistory, preset: RecordingPreset) -> RecordedRun:
         t = cfg.recording.day_rounding_time
         ts = ts.dt.normalize() + pd.Timedelta(hours=t.hour, minutes=t.minute)
     downtime = ev["downtime_min"].where(~downtime_missing)
+    wait = ev["waiting_min"].where(~wait_missing)
     repair = ev["repair_min"].where(~downtime_missing)
     end = ts + pd.to_timedelta((downtime * 60).round(), unit="s")
     window_close = pd.to_datetime(records_end[machine_idx]) + pd.Timedelta(days=1)
     cut = (end >= window_close).to_numpy() & downtime.notna().to_numpy()
-    downtime, repair, end = downtime.where(~cut), repair.where(~cut), end.where(~cut)
+    if "end_time" in preset.fields_not_kept:
+        cut = np.zeros(n_ev, dtype=bool)  # nothing to cut: no end_time is written
+    downtime, wait, repair, end = (x.where(~cut) for x in (downtime, wait, repair, end))
 
     out = pd.DataFrame({
         "event_id": ev["event_id"],
@@ -117,11 +140,12 @@ def record(history: TrueHistory, preset: RecordingPreset) -> RecordedRun:
         "fault_code": codes,
         "component": component,
         "downtime_min": downtime,
-        "wait_min": np.nan,
+        "wait_min": wait,
         "repair_min": repair,
         "data_source": "simulated",
     })
     events = out.loc[recorded, list(EVENT_COLUMNS)].reset_index(drop=True)
+    _blank(events, preset.fields_not_kept)
     for col in ("fault_code", "component"):
         events[col] = events[col].astype(object).where(events[col].notna(), None)
 
@@ -136,6 +160,7 @@ def record(history: TrueHistory, preset: RecordingPreset) -> RecordedRun:
         "fault_code_missing": fault_missing,
         "component_missing": component_missing,
         "downtime_missing": downtime_missing,
+        "wait_missing": wait_missing,
         "time_fields_cut_at_window_end": cut,
         "recorded_timestamp": ts,
         "recorded_fault_code": codes,
@@ -152,5 +177,6 @@ def record(history: TrueHistory, preset: RecordingPreset) -> RecordedRun:
         "hours_per_day": fleet.hours_per_day,
         "data_source": "simulated",
     }).loc[:, list(MACHINE_COLUMNS)]
+    _blank(machines, preset.fields_not_kept)
 
     return RecordedRun(preset, machines, events, log, line_mult, preset.minor_stop_logged_fraction > 0)

@@ -28,14 +28,14 @@ def runs(hist):
     return {name: record(hist, p) for name, p in hist.config.recording.presets.items()}
 
 
-@pytest.mark.parametrize("preset", ["complete", "typical", "poor"])
+@pytest.mark.parametrize("preset", ["complete", "typical", "poor", "factory_like"])
 def test_recorded_tables_pass_validator(runs, preset):
     run = runs[preset]
     report = validate_tables(run.machines, run.events)
     assert report.errors == (), report.summary()
 
 
-@pytest.mark.parametrize("preset", ["complete", "typical", "poor"])
+@pytest.mark.parametrize("preset", ["complete", "typical", "poor", "factory_like"])
 def test_no_recorded_event_outside_window(runs, preset):
     run = runs[preset]
     m = run.machines.set_index("machine_id")
@@ -58,6 +58,7 @@ def test_complete_records_everything_exactly(hist, runs):
     cols = ["event_id", "machine_id", "timestamp", "end_time", "event_type", "fault_code", "component",
             "downtime_min", "repair_min"]
     pd.testing.assert_frame_equal(run.events[cols], hist.events[cols])
+    pd.testing.assert_series_equal(run.events.wait_min, hist.events.waiting_min, check_names=False)
     true_bd = (hist.events.event_type == "breakdown").sum()
     assert (run.events.event_type == "breakdown").sum() == true_bd > 0
 
@@ -108,11 +109,12 @@ def test_timestamp_rounding(runs):
 
 
 def test_end_time_follows_recorded_timestamp(runs):
-    for run in runs.values():
-        e = run.events.dropna(subset=["downtime_min"])
+    for name in ("complete", "typical", "poor"):  # factory_like keeps no end_time
+        e = runs[name].events.dropna(subset=["downtime_min"])
         elapsed = (e.end_time - e.timestamp).dt.total_seconds() / 60
         assert (elapsed - e.downtime_min).abs().max() <= 1 / 60 + 1e-9
-        assert run.events.loc[run.events.downtime_min.isna(), ["end_time", "repair_min"]].isna().all().all()
+        ev = runs[name].events
+        assert ev.loc[ev.downtime_min.isna(), ["end_time", "repair_min"]].isna().all().all()
 
 
 def test_misclassified_codes_are_valid_and_different(hist, runs):
@@ -143,3 +145,63 @@ def test_everything_labelled_simulated(runs):
         assert (run.machines.data_source == "simulated").all()
         assert (run.events.data_source == "simulated").all()
         assert run.machines.machine_id.str.startswith("SIM-").all()
+
+
+# ----------------------------------------------------------------- factory_like
+
+
+@pytest.fixture(scope="module")
+def factory(big_hist):
+    return record(big_hist, big_hist.config.recording.presets["factory_like"])
+
+
+def test_factory_like_records_breakdowns_only(factory):
+    assert set(factory.events.event_type) == {"breakdown"}
+    assert factory.preset.event_types_recorded == ("breakdown",)
+
+
+def test_factory_like_blank_fields(factory):
+    assert factory.machines[["install_date", "line_id", "criticality", "hours_per_day"]].isna().all(axis=None)
+    assert factory.machines[["machine_type", "records_start", "records_end"]].notna().all(axis=None)
+    assert factory.events[["end_time", "repair_min"]].isna().all(axis=None)
+    for col in ("fault_code", "component"):
+        assert 0.7 < factory.events[col].isna().mean() < 0.9, col
+
+
+def test_factory_like_downtime_and_wait(factory, big_hist):
+    ev = factory.events
+    assert ev.downtime_min.isna().mean() == pytest.approx(0.05, abs=0.03)
+    assert ev.wait_min.isna().mean() == pytest.approx(0.10, abs=0.04)
+    truth = big_hist.events.set_index("event_id").loc[ev.event_id]
+    for col, true_col in (("downtime_min", "downtime_min"), ("wait_min", "waiting_min")):
+        got = ev.set_index("event_id")[col].dropna()
+        pd.testing.assert_series_equal(got, truth.loc[got.index, true_col], check_names=False)
+
+
+def test_factory_like_arrivals_and_rent_ends(factory, big_hist):
+    m, cal = factory.machines, big_hist.calendar
+    min_days = big_hist.config.recording.early_end_min_days
+    start, end = pd.Timestamp(cal.emitted_start), pd.Timestamp(cal.emitted_end)
+    assert (m.records_start == start).mean() == pytest.approx(0.3, abs=0.1)
+    early = m.records_end < end
+    could_end = (end - m.records_start).dt.days > min_days
+    assert early[could_end].mean() == pytest.approx(0.25, abs=0.08)
+    assert not early[~could_end].any()
+    assert ((m.records_end - m.records_start).dt.days[early] >= min_days).all()
+
+
+def test_pm_switch_beats_the_line_multiplier(big_hist):
+    preset = replace(big_hist.config.recording.presets["typical"], pm_logged=False)
+    assert "pm" not in set(record(big_hist, preset).events.event_type)
+
+
+def test_wait_is_blank_where_the_preset_does_not_keep_it(runs):
+    assert runs["typical"].events.wait_min.isna().all() and runs["poor"].events.wait_min.isna().all()
+
+
+def test_early_end_moves_no_other_recording_decision(hist):
+    base = hist.config.recording.presets["typical"]
+    a, b = record(hist, base), record(hist, replace(base, p_early_end=0.5))
+    drop = ["in_record_window", "recorded", "time_fields_cut_at_window_end"]
+    pd.testing.assert_frame_equal(a.log.drop(columns=drop), b.log.drop(columns=drop))
+    assert b.machines.records_end.lt(a.machines.records_end).any()

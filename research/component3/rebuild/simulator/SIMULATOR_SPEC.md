@@ -140,7 +140,7 @@ appears in `events.csv`. Ground truth keeps everything.
 | Knob | Meaning | v1 presets: `complete` / `typical` / `poor` | Source |
 |---|---|---|---|
 | records_start | when logging began per machine | install or sim start / 60% from sim start, 40% staggered start in year 1–2 / 30% from start, 70% staggered | assumption |
-| records_end | last logged date | sim end for all (optionally random early end for retired machines) | assumption |
+| records_end | last logged date | sim end for all (optional random early end, used by `factory_like`) | assumption |
 | p_breakdown_unlogged | breakdown happens but is never written down | 0% / 10% / 30% | assumption |
 | minor_stop_logging | are minor stops logged at all (factory-level) | yes / yes but 50% of them / no | assumption |
 | p_missing_fault_code | fault_code blank | 0% / 15% / 40% | assumption |
@@ -149,6 +149,21 @@ appears in `events.csv`. Ground truth keeps everything.
 | p_fault_misclassified | fault_code replaced with a random code | 0% / 5% / 15% | assumption |
 | timestamp_rounding | true time / rounded to hour / rounded to day (08:00) | assumption |
 | p_pm_unlogged | PM done but not recorded | 0% / 5% / 20% | assumption |
+
+**`factory_like` preset** (every value `assumption`). It imitates a garment factory that told
+us it keeps no maintenance history, only a machine rent list and a production downtime book.
+We have none of their data yet, so this copies the *kind* of record, not their values.
+
+| Knob | `factory_like` |
+|---|---|
+| records_start (machine brought in) | 30% from sim start, 70% staggered over the first 730 days |
+| records_end (rent end) | 25% end early, uniformly, at least 90 days after records_start |
+| Breakdowns | logged with `downtime_min` and `wait_min`; 10% never written down |
+| PM and minor stops | never logged (`event_types_recorded: [breakdown]` in run_meta.json) |
+| fault_code, component blank | 90% each before the line multiplier, about 80% after clipping |
+| downtime_min / wait_min blank | 5% / 10%, independently |
+| timestamp_rounding | hour |
+| Never filled | install_date (rented, true age unknown), line_id, criticality, hours_per_day, end_time, repair_min |
 
 Per-machine heterogeneity: in `typical` and `poor`, each **line** gets its own multiplier
 on the missingness probabilities (lognormal σ = 0.4), so recording quality varies across the
@@ -335,7 +350,10 @@ These settle points that §1–§8 leave open or get slightly wrong. Values intr
 - **Record window.** records_start "staggered in year 1–2" means uniform over the
   first 730 days of the emitted period, or over the whole period if it is shorter, so a
   window never starts after it ends. records_end is the end of the emitted period.
-  The retirement knob exists but is off in v1, which has no retirement process.
+  Only `factory_like` ends records early (`p_early_end`).
+- **Arrival and rent end only start and stop observation.** The machine runs before and
+  after them in the hidden truth, so a rented machine arrives already worn, and departed
+  machines are not replaced. The number of machines observed therefore changes over time.
 - **Line multiplier.** One lognormal multiplier per line with **mean 1**
   (μ = −σ²/2), not median 1, so the preset value stays the fleet average.
   - It is shared by every `p_*` knob.
@@ -348,6 +366,12 @@ These settle points that §1–§8 leave open or get slightly wrong. Values intr
     time fields left blank.
   - Events outside the record window are not recorded.
 - **`p_missing_downtime`** blanks downtime_min, end_time and repair_min together.
+  `p_missing_wait` blanks wait_min on its own.
+- **`wait_min`** is recorded under `complete` and `factory_like`. `typical` and `poor` never
+  keep it (`fields_not_kept`), because a general log rarely records waiting time. The true
+  value stays in `true_events.csv` as `waiting_min`.
+- **`pm_logged`** is a switch, not `p_pm_unlogged = 1`: the line multiplier could pull that
+  probability below 1 and let some PM through.
 - **Fault codes and components.**
   - PM rows have a blank fault_code and component, because they do not apply.
   - The fault and component knobs apply to breakdowns and minor stops only.
@@ -356,10 +380,12 @@ These settle points that §1–§8 leave open or get slightly wrong. Values intr
 - **Common random numbers.** Each recording decision uses one uniform per true
   event, drawn whatever the preset, and an item is dropped when u < p. Presets are
   therefore nested: every breakdown left unlogged under `typical` is also unlogged
-  under `poor`.
+  under `poor`. `factory_like` uses the same random numbers but is a different kind of
+  source, so it is not part of the nesting.
 - **Whether minor stops are logged** is recorded in `run_meta.json`
-  (`recording.minor_stops_logged` and the logged fraction). The canonical schema has
-  no per-source field for it.
+  (`recording.minor_stops_logged` and the logged fraction), and
+  `recording.event_types_recorded` lists every type the preset logs. The canonical schema
+  has no per-source field for it.
 
 ### Outputs
 - The run folder is `simulated_<config>_<preset>_s<seed>/`, and machine IDs are

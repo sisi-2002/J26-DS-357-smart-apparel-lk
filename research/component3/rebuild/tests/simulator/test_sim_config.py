@@ -23,7 +23,7 @@ def test_v1_loads_with_expected_values():
     assert cfg.failure.modes["KNIFE"].eta_hours == cfg.failure.modes["FEED"].eta_hours
     assert cfg.failure.modes["TIMING"].fault_code_by_type["overlock"] == "LOOPER_TIMING"
     assert cfg.failure.modes["TIMING"].fault_code_by_type["lockstitch"] == "HOOK_TIMING"
-    assert set(cfg.recording.presets) == {"complete", "typical", "poor"}
+    assert set(cfg.recording.presets) == {"complete", "typical", "poor", "factory_like"}
     assert cfg.durations.waiting_sigma == pytest.approx(1.0313, abs=1e-3)
 
 
@@ -139,9 +139,17 @@ def test_all_problems_reported_together(v1_raw):
     assert len(problems_of(v1_raw)) >= 2
 
 
-def test_early_end_not_supported(v1_raw):
-    probs = problems_of(v1_raw, {"recording.presets.poor.p_early_end": 0.1})
-    assert any("retirement is not modelled" in p for p in probs)
+def test_preset_switches_are_checked(v1_raw):
+    base = "recording.presets.factory_like"
+    probs = problems_of(v1_raw, {f"{base}.pm_logged": 0, f"{base}.fields_not_kept": ["timestamp"]})
+    assert any(p.startswith(f"{base}.pm_logged") for p in probs)
+    assert any(p.startswith(f"{base}.fields_not_kept") for p in probs)
+
+
+def test_every_factory_like_value_is_an_assumption():
+    cfg = load_config(V1_PATH)
+    sources = {s for p, s in cfg.sources.items() if p.startswith("recording.presets.factory_like.")}
+    assert sources == {"assumption"}
 
 
 def test_unknown_override_rejected(v1_raw):
