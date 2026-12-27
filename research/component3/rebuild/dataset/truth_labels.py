@@ -59,6 +59,27 @@ def build_truth(run: Path, dataset: Path) -> tuple[pd.DataFrame, dict]:
     return true_labels(rows, events, risk), out
 
 
+def true_breakdowns(run: Path) -> pd.DataFrame:
+    """Every true breakdown inside the record windows, and whether it was written down.
+
+    For the exact and audited share of logged breakdowns (protocol/reliability_v1.yaml, part C).
+    """
+    run = Path(run)
+    files = json.loads((run / "run_meta.json").read_text(encoding="utf-8"))["files"]
+    names = ("ground_truth/true_events.csv", "ground_truth/recording_log.csv")
+    for name in names:
+        if hashlib.sha256((run / name).read_bytes()).hexdigest() != files[name]:
+            raise TruthError(f"{name} does not match the hash in run_meta.json")
+    events = pd.read_csv(run / names[0], usecols=["event_id", "machine_id", "timestamp", "event_type"], parse_dates=["timestamp"])
+    log = pd.read_csv(run / names[1], usecols=["event_id", "logged", "in_record_window"])
+    out = events[events["event_type"] == "breakdown"].merge(log, on="event_id", how="left", validate="one_to_one")
+    if out["logged"].isna().any():
+        raise TruthError("recording_log.csv does not cover every true breakdown")
+    out = out[out["in_record_window"].astype(bool)]
+    return pd.DataFrame({"machine_id": out["machine_id"].astype(str), "day": out["timestamp"].dt.normalize(),
+                         "logged": out["logged"].astype(bool)}).reset_index(drop=True)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m dataset.truth_labels", description=NOTICE)
     ap.add_argument("--run", required=True, type=Path, help="simulator run folder")
