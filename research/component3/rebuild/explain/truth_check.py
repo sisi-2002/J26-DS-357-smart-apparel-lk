@@ -16,6 +16,8 @@ def pair_share(blocks: Sequence[pd.DataFrame], contribution: str, truth: str, gr
     Interval from draws of whole machines. Pairs with equal truth are left out.
     """
     names = np.unique(np.concatenate([d["machine_id"].to_numpy(dtype=str) for d in blocks]))
+    if not len(names):
+        return {"share": np.nan, "low": np.nan, "high": np.nan, "pairs": 0, "rows": 0, "machines": 0}
     weights = np.vstack([np.ones(len(names)), machine_draws(names, draws, seed)]).astype(float)
     right, pairs = np.zeros((len(names), len(names))), np.zeros((len(names), len(names)))
     for d in blocks:
