@@ -1,0 +1,6082 @@
+{
+ "simulated": true,
+ "checks": {
+  "adds_up": {
+   "passes": true,
+   "largest_error": 1.1102230246251565e-16,
+   "comparison_spread": 2.220446049250313e-16,
+   "rows": 8495,
+   "values": 25485
+  },
+  "models_agree": {
+   "passes": true,
+   "largest": {
+    "shrunk_rate": [
+     "record",
+     "record",
+     "record"
+    ],
+    "logistic_regression": [
+     "record",
+     "record",
+     "record"
+    ],
+    "xgboost": [
+     "record",
+     "record",
+     "record"
+    ]
+   }
+  },
+  "permutation_agrees": {
+   "shrunk_rate": {
+    "passes": true,
+    "contribution": [
+     "record",
+     "record",
+     "record"
+    ],
+    "permutation": [
+     "record",
+     "record",
+     "record"
+    ]
+   },
+   "logistic_regression": {
+    "passes": true,
+    "contribution": [
+     "record",
+     "record",
+     "record"
+    ],
+    "permutation": [
+     "record",
+     "record",
+     "record"
+    ]
+   },
+   "xgboost": {
+    "passes": true,
+    "contribution": [
+     "record",
+     "record",
+     "record"
+    ],
+    "permutation": [
+     "record",
+     "record",
+     "record"
+    ]
+   }
+  },
+  "stable_folds": {
+   "shrunk_rate": true,
+   "logistic_regression": true,
+   "xgboost": true
+  },
+  "stable_machines": {
+   "shrunk_rate": {
+    "draws": true,
+    "refits": true
+   },
+   "logistic_regression": {
+    "draws": true,
+    "refits": true
+   },
+   "xgboost": {
+    "draws": true,
+    "refits": true
+   }
+  },
+  "stable_refit": {
+   "passes": true,
+   "lowest": 0.9567901234567902
+  },
+  "truth": {
+   "quality": "follows",
+   "true 7-day risk": "follows",
+   "true 14-day risk": "follows",
+   "true 30-day risk": "follows"
+  },
+  "wording": {
+   "passes": true,
+   "sentences": 25485,
+   "problems": {}
+  }
+ },
+ "tables": {
+  "comparison_machine": [
+   {
+    "fold": "F1",
+    "horizon": 7,
+    "comparison": 0.198850589669514,
+    "mean_forecast": 0.19634031642556,
+    "k": 180
+   },
+   {
+    "fold": "F1",
+    "horizon": 14,
+    "comparison": 0.364370030880412,
+    "mean_forecast": 0.357522790679927,
+    "k": 180
+   },
+   {
+    "fold": "F1",
+    "horizon": 30,
+    "comparison": 0.626234956510624,
+    "mean_forecast": 0.608846386592257,
+    "k": 180
+   },
+   {
+    "fold": "F2",
+    "horizon": 7,
+    "comparison": 0.207299096530431,
+    "mean_forecast": 0.207262503968986,
+    "k": 180
+   },
+   {
+    "fold": "F2",
+    "horizon": 14,
+    "comparison": 0.36212273607696,
+    "mean_forecast": 0.360139560552643,
+    "k": 180
+   },
+   {
+    "fold": "F2",
+    "horizon": 30,
+    "comparison": 0.622054174209205,
+    "mean_forecast": 0.600889521033524,
+    "k": 180
+   },
+   {
+    "fold": "F3",
+    "horizon": 7,
+    "comparison": 0.204820326755886,
+    "mean_forecast": 0.205238351588424,
+    "k": 365
+   },
+   {
+    "fold": "F3",
+    "horizon": 14,
+    "comparison": 0.371643508068473,
+    "mean_forecast": 0.369297053458414,
+    "k": 365
+   },
+   {
+    "fold": "F3",
+    "horizon": 30,
+    "comparison": 0.63674645874324,
+    "mean_forecast": 0.625998786523476,
+    "k": 365
+   },
+   {
+    "fold": "F4",
+    "horizon": 7,
+    "comparison": 0.218663972830113,
+    "mean_forecast": 0.190057711969985,
+    "k": 365
+   },
+   {
+    "fold": "F4",
+    "horizon": 14,
+    "comparison": 0.379350484843915,
+    "mean_forecast": 0.33343128806205,
+    "k": 365
+   },
+   {
+    "fold": "F4",
+    "horizon": 30,
+    "comparison": 0.63757347868053,
+    "mean_forecast": 0.59911524981848,
+    "k": 365
+   }
+  ],
+  "levels": [
+   {
+    "horizon": 7,
+    "rows": 8495,
+    "higher": 0.317010005885815,
+    "about": 0.287227781047675,
+    "lower": 0.39576221306651
+   },
+   {
+    "horizon": 14,
+    "rows": 8495,
+    "higher": 0.357151265450265,
+    "about": 0.188110653325486,
+    "lower": 0.45473808122425
+   },
+   {
+    "horizon": 30,
+    "rows": 8495,
+    "higher": 0.371630370806357,
+    "about": 0.156444967628016,
+    "lower": 0.471924661565627
+   }
+  ],
+  "contribution_size": [
+   {
+    "horizon": 7,
+    "group": "type",
+    "mean_absolute": 0.012871146670533,
+    "lowest": -0.037857527645638,
+    "highest": 0.037041304526899
+   },
+   {
+    "horizon": 7,
+    "group": "record",
+    "mean_absolute": 0.035066343703221,
+    "lowest": -0.109907440479575,
+    "highest": 0.193183165474843
+   },
+   {
+    "horizon": 7,
+    "group": "calendar",
+    "mean_absolute": 0.006483296937439,
+    "lowest": -0.32103723283292,
+    "highest": 0.0
+   },
+   {
+    "horizon": 14,
+    "group": "type",
+    "mean_absolute": 0.020661241355337,
+    "lowest": -0.060080245656472,
+    "highest": 0.055423908014302
+   },
+   {
+    "horizon": 14,
+    "group": "record",
+    "mean_absolute": 0.05600503517665,
+    "lowest": -0.189922425554038,
+    "highest": 0.27748509661074
+   },
+   {
+    "horizon": 14,
+    "group": "calendar",
+    "mean_absolute": 0.00986147211839,
+    "lowest": -0.207673033553534,
+    "highest": 0.0
+   },
+   {
+    "horizon": 30,
+    "group": "type",
+    "mean_absolute": 0.026996912879336,
+    "lowest": -0.080526209150596,
+    "highest": 0.068224934651145
+   },
+   {
+    "horizon": 30,
+    "group": "record",
+    "mean_absolute": 0.072465896262608,
+    "lowest": -0.297675627392489,
+    "highest": 0.263843565570556
+   },
+   {
+    "horizon": 30,
+    "group": "calendar",
+    "mean_absolute": 0.009040469059866,
+    "lowest": -0.101564767424834,
+    "highest": 0.0
+   }
+  ],
+  "importance": [
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.07341997354815
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.236065368760737
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.034392084763714
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.074888313579553
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.240786578380034
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.034544827261114
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.090686758780415
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.292181868568069
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.041631001590375
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.062611005429258
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.20219585505192
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.039358830489122
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.064137231272491
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.20712475953221
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.040007340476266
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.076717666849225
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.248810091929213
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.047650511007617
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.103176258126564
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.21573721308541
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.04164624326464
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.095611602200626
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.199919907183783
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.038296578116316
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.114220078781172
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.239662826491
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.045488259187922
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.0904874446173
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.230812774802233
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.033549206406099
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.101809398850202
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.259692548028832
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.037458177177795
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.106071056427261
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.27129211353663
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.050556125161715
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.082423670430318
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.221202802925075
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.037236591230894
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.084111636475718
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.226880948281215
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.037576730757873
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.096923890209518
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.262986725131228
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.046331474236907
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.07341997354815
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.236065368760737
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.034392084763714
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.074888313579553
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.240786578380034
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.034544827261114
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.090686758780415
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.292181868568069
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.041631001590375
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.062102483007567
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.203656403601515
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.039361164541126
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.063616312350383
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.20862091426152
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.040009713382943
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.075580002978654
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.248802357557863
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.116030029151453
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.103176258126564
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.21573721308541
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.04164624326464
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.095611602200626
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.199919907183783
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.038296578116316
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.114220078781172
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.239662826491
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.045488259187922
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.085330340858098
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.215746402640751
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 1.696270080415992
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.095886713728932
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.242736165607995
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 1.923123478686208
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.107015527206636
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.270810412826719
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.05056190304374
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.081007263885095
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.217801347022103
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.452917393246368
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.082500735464874
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.223015891358333
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.508993649361645
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.096875591936719
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.262864366360913
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.063427798243373
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.116318785414973
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.219051101850334
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.076807012650601
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.141870760593397
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.262882183214509
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.081612588083033
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.153228596273911
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.287750272621915
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.051182215671289
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.098811499543834
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.166346192450403
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.070939601438212
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.090000698233806
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.167349444461515
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.070721739404408
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.104270443405785
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.233464543182309
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.05747742533465
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.107574440279431
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.192591652584539
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.069421947200555
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.089465943612672
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.186552970089533
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.061972050955884
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.122176865370148
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.265679245387283
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.060423981003968
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.080739548265424
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.193605599132089
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.051925739085866
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.070735217195327
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.202702263785114
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.052580809729065
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.083243581394511
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.262699952022842
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.048277546778664
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.100861068375916
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.192898636504341
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.067273575093809
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.098018154908801
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.204871715387668
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.066721797043098
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.115729871611089
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.262398503303587
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.054340292197143
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.116318785414973
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.219051101850334
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.076807012650601
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.141870760593397
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.262882183214509
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.081612588083033
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.153228596273911
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.287750272621915
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.051182215671289
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.098754074497427
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.16698014858322
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.072702475484822
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.089952677003482
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.167348567353254
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.061793145020317
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.104296540804191
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.233665421034706
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.106938984833387
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.107574440279431
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.192591652584539
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.069421947200555
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.089465943612672
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.186552970089533
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.061972050955884
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.122176865370148
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.265679245387283
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.060423981003968
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.080810233083612
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.194538472910605
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.246754430071757
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.070782450170765
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.203909660022075
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.193321735955963
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.083291027832063
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.262979839880982
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.076526501658867
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.100864383318861
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.193290343982175
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.116421466351934
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.098017957845079
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.205173345169843
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.099674880003799
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.115748257570078
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.262518694731221
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.073767920791878
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.100198224492846
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.130904717848307
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.037164478640859
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.144742182995047
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.179851771105492
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.061696699492168
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.174619277969066
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.252807209185627
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.030952673218559
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.120363890765449
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.132111993614602
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.050442710395341
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.102053620245166
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.129481059260094
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.056970364037716
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.083597127495393
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.164148262513867
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.029812775602945
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.096730180966581
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.170221476302369
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.03474396814723
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.082846040780775
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.145015731519112
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.039407329381496
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.116240572989463
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.269866432693474
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.050063662555684
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.135450802478505
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.185442053106174
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.040436475040906
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.145438075383184
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.220897019983113
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.051927706140661
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.104356249295654
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.273123484794619
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.037177664234788
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.113185774675845
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.154670060217863
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.040696908056084
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.118769979851043
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.168811395466953
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.05250052476301
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.119703306937394
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.239986347296897
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.037001693902994
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.100198224492846
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.130904717848307
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.037164478640859
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.144742182995047
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.179851771105492
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.061696699492168
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.174619277969066
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.252807209185627
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.030952673218559
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.120404578485268
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.132751956037179
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.050468407411607
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.101208721558146
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.130712444196509
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.051926034118889
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.086584994753317
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.164764376468257
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.043107701402173
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.096730180966581
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.170221476302369
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.03474396814723
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.082846040780775
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.145015731519112
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.039407329381496
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.116240572989463
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.269866432693474
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.050063662555684
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.137665510267662
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.17846269572158
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.214690532117409
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.156593818493188
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.222162654448832
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.300387520318494
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.115088836989975
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.275536044387557
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.076447210953098
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.113749623553089
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.153085211477359
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.084266846579276
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.121347690956789
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.169435650317486
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.113354395827762
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.123133420675455
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.240743515683729
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.050142812032379
+   }
+  ],
+  "permutation": [
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000254246995943
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.003670570210623
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.000639848848979
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.009782641494344
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.002358955513617
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.016949971366106
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000617526237109
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.00484092674047
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.001608302420412
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.010220163141574
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.002329967711343
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.016659144173745
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000378715772697
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.004345834543311
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.001380744680328
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.010524918457162
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.00201424944711
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.016884224398856
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": -0.000149440906838
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.004916570981047
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.000173854783954
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.011865368076191
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.001804724149439
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.015772539194025
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000275262024728
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.004443475618863
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.000950687683418
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.010598272792317
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.002126974205377
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.016566469783183
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000254246995943
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.003670570210623
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.000639848848979
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.009782641494344
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.002358955513617
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.016949971366106
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000402996219036
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.00401811350775
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.001212124869614
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.008921857962654
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.001635734878914
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.014753737667592
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.002619645946697
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000378715772697
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.004345834543311
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.001380744680328
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.010524918457162
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.00201424944711
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.016884224398856
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": -5.5546530952e-05
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.004714236048356
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.011479443488541
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": -2.7335344264e-05
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.010990570734761
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.009577613746161
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.00128012089899
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.014734578499712
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.003036279327779
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000245103114181
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.00418718857751
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.002869860872135
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.000801345763664
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.01005499716223
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.00239440343654
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.001822265184658
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.015830627983067
+   },
+   {
+    "model": "shrunk_rate",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.001413981318619
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000451919255878
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.002538224672492
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.000965958792855
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.007098719808523
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.002832446615098
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.012690808726394
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000985632815898
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.003237585523819
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.002127099118398
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.006485888735503
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.00291526528958
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.011659846214527
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000406056343687
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.004163679620742
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.001354151502466
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.009722965696706
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.002288780640681
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.01636860684729
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": -9.9976894517e-05
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.00381396217848
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.000180160903505
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.008921574190062
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.00144103089383
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.013461819681492
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000435907880236
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.003438362998883
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.001156842579306
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.008057287107699
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.002369380859797
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.013545270367426
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000451919255878
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.002538224672492
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.000965958792855
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.007098719808523
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.002832446615098
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.012690808726394
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000679214915554
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.002832887359949
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": -7.366818161e-06
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.001790157077157
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.00622500281203
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 3.9086109868e-05
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.002597351926989
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.012248495546424
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.002245803326192
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000406056343687
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.004163679620742
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.001354151502466
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.009722965696706
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.002288780640681
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.01636860684729
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 3.8381240238e-05
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.003667358039061
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.007686450984953
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.000113131059143
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.008529948574148
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.008914945341694
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.001074580074217
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.012680002757355
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.003811318226015
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000393892938839
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.003300537423061
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.001919771041698
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.001055849607905
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.007894159222852
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.00223850786289
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.002198289814246
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.013496978469366
+   },
+   {
+    "model": "logistic_regression",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.001514280388052
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000547760488318
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.001509726775613
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.001086807668757
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.004582735069764
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.002710823324616
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.00867859989239
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.001316684558654
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.002279850464506
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.002581411230055
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.004348668463108
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.002855027408744
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.00769308953127
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000568985791984
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.0025985172313
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.00159184044409
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.006337892089467
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.002479791210274
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.013203140133381
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 8.7224224034e-05
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.00304232800255
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.000880491591685
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.007310318792648
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.002520947393075
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.011166949054711
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000630163765748
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.002357605618492
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.001535137733647
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.005644903603747
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.002641647334177
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.010185444652938
+   },
+   {
+    "model": "xgboost",
+    "weeks": "open",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000547760488318
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.001509726775613
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.001086807668757
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.004582735069764
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.002710823324616
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.00867859989239
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F1",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000949103774424
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.001999429403184
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.002296889007124
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.004156320504999
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 3.586223895e-05
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.002758446878659
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.007724005663407
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F2",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.00080988378583
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000568985791984
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.0025985172313
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.00159184044409
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.006337892089467
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.002479791210274
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.013203140133381
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F3",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.0
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000236807759226
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.003017923409145
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.008207321852378
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.000632480643504
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.006882663512993
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.009390379024154
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.001962810874162
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.010599590100298
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "F4",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.004039783158811
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "type",
+    "value": 0.000575664453488
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "record",
+    "value": 0.002281399204811
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 1-7",
+    "horizon": 7,
+    "group": "calendar",
+    "value": 0.002051830463095
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "type",
+    "value": 0.001402004440869
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "record",
+    "value": 0.005489902794306
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 8-14",
+    "horizon": 14,
+    "group": "calendar",
+    "value": 0.002356560315776
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "type",
+    "value": 0.002477968071927
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "record",
+    "value": 0.010051333947369
+   },
+   {
+    "model": "xgboost",
+    "weeks": "all",
+    "fold": "mean",
+    "stage": "days 15-30",
+    "horizon": 30,
+    "group": "calendar",
+    "value": 0.00121241673616
+   }
+  ],
+  "stability": [
+   {
+    "model": "shrunk_rate",
+    "stage": "days 1-7",
+    "order": "record > type > calendar",
+    "record_above_type": true,
+    "folds_same": 4,
+    "draws_same": 1.0,
+    "refits_same": 1.0
+   },
+   {
+    "model": "shrunk_rate",
+    "stage": "days 8-14",
+    "order": "record > type > calendar",
+    "record_above_type": true,
+    "folds_same": 4,
+    "draws_same": 1.0,
+    "refits_same": 1.0
+   },
+   {
+    "model": "shrunk_rate",
+    "stage": "days 15-30",
+    "order": "record > type > calendar",
+    "record_above_type": true,
+    "folds_same": 4,
+    "draws_same": 1.0,
+    "refits_same": 1.0
+   },
+   {
+    "model": "logistic_regression",
+    "stage": "days 1-7",
+    "order": "record > type > calendar",
+    "record_above_type": true,
+    "folds_same": 4,
+    "draws_same": 1.0,
+    "refits_same": 1.0
+   },
+   {
+    "model": "logistic_regression",
+    "stage": "days 8-14",
+    "order": "record > type > calendar",
+    "record_above_type": true,
+    "folds_same": 4,
+    "draws_same": 1.0,
+    "refits_same": 1.0
+   },
+   {
+    "model": "logistic_regression",
+    "stage": "days 15-30",
+    "order": "record > type > calendar",
+    "record_above_type": true,
+    "folds_same": 4,
+    "draws_same": 1.0,
+    "refits_same": 1.0
+   },
+   {
+    "model": "xgboost",
+    "stage": "days 1-7",
+    "order": "record > type > calendar",
+    "record_above_type": true,
+    "folds_same": 4,
+    "draws_same": 1.0,
+    "refits_same": 1.0
+   },
+   {
+    "model": "xgboost",
+    "stage": "days 8-14",
+    "order": "record > type > calendar",
+    "record_above_type": true,
+    "folds_same": 4,
+    "draws_same": 1.0,
+    "refits_same": 1.0
+   },
+   {
+    "model": "xgboost",
+    "stage": "days 15-30",
+    "order": "record > type > calendar",
+    "record_above_type": true,
+    "folds_same": 4,
+    "draws_same": 1.0,
+    "refits_same": 1.0
+   }
+  ],
+  "learned_details": [
+   {
+    "model": "logistic_regression",
+    "stage": "days 1-7",
+    "downtime_and_wait": 0.023513593213858,
+    "record": 0.192898636504341,
+    "between_groups": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "stage": "days 8-14",
+    "downtime_and_wait": 0.02384608297378,
+    "record": 0.204871715387668,
+    "between_groups": 0.0
+   },
+   {
+    "model": "logistic_regression",
+    "stage": "days 15-30",
+    "downtime_and_wait": 0.047831888909456,
+    "record": 0.262398503303587,
+    "between_groups": 0.0
+   },
+   {
+    "model": "xgboost",
+    "stage": "days 1-7",
+    "downtime_and_wait": 0.015710523611252,
+    "record": 0.154670060217863,
+    "between_groups": 0.048902145876012
+   },
+   {
+    "model": "xgboost",
+    "stage": "days 8-14",
+    "downtime_and_wait": 0.029895261901415,
+    "record": 0.168811395466953,
+    "between_groups": 0.087287250644757
+   },
+   {
+    "model": "xgboost",
+    "stage": "days 15-30",
+    "downtime_and_wait": 0.067871250989843,
+    "record": 0.239986347296897,
+    "between_groups": 0.111163698711083
+   }
+  ],
+  "record_correlation": [
+   {
+    "first": "shrunk_rate",
+    "second": "logistic_regression",
+    "stage": "days 1-7",
+    "spearman": 0.930907707561258
+   },
+   {
+    "first": "shrunk_rate",
+    "second": "logistic_regression",
+    "stage": "days 8-14",
+    "spearman": 0.926623242451602
+   },
+   {
+    "first": "shrunk_rate",
+    "second": "logistic_regression",
+    "stage": "days 15-30",
+    "spearman": 0.897537475782701
+   },
+   {
+    "first": "shrunk_rate",
+    "second": "xgboost",
+    "stage": "days 1-7",
+    "spearman": 0.899458439852044
+   },
+   {
+    "first": "shrunk_rate",
+    "second": "xgboost",
+    "stage": "days 8-14",
+    "spearman": 0.881285948645046
+   },
+   {
+    "first": "shrunk_rate",
+    "second": "xgboost",
+    "stage": "days 15-30",
+    "spearman": 0.864614153644973
+   },
+   {
+    "first": "logistic_regression",
+    "second": "xgboost",
+    "stage": "days 1-7",
+    "spearman": 0.888550858345238
+   },
+   {
+    "first": "logistic_regression",
+    "second": "xgboost",
+    "stage": "days 8-14",
+    "spearman": 0.894185057933043
+   },
+   {
+    "first": "logistic_regression",
+    "second": "xgboost",
+    "stage": "days 15-30",
+    "spearman": 0.876522735991749
+   }
+  ],
+  "driver_after_refit": [
+   {
+    "horizon": 7,
+    "rows": 4573,
+    "same_driver": 0.959763831183031,
+    "same_level": 0.963262628471463,
+    "same_side": 1.0,
+    "fold": "pooled"
+   },
+   {
+    "horizon": 14,
+    "rows": 5168,
+    "same_driver": 0.960139318885449,
+    "same_level": 0.974651702786378,
+    "same_side": 0.999419504643963,
+    "fold": "pooled"
+   },
+   {
+    "horizon": 30,
+    "rows": 5346,
+    "same_driver": 0.95679012345679,
+    "same_level": 0.976243920688365,
+    "same_side": 0.998129442573887,
+    "fold": "pooled"
+   },
+   {
+    "horizon": 7,
+    "rows": 1527,
+    "same_driver": 0.994106090373281,
+    "same_level": 1.0,
+    "same_side": 1.0,
+    "fold": "F2"
+   },
+   {
+    "horizon": 14,
+    "rows": 1768,
+    "same_driver": 0.989253393665158,
+    "same_level": 1.0,
+    "same_side": 1.0,
+    "fold": "F2"
+   },
+   {
+    "horizon": 30,
+    "rows": 1889,
+    "same_driver": 0.98782424563261,
+    "same_level": 0.997353096876654,
+    "same_side": 1.0,
+    "fold": "F2"
+   },
+   {
+    "horizon": 7,
+    "rows": 1493,
+    "same_driver": 0.903549899531145,
+    "same_level": 0.90488948425988,
+    "same_side": 1.0,
+    "fold": "F3"
+   },
+   {
+    "horizon": 14,
+    "rows": 1653,
+    "same_driver": 0.907441016333938,
+    "same_level": 0.934664246823956,
+    "same_side": 0.998185117967332,
+    "fold": "F3"
+   },
+   {
+    "horizon": 30,
+    "rows": 1722,
+    "same_driver": 0.90534262485482,
+    "same_level": 0.939024390243902,
+    "same_side": 0.994192799070848,
+    "fold": "F3"
+   },
+   {
+    "horizon": 7,
+    "rows": 1553,
+    "same_driver": 0.980038634900193,
+    "same_level": 0.983258209916291,
+    "same_side": 1.0,
+    "fold": "F4"
+   },
+   {
+    "horizon": 14,
+    "rows": 1747,
+    "same_driver": 0.980538065254722,
+    "same_level": 0.986834573554665,
+    "same_side": 1.0,
+    "fold": "F4"
+   },
+   {
+    "horizon": 30,
+    "rows": 1735,
+    "same_driver": 0.974063400576369,
+    "same_level": 0.990201729106628,
+    "same_side": 1.0,
+    "fold": "F4"
+   }
+  ],
+  "truth": [
+   {
+    "truth": "quality",
+    "days": "all",
+    "share": 0.734537971391044,
+    "low": 0.699970418234172,
+    "high": 0.765044241984848,
+    "pairs": 347933,
+    "rows": 8495,
+    "machines": 279,
+    "verdict": "follows"
+   },
+   {
+    "truth": "quality",
+    "days": "0-90",
+    "share": 0.647451963241437,
+    "low": 0.545986239911063,
+    "high": 0.734837749574197,
+    "pairs": 2394,
+    "rows": 647,
+    "machines": 80,
+    "verdict": "follows weakly"
+   },
+   {
+    "truth": "quality",
+    "days": "91-180",
+    "share": 0.67763764995386,
+    "low": 0.584269543614604,
+    "high": 0.767090912533052,
+    "pairs": 3251,
+    "rows": 838,
+    "machines": 109,
+    "verdict": "follows weakly"
+   },
+   {
+    "truth": "quality",
+    "days": "181-365",
+    "share": 0.676649305555556,
+    "low": 0.598252890024874,
+    "high": 0.749328690628147,
+    "pairs": 12672,
+    "rows": 1632,
+    "machines": 132,
+    "verdict": "follows weakly"
+   },
+   {
+    "truth": "quality",
+    "days": "366-730",
+    "share": 0.741930585957764,
+    "low": 0.698323459824443,
+    "high": 0.782870712397592,
+    "pairs": 79033,
+    "rows": 3931,
+    "machines": 204,
+    "verdict": "follows"
+   },
+   {
+    "truth": "quality",
+    "days": "over 730",
+    "share": 0.783047314974946,
+    "low": 0.731114422643327,
+    "high": 0.829938467516769,
+    "pairs": 22551,
+    "rows": 1447,
+    "machines": 109,
+    "verdict": "follows"
+   },
+   {
+    "truth": "true 7-day risk",
+    "days": "all",
+    "share": 0.715730603416347,
+    "low": 0.683484064480083,
+    "high": 0.745423721833311,
+    "pairs": 337495,
+    "rows": 8495,
+    "machines": 279,
+    "verdict": "follows"
+   },
+   {
+    "truth": "true 7-day risk",
+    "days": "0-90",
+    "share": 0.589807852965748,
+    "low": 0.499267209498062,
+    "high": 0.674710008937991,
+    "pairs": 2394,
+    "rows": 647,
+    "machines": 80,
+    "verdict": "does not follow"
+   },
+   {
+    "truth": "true 7-day risk",
+    "days": "91-180",
+    "share": 0.594916849701914,
+    "low": 0.507281005564597,
+    "high": 0.680183755365865,
+    "pairs": 3187,
+    "rows": 838,
+    "machines": 109,
+    "verdict": "follows weakly"
+   },
+   {
+    "truth": "true 7-day risk",
+    "days": "181-365",
+    "share": 0.662462486819694,
+    "low": 0.593056088058454,
+    "high": 0.728990976912037,
+    "pairs": 12329,
+    "rows": 1632,
+    "machines": 132,
+    "verdict": "follows weakly"
+   },
+   {
+    "truth": "true 7-day risk",
+    "days": "366-730",
+    "share": 0.737224774479147,
+    "low": 0.697995076525226,
+    "high": 0.773662521650435,
+    "pairs": 77709,
+    "rows": 3931,
+    "machines": 204,
+    "verdict": "follows"
+   },
+   {
+    "truth": "true 7-day risk",
+    "days": "over 730",
+    "share": 0.781864720102384,
+    "low": 0.731934029045598,
+    "high": 0.821979839963913,
+    "pairs": 21097,
+    "rows": 1447,
+    "machines": 109,
+    "verdict": "follows"
+   },
+   {
+    "truth": "true 14-day risk",
+    "days": "all",
+    "share": 0.719911592174355,
+    "low": 0.687967444595732,
+    "high": 0.749715836223368,
+    "pairs": 347933,
+    "rows": 8495,
+    "machines": 279,
+    "verdict": "follows"
+   },
+   {
+    "truth": "true 14-day risk",
+    "days": "0-90",
+    "share": 0.590643274853801,
+    "low": 0.499420427756126,
+    "high": 0.677222620647595,
+    "pairs": 2394,
+    "rows": 647,
+    "machines": 80,
+    "verdict": "does not follow"
+   },
+   {
+    "truth": "true 14-day risk",
+    "days": "91-180",
+    "share": 0.601353429713934,
+    "low": 0.512862081807132,
+    "high": 0.686275746499109,
+    "pairs": 3251,
+    "rows": 838,
+    "machines": 109,
+    "verdict": "follows weakly"
+   },
+   {
+    "truth": "true 14-day risk",
+    "days": "181-365",
+    "share": 0.667179608585859,
+    "low": 0.597047465481942,
+    "high": 0.734133950346912,
+    "pairs": 12672,
+    "rows": 1632,
+    "machines": 132,
+    "verdict": "follows weakly"
+   },
+   {
+    "truth": "true 14-day risk",
+    "days": "366-730",
+    "share": 0.739880809282199,
+    "low": 0.70104634942182,
+    "high": 0.775680948016376,
+    "pairs": 79033,
+    "rows": 3931,
+    "machines": 204,
+    "verdict": "follows"
+   },
+   {
+    "truth": "true 14-day risk",
+    "days": "over 730",
+    "share": 0.785087135825462,
+    "low": 0.73387592736417,
+    "high": 0.825647290669484,
+    "pairs": 22551,
+    "rows": 1447,
+    "machines": 109,
+    "verdict": "follows"
+   },
+   {
+    "truth": "true 30-day risk",
+    "days": "all",
+    "share": 0.7267060037421,
+    "low": 0.694666278705636,
+    "high": 0.756478003291322,
+    "pairs": 347933,
+    "rows": 8495,
+    "machines": 279,
+    "verdict": "follows"
+   },
+   {
+    "truth": "true 30-day risk",
+    "days": "0-90",
+    "share": 0.60108604845447,
+    "low": 0.510223398958174,
+    "high": 0.688840252085832,
+    "pairs": 2394,
+    "rows": 647,
+    "machines": 80,
+    "verdict": "follows weakly"
+   },
+   {
+    "truth": "true 30-day risk",
+    "days": "91-180",
+    "share": 0.611196554906183,
+    "low": 0.52330760900697,
+    "high": 0.694034756415807,
+    "pairs": 3251,
+    "rows": 838,
+    "machines": 109,
+    "verdict": "follows weakly"
+   },
+   {
+    "truth": "true 30-day risk",
+    "days": "181-365",
+    "share": 0.671677714646465,
+    "low": 0.599394937772911,
+    "high": 0.738937477905416,
+    "pairs": 12672,
+    "rows": 1632,
+    "machines": 132,
+    "verdict": "follows weakly"
+   },
+   {
+    "truth": "true 30-day risk",
+    "days": "366-730",
+    "share": 0.746093404021105,
+    "low": 0.707193153885046,
+    "high": 0.782615893467493,
+    "pairs": 79033,
+    "rows": 3931,
+    "machines": 204,
+    "verdict": "follows"
+   },
+   {
+    "truth": "true 30-day risk",
+    "days": "over 730",
+    "share": 0.792891667775265,
+    "low": 0.741897876089627,
+    "high": 0.832543709504627,
+    "pairs": 22551,
+    "rows": 1447,
+    "machines": 109,
+    "verdict": "follows"
+   }
+  ],
+  "size_slope": [
+   {
+    "truth": "true 7-day risk",
+    "slope": 1.002169482789767,
+    "low": 0.868439902484664,
+    "high": 1.140685563366013
+   },
+   {
+    "truth": "true 14-day risk",
+    "slope": 0.972790575177434,
+    "low": 0.84896637686851,
+    "high": 1.101131332843591
+   },
+   {
+    "truth": "true 30-day risk",
+    "slope": 0.916332600133349,
+    "low": 0.803892272063399,
+    "high": 1.037778676051134
+   }
+  ],
+  "examples": [
+   {
+    "example": "Highest risk",
+    "machine_id": "SIM-0251",
+    "landmark": "2025-05-26",
+    "horizon": 30,
+    "machine_type": "overlock",
+    "days_observed": 876,
+    "breakdowns": 66,
+    "own_share": 0.705882352941176,
+    "risk": 0.900925584070655,
+    "comparison": 0.63757347868053,
+    "type": 0.016124678485698,
+    "record": 0.247227426904427,
+    "calendar": 0.0,
+    "text": "Higher than average for the next 30 days; main risk driver: its own record, 66 recorded breakdowns in 876 days (about 26 is average)."
+   },
+   {
+    "example": "Middle risk",
+    "machine_id": "SIM-0157",
+    "landmark": "2025-05-26",
+    "horizon": 30,
+    "machine_type": "lockstitch",
+    "days_observed": 473,
+    "breakdowns": 16,
+    "own_share": 0.564439140811456,
+    "risk": 0.633542797550815,
+    "comparison": 0.63757347868053,
+    "type": -0.034589614035623,
+    "record": 0.030558932905908,
+    "calendar": 0.0,
+    "text": "About average for the next 30 days, with 16 recorded breakdowns in 473 days (about 14 is average)."
+   },
+   {
+    "example": "Lowest risk",
+    "machine_id": "SIM-0119",
+    "landmark": "2025-05-26",
+    "horizon": 30,
+    "machine_type": "lockstitch",
+    "days_observed": 876,
+    "breakdowns": 8,
+    "own_share": 0.705882352941176,
+    "risk": 0.344341450655701,
+    "comparison": 0.63757347868053,
+    "type": -0.031044137409202,
+    "record": -0.262187890615627,
+    "calendar": 0.0,
+    "text": "Lower than average for the next 30 days; main risk driver: its own record, 8 recorded breakdowns in 876 days (about 26 is average)."
+   },
+   {
+    "example": "Shortest record",
+    "machine_id": "SIM-0187",
+    "landmark": "2025-05-26",
+    "horizon": 30,
+    "machine_type": "lockstitch",
+    "days_observed": 150,
+    "breakdowns": 2,
+    "own_share": 0.29126213592233,
+    "risk": 0.496028155246853,
+    "comparison": 0.63757347868053,
+    "type": -0.065425225825552,
+    "record": -0.076120097608125,
+    "calendar": 0.0,
+    "text": "Lower than average for the next 30 days; main risk driver: its own record, 2 recorded breakdowns in 150 days (about 4 is average). With 150 days of records, this is still mostly based on the average for its type."
+   },
+   {
+    "example": "Closure week",
+    "machine_id": "SIM-0069",
+    "landmark": "2025-04-14",
+    "horizon": 7,
+    "machine_type": "lockstitch",
+    "days_observed": 834,
+    "breakdowns": 27,
+    "own_share": 0.69557964970809,
+    "risk": 5.14537248e-07,
+    "comparison": 0.218663972830113,
+    "type": -0.006033457804783,
+    "record": 0.005937031095991,
+    "calendar": -0.218567031584073,
+    "text": "Lower than average for the next 7 days; main risk driver: no planned working days in the next 7 days (6 is normal)."
+   },
+   {
+    "example": "New machine",
+    "machine_id": "SIM-0065",
+    "landmark": "2024-07-01",
+    "horizon": 30,
+    "machine_type": "overlock",
+    "days_observed": 0,
+    "breakdowns": 0,
+    "own_share": 0.0,
+    "risk": 0.694459891161769,
+    "comparison": 0.626234956510624,
+    "type": 0.068224934651145,
+    "record": 0.0,
+    "calendar": 0.0,
+    "text": "Higher than average for the next 30 days; main risk driver: its machine type (overlock), with more breakdowns than average. There are no records yet, so this is based on the average for its type."
+   }
+  ],
+  "drivers": [
+   {
+    "horizon": 7,
+    "level": "about",
+    "driver": "none named",
+    "rows": 2440
+   },
+   {
+    "horizon": 7,
+    "level": "higher",
+    "driver": "record",
+    "rows": 2338
+   },
+   {
+    "horizon": 7,
+    "level": "higher",
+    "driver": "type",
+    "rows": 355
+   },
+   {
+    "horizon": 7,
+    "level": "lower",
+    "driver": "calendar",
+    "rows": 252
+   },
+   {
+    "horizon": 7,
+    "level": "lower",
+    "driver": "record",
+    "rows": 2601
+   },
+   {
+    "horizon": 7,
+    "level": "lower",
+    "driver": "type",
+    "rows": 509
+   },
+   {
+    "horizon": 14,
+    "level": "about",
+    "driver": "none named",
+    "rows": 1598
+   },
+   {
+    "horizon": 14,
+    "level": "higher",
+    "driver": "record",
+    "rows": 2510
+   },
+   {
+    "horizon": 14,
+    "level": "higher",
+    "driver": "type",
+    "rows": 524
+   },
+   {
+    "horizon": 14,
+    "level": "lower",
+    "driver": "calendar",
+    "rows": 495
+   },
+   {
+    "horizon": 14,
+    "level": "lower",
+    "driver": "record",
+    "rows": 2727
+   },
+   {
+    "horizon": 14,
+    "level": "lower",
+    "driver": "type",
+    "rows": 641
+   },
+   {
+    "horizon": 30,
+    "level": "about",
+    "driver": "none named",
+    "rows": 1329
+   },
+   {
+    "horizon": 30,
+    "level": "higher",
+    "driver": "record",
+    "rows": 2553
+   },
+   {
+    "horizon": 30,
+    "level": "higher",
+    "driver": "type",
+    "rows": 604
+   },
+   {
+    "horizon": 30,
+    "level": "lower",
+    "driver": "calendar",
+    "rows": 471
+   },
+   {
+    "horizon": 30,
+    "level": "lower",
+    "driver": "record",
+    "rows": 2836
+   },
+   {
+    "horizon": 30,
+    "level": "lower",
+    "driver": "type",
+    "rows": 702
+   }
+  ],
+  "cases": [
+   {
+    "horizon": 7,
+    "case": "closure week",
+    "rows": 252
+   },
+   {
+    "horizon": 7,
+    "case": "little history",
+    "rows": 2276
+   },
+   {
+    "horizon": 7,
+    "case": "little history, own record named as driver",
+    "rows": 832
+   },
+   {
+    "horizon": 7,
+    "case": "new machine",
+    "rows": 7
+   },
+   {
+    "horizon": 14,
+    "case": "closure week",
+    "rows": 506
+   },
+   {
+    "horizon": 14,
+    "case": "little history",
+    "rows": 2276
+   },
+   {
+    "horizon": 14,
+    "case": "little history, own record named as driver",
+    "rows": 888
+   },
+   {
+    "horizon": 14,
+    "case": "new machine",
+    "rows": 7
+   },
+   {
+    "horizon": 30,
+    "case": "closure week",
+    "rows": 1024
+   },
+   {
+    "horizon": 30,
+    "case": "little history",
+    "rows": 2276
+   },
+   {
+    "horizon": 30,
+    "case": "little history, own record named as driver",
+    "rows": 918
+   },
+   {
+    "horizon": 30,
+    "case": "new machine",
+    "rows": 7
+   }
+  ],
+  "settings": [
+   {
+    "model": "shrunk_rate",
+    "fold": "F1",
+    "settings": "{\"k\": 180}",
+    "rows": 2107,
+    "judged_rows": 2107,
+    "machines": 242
+   },
+   {
+    "model": "shrunk_rate",
+    "fold": "F2",
+    "settings": "{\"k\": 180}",
+    "rows": 2291,
+    "judged_rows": 1773,
+    "machines": 263
+   },
+   {
+    "model": "shrunk_rate",
+    "fold": "F3",
+    "settings": "{\"k\": 365}",
+    "rows": 2108,
+    "judged_rows": 2108,
+    "machines": 266
+   },
+   {
+    "model": "shrunk_rate",
+    "fold": "F4",
+    "settings": "{\"k\": 365}",
+    "rows": 1989,
+    "judged_rows": 1483,
+    "machines": 254
+   },
+   {
+    "model": "logistic_regression",
+    "fold": "F1",
+    "settings": "{\"C\": 0.01}",
+    "rows": 2107,
+    "judged_rows": 2107,
+    "machines": 242
+   },
+   {
+    "model": "logistic_regression",
+    "fold": "F2",
+    "settings": "{\"C\": 0.01}",
+    "rows": 2291,
+    "judged_rows": 1773,
+    "machines": 263
+   },
+   {
+    "model": "logistic_regression",
+    "fold": "F3",
+    "settings": "{\"C\": 0.01}",
+    "rows": 2108,
+    "judged_rows": 2108,
+    "machines": 266
+   },
+   {
+    "model": "logistic_regression",
+    "fold": "F4",
+    "settings": "{\"C\": 0.001}",
+    "rows": 1989,
+    "judged_rows": 1483,
+    "machines": 254
+   },
+   {
+    "model": "xgboost",
+    "fold": "F1",
+    "settings": "{\"max_depth\": 2, \"n_estimators\": 50}",
+    "rows": 2107,
+    "judged_rows": 2107,
+    "machines": 242
+   },
+   {
+    "model": "xgboost",
+    "fold": "F2",
+    "settings": "{\"max_depth\": 2, \"n_estimators\": 50}",
+    "rows": 2291,
+    "judged_rows": 1773,
+    "machines": 263
+   },
+   {
+    "model": "xgboost",
+    "fold": "F3",
+    "settings": "{\"max_depth\": 2, \"n_estimators\": 150}",
+    "rows": 2108,
+    "judged_rows": 2108,
+    "machines": 266
+   },
+   {
+    "model": "xgboost",
+    "fold": "F4",
+    "settings": "{\"max_depth\": 2, \"n_estimators\": 50}",
+    "rows": 1989,
+    "judged_rows": 1483,
+    "machines": 254
+   }
+  ]
+ }
+}

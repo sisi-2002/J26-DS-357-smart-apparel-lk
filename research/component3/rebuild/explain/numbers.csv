@@ -1,0 +1,676 @@
+table,fold,horizon,comparison,mean_forecast,k,rows,higher,about,lower,group,mean_absolute,lowest,highest,model,weeks,stage,value,order,record_above_type,folds_same,draws_same,refits_same,downtime_and_wait,record,between_groups,first,second,spearman,same_driver,same_level,same_side,truth,days,share,low,high,pairs,machines,verdict,slope,example,machine_id,landmark,machine_type,days_observed,breakdowns,own_share,risk,type,calendar,text,level,driver,case,settings,judged_rows,data
+comparison_machine,F1,7,0.19885058966951427,0.19634031642555963,180,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+comparison_machine,F1,14,0.3643700308804121,0.3575227906799272,180,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+comparison_machine,F1,30,0.6262349565106243,0.6088463865922574,180,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+comparison_machine,F2,7,0.20729909653043116,0.2072625039689865,180,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+comparison_machine,F2,14,0.3621227360769599,0.36013956055264323,180,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+comparison_machine,F2,30,0.6220541742092047,0.6008895210335237,180,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+comparison_machine,F3,7,0.20482032675588585,0.20523835158842416,365,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+comparison_machine,F3,14,0.37164350806847346,0.36929705345841407,365,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+comparison_machine,F3,30,0.6367464587432399,0.6259987865234758,365,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+comparison_machine,F4,7,0.21866397283011332,0.1900577119699846,365,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+comparison_machine,F4,14,0.37935048484391487,0.3334312880620502,365,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+comparison_machine,F4,30,0.6375734786805298,0.5991152498184796,365,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+levels,,7,,,,8495,0.3170100058858152,0.2872277810476751,0.3957622130665097,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+levels,,14,,,,8495,0.3571512654502649,0.18811065332548557,0.4547380812242496,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+levels,,30,,,,8495,0.3716303708063567,0.1564449676280165,0.47192466156562685,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+contribution_size,,7,,,,,,,,type,0.012871146670532529,-0.03785752764563782,0.03704130452689876,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+contribution_size,,7,,,,,,,,record,0.03506634370322111,-0.10990744047957518,0.193183165474843,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+contribution_size,,7,,,,,,,,calendar,0.006483296937438544,-0.32103723283291985,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+contribution_size,,14,,,,,,,,type,0.02066124135533681,-0.060080245656472436,0.05542390801430202,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+contribution_size,,14,,,,,,,,record,0.05600503517665044,-0.18992242555403796,0.27748509661073995,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+contribution_size,,14,,,,,,,,calendar,0.009861472118389721,-0.2076730335535345,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+contribution_size,,30,,,,,,,,type,0.026996912879335748,-0.08052620915059616,0.0682249346511451,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+contribution_size,,30,,,,,,,,record,0.07246589626260758,-0.29767562739248854,0.26384356557055644,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+contribution_size,,30,,,,,,,,calendar,0.009040469059865929,-0.10156476742483397,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,7,,,,,,,,type,,,,shrunk_rate,open,days 1-7,0.07341997354815001,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,7,,,,,,,,record,,,,shrunk_rate,open,days 1-7,0.23606536876073664,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,7,,,,,,,,calendar,,,,shrunk_rate,open,days 1-7,0.03439208476371442,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,14,,,,,,,,type,,,,shrunk_rate,open,days 8-14,0.07488831357955335,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,14,,,,,,,,record,,,,shrunk_rate,open,days 8-14,0.2407865783800341,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,14,,,,,,,,calendar,,,,shrunk_rate,open,days 8-14,0.03454482726111353,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,30,,,,,,,,type,,,,shrunk_rate,open,days 15-30,0.09068675878041497,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,30,,,,,,,,record,,,,shrunk_rate,open,days 15-30,0.2921818685680694,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,30,,,,,,,,calendar,,,,shrunk_rate,open,days 15-30,0.04163100159037535,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,7,,,,,,,,type,,,,shrunk_rate,open,days 1-7,0.06261100542925754,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,7,,,,,,,,record,,,,shrunk_rate,open,days 1-7,0.2021958550519203,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,7,,,,,,,,calendar,,,,shrunk_rate,open,days 1-7,0.03935883048912181,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,14,,,,,,,,type,,,,shrunk_rate,open,days 8-14,0.06413723127249073,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,14,,,,,,,,record,,,,shrunk_rate,open,days 8-14,0.20712475953221002,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,14,,,,,,,,calendar,,,,shrunk_rate,open,days 8-14,0.04000734047626611,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,30,,,,,,,,type,,,,shrunk_rate,open,days 15-30,0.07671766684922462,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,30,,,,,,,,record,,,,shrunk_rate,open,days 15-30,0.24881009192921327,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,30,,,,,,,,calendar,,,,shrunk_rate,open,days 15-30,0.04765051100761707,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,7,,,,,,,,type,,,,shrunk_rate,open,days 1-7,0.10317625812656366,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,7,,,,,,,,record,,,,shrunk_rate,open,days 1-7,0.21573721308540997,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,7,,,,,,,,calendar,,,,shrunk_rate,open,days 1-7,0.041646243264639886,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,14,,,,,,,,type,,,,shrunk_rate,open,days 8-14,0.0956116022006262,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,14,,,,,,,,record,,,,shrunk_rate,open,days 8-14,0.19991990718378322,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,14,,,,,,,,calendar,,,,shrunk_rate,open,days 8-14,0.0382965781163161,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,30,,,,,,,,type,,,,shrunk_rate,open,days 15-30,0.11422007878117238,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,30,,,,,,,,record,,,,shrunk_rate,open,days 15-30,0.23966282649100049,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,30,,,,,,,,calendar,,,,shrunk_rate,open,days 15-30,0.04548825918792235,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,7,,,,,,,,type,,,,shrunk_rate,open,days 1-7,0.0904874446173004,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,7,,,,,,,,record,,,,shrunk_rate,open,days 1-7,0.23081277480223272,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,7,,,,,,,,calendar,,,,shrunk_rate,open,days 1-7,0.03354920640609856,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,14,,,,,,,,type,,,,shrunk_rate,open,days 8-14,0.10180939885020177,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,14,,,,,,,,record,,,,shrunk_rate,open,days 8-14,0.25969254802883207,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,14,,,,,,,,calendar,,,,shrunk_rate,open,days 8-14,0.03745817717779504,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,30,,,,,,,,type,,,,shrunk_rate,open,days 15-30,0.10607105642726108,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,30,,,,,,,,record,,,,shrunk_rate,open,days 15-30,0.2712921135366298,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,30,,,,,,,,calendar,,,,shrunk_rate,open,days 15-30,0.0505561251617148,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,7,,,,,,,,type,,,,shrunk_rate,open,days 1-7,0.08242367043031791,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,7,,,,,,,,record,,,,shrunk_rate,open,days 1-7,0.2212028029250749,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,7,,,,,,,,calendar,,,,shrunk_rate,open,days 1-7,0.03723659123089367,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,14,,,,,,,,type,,,,shrunk_rate,open,days 8-14,0.08411163647571801,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,14,,,,,,,,record,,,,shrunk_rate,open,days 8-14,0.22688094828121486,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,14,,,,,,,,calendar,,,,shrunk_rate,open,days 8-14,0.03757673075787269,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,30,,,,,,,,type,,,,shrunk_rate,open,days 15-30,0.09692389020951828,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,30,,,,,,,,record,,,,shrunk_rate,open,days 15-30,0.2629867251312282,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,30,,,,,,,,calendar,,,,shrunk_rate,open,days 15-30,0.046331474236907394,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,7,,,,,,,,type,,,,shrunk_rate,all,days 1-7,0.07341997354815001,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,7,,,,,,,,record,,,,shrunk_rate,all,days 1-7,0.23606536876073664,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,7,,,,,,,,calendar,,,,shrunk_rate,all,days 1-7,0.03439208476371442,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,14,,,,,,,,type,,,,shrunk_rate,all,days 8-14,0.07488831357955335,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,14,,,,,,,,record,,,,shrunk_rate,all,days 8-14,0.2407865783800341,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,14,,,,,,,,calendar,,,,shrunk_rate,all,days 8-14,0.03454482726111353,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,30,,,,,,,,type,,,,shrunk_rate,all,days 15-30,0.09068675878041497,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,30,,,,,,,,record,,,,shrunk_rate,all,days 15-30,0.2921818685680694,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,30,,,,,,,,calendar,,,,shrunk_rate,all,days 15-30,0.04163100159037535,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,7,,,,,,,,type,,,,shrunk_rate,all,days 1-7,0.062102483007566905,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,7,,,,,,,,record,,,,shrunk_rate,all,days 1-7,0.20365640360151477,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,7,,,,,,,,calendar,,,,shrunk_rate,all,days 1-7,0.03936116454112577,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,14,,,,,,,,type,,,,shrunk_rate,all,days 8-14,0.0636163123503828,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,14,,,,,,,,record,,,,shrunk_rate,all,days 8-14,0.20862091426151952,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,14,,,,,,,,calendar,,,,shrunk_rate,all,days 8-14,0.040009713382943256,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,30,,,,,,,,type,,,,shrunk_rate,all,days 15-30,0.07558000297865361,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,30,,,,,,,,record,,,,shrunk_rate,all,days 15-30,0.24880235755786342,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,30,,,,,,,,calendar,,,,shrunk_rate,all,days 15-30,0.11603002915145295,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,7,,,,,,,,type,,,,shrunk_rate,all,days 1-7,0.10317625812656366,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,7,,,,,,,,record,,,,shrunk_rate,all,days 1-7,0.21573721308540997,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,7,,,,,,,,calendar,,,,shrunk_rate,all,days 1-7,0.041646243264639886,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,14,,,,,,,,type,,,,shrunk_rate,all,days 8-14,0.0956116022006262,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,14,,,,,,,,record,,,,shrunk_rate,all,days 8-14,0.19991990718378322,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,14,,,,,,,,calendar,,,,shrunk_rate,all,days 8-14,0.0382965781163161,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,30,,,,,,,,type,,,,shrunk_rate,all,days 15-30,0.11422007878117238,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,30,,,,,,,,record,,,,shrunk_rate,all,days 15-30,0.23966282649100049,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,30,,,,,,,,calendar,,,,shrunk_rate,all,days 15-30,0.04548825918792235,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,7,,,,,,,,type,,,,shrunk_rate,all,days 1-7,0.08533034085809753,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,7,,,,,,,,record,,,,shrunk_rate,all,days 1-7,0.21574640264075085,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,7,,,,,,,,calendar,,,,shrunk_rate,all,days 1-7,1.696270080415992,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,14,,,,,,,,type,,,,shrunk_rate,all,days 8-14,0.0958867137289324,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,14,,,,,,,,record,,,,shrunk_rate,all,days 8-14,0.24273616560799532,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,14,,,,,,,,calendar,,,,shrunk_rate,all,days 8-14,1.923123478686208,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,30,,,,,,,,type,,,,shrunk_rate,all,days 15-30,0.10701552720663644,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,30,,,,,,,,record,,,,shrunk_rate,all,days 15-30,0.27081041282671886,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,30,,,,,,,,calendar,,,,shrunk_rate,all,days 15-30,0.05056190304374013,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,7,,,,,,,,type,,,,shrunk_rate,all,days 1-7,0.08100726388509454,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,7,,,,,,,,record,,,,shrunk_rate,all,days 1-7,0.21780134702210305,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,7,,,,,,,,calendar,,,,shrunk_rate,all,days 1-7,0.45291739324636804,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,14,,,,,,,,type,,,,shrunk_rate,all,days 8-14,0.08250073546487369,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,14,,,,,,,,record,,,,shrunk_rate,all,days 8-14,0.22301589135833305,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,14,,,,,,,,calendar,,,,shrunk_rate,all,days 8-14,0.5089936493616452,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,30,,,,,,,,type,,,,shrunk_rate,all,days 15-30,0.09687559193671935,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,30,,,,,,,,record,,,,shrunk_rate,all,days 15-30,0.26286436636091304,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,30,,,,,,,,calendar,,,,shrunk_rate,all,days 15-30,0.06342779824337269,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,7,,,,,,,,type,,,,logistic_regression,open,days 1-7,0.11631878541497269,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,7,,,,,,,,record,,,,logistic_regression,open,days 1-7,0.21905110185033413,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,7,,,,,,,,calendar,,,,logistic_regression,open,days 1-7,0.07680701265060148,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,14,,,,,,,,type,,,,logistic_regression,open,days 8-14,0.14187076059339662,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,14,,,,,,,,record,,,,logistic_regression,open,days 8-14,0.2628821832145086,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,14,,,,,,,,calendar,,,,logistic_regression,open,days 8-14,0.08161258808303323,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,30,,,,,,,,type,,,,logistic_regression,open,days 15-30,0.15322859627391108,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,30,,,,,,,,record,,,,logistic_regression,open,days 15-30,0.28775027262191544,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,30,,,,,,,,calendar,,,,logistic_regression,open,days 15-30,0.051182215671289485,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,7,,,,,,,,type,,,,logistic_regression,open,days 1-7,0.09881149954383389,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,7,,,,,,,,record,,,,logistic_regression,open,days 1-7,0.16634619245040327,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,7,,,,,,,,calendar,,,,logistic_regression,open,days 1-7,0.07093960143821239,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,14,,,,,,,,type,,,,logistic_regression,open,days 8-14,0.09000069823380591,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,14,,,,,,,,record,,,,logistic_regression,open,days 8-14,0.16734944446151456,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,14,,,,,,,,calendar,,,,logistic_regression,open,days 8-14,0.07072173940440785,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,30,,,,,,,,type,,,,logistic_regression,open,days 15-30,0.10427044340578533,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,30,,,,,,,,record,,,,logistic_regression,open,days 15-30,0.23346454318230914,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,30,,,,,,,,calendar,,,,logistic_regression,open,days 15-30,0.05747742533464966,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,7,,,,,,,,type,,,,logistic_regression,open,days 1-7,0.10757444027943142,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,7,,,,,,,,record,,,,logistic_regression,open,days 1-7,0.19259165258453861,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,7,,,,,,,,calendar,,,,logistic_regression,open,days 1-7,0.06942194720055539,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,14,,,,,,,,type,,,,logistic_regression,open,days 8-14,0.08946594361267231,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,14,,,,,,,,record,,,,logistic_regression,open,days 8-14,0.18655297008953278,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,14,,,,,,,,calendar,,,,logistic_regression,open,days 8-14,0.06197205095588395,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,30,,,,,,,,type,,,,logistic_regression,open,days 15-30,0.12217686537014798,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,30,,,,,,,,record,,,,logistic_regression,open,days 15-30,0.2656792453872826,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,30,,,,,,,,calendar,,,,logistic_regression,open,days 15-30,0.06042398100396795,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,7,,,,,,,,type,,,,logistic_regression,open,days 1-7,0.08073954826542404,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,7,,,,,,,,record,,,,logistic_regression,open,days 1-7,0.19360559913208877,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,7,,,,,,,,calendar,,,,logistic_regression,open,days 1-7,0.05192573908586573,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,14,,,,,,,,type,,,,logistic_regression,open,days 8-14,0.07073521719532723,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,14,,,,,,,,record,,,,logistic_regression,open,days 8-14,0.20270226378511425,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,14,,,,,,,,calendar,,,,logistic_regression,open,days 8-14,0.05258080972906534,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,30,,,,,,,,type,,,,logistic_regression,open,days 15-30,0.0832435813945107,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,30,,,,,,,,record,,,,logistic_regression,open,days 15-30,0.26269995202284185,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,30,,,,,,,,calendar,,,,logistic_regression,open,days 15-30,0.0482775467786637,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,7,,,,,,,,type,,,,logistic_regression,open,days 1-7,0.10086106837591552,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,7,,,,,,,,record,,,,logistic_regression,open,days 1-7,0.1928986365043412,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,7,,,,,,,,calendar,,,,logistic_regression,open,days 1-7,0.06727357509380874,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,14,,,,,,,,type,,,,logistic_regression,open,days 8-14,0.09801815490880052,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,14,,,,,,,,record,,,,logistic_regression,open,days 8-14,0.20487171538766755,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,14,,,,,,,,calendar,,,,logistic_regression,open,days 8-14,0.0667217970430976,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,30,,,,,,,,type,,,,logistic_regression,open,days 15-30,0.11572987161108877,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,30,,,,,,,,record,,,,logistic_regression,open,days 15-30,0.26239850330358727,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,30,,,,,,,,calendar,,,,logistic_regression,open,days 15-30,0.054340292197142696,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,7,,,,,,,,type,,,,logistic_regression,all,days 1-7,0.11631878541497269,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,7,,,,,,,,record,,,,logistic_regression,all,days 1-7,0.21905110185033413,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,7,,,,,,,,calendar,,,,logistic_regression,all,days 1-7,0.07680701265060148,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,14,,,,,,,,type,,,,logistic_regression,all,days 8-14,0.14187076059339662,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,14,,,,,,,,record,,,,logistic_regression,all,days 8-14,0.2628821832145086,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,14,,,,,,,,calendar,,,,logistic_regression,all,days 8-14,0.08161258808303323,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,30,,,,,,,,type,,,,logistic_regression,all,days 15-30,0.15322859627391108,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,30,,,,,,,,record,,,,logistic_regression,all,days 15-30,0.28775027262191544,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,30,,,,,,,,calendar,,,,logistic_regression,all,days 15-30,0.051182215671289485,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,7,,,,,,,,type,,,,logistic_regression,all,days 1-7,0.09875407449742679,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,7,,,,,,,,record,,,,logistic_regression,all,days 1-7,0.16698014858322,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,7,,,,,,,,calendar,,,,logistic_regression,all,days 1-7,0.07270247548482232,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,14,,,,,,,,type,,,,logistic_regression,all,days 8-14,0.08995267700348238,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,14,,,,,,,,record,,,,logistic_regression,all,days 8-14,0.16734856735325407,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,14,,,,,,,,calendar,,,,logistic_regression,all,days 8-14,0.06179314502031692,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,30,,,,,,,,type,,,,logistic_regression,all,days 15-30,0.10429654080419087,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,30,,,,,,,,record,,,,logistic_regression,all,days 15-30,0.233665421034706,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,30,,,,,,,,calendar,,,,logistic_regression,all,days 15-30,0.1069389848333873,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,7,,,,,,,,type,,,,logistic_regression,all,days 1-7,0.10757444027943142,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,7,,,,,,,,record,,,,logistic_regression,all,days 1-7,0.19259165258453861,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,7,,,,,,,,calendar,,,,logistic_regression,all,days 1-7,0.06942194720055539,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,14,,,,,,,,type,,,,logistic_regression,all,days 8-14,0.08946594361267231,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,14,,,,,,,,record,,,,logistic_regression,all,days 8-14,0.18655297008953278,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,14,,,,,,,,calendar,,,,logistic_regression,all,days 8-14,0.06197205095588395,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,30,,,,,,,,type,,,,logistic_regression,all,days 15-30,0.12217686537014798,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,30,,,,,,,,record,,,,logistic_regression,all,days 15-30,0.2656792453872826,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,30,,,,,,,,calendar,,,,logistic_regression,all,days 15-30,0.06042398100396795,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,7,,,,,,,,type,,,,logistic_regression,all,days 1-7,0.080810233083612,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,7,,,,,,,,record,,,,logistic_regression,all,days 1-7,0.19453847291060541,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,7,,,,,,,,calendar,,,,logistic_regression,all,days 1-7,0.2467544300717567,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,14,,,,,,,,type,,,,logistic_regression,all,days 8-14,0.07078245017076507,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,14,,,,,,,,record,,,,logistic_regression,all,days 8-14,0.2039096600220753,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,14,,,,,,,,calendar,,,,logistic_regression,all,days 8-14,0.19332173595596266,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,30,,,,,,,,type,,,,logistic_regression,all,days 15-30,0.08329102783206264,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,30,,,,,,,,record,,,,logistic_regression,all,days 15-30,0.26297983988098195,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,30,,,,,,,,calendar,,,,logistic_regression,all,days 15-30,0.07652650165886728,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,7,,,,,,,,type,,,,logistic_regression,all,days 1-7,0.10086438331886073,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,7,,,,,,,,record,,,,logistic_regression,all,days 1-7,0.19329034398217454,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,7,,,,,,,,calendar,,,,logistic_regression,all,days 1-7,0.11642146635193398,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,14,,,,,,,,type,,,,logistic_regression,all,days 8-14,0.09801795784507909,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,14,,,,,,,,record,,,,logistic_regression,all,days 8-14,0.2051733451698427,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,14,,,,,,,,calendar,,,,logistic_regression,all,days 8-14,0.09967488000379919,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,30,,,,,,,,type,,,,logistic_regression,all,days 15-30,0.11574825757007816,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,30,,,,,,,,record,,,,logistic_regression,all,days 15-30,0.26251869473122147,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,30,,,,,,,,calendar,,,,logistic_regression,all,days 15-30,0.07376792079187801,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,7,,,,,,,,type,,,,xgboost,open,days 1-7,0.10019822449284588,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,7,,,,,,,,record,,,,xgboost,open,days 1-7,0.13090471784830662,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,7,,,,,,,,calendar,,,,xgboost,open,days 1-7,0.03716447864085924,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,14,,,,,,,,type,,,,xgboost,open,days 8-14,0.14474218299504718,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,14,,,,,,,,record,,,,xgboost,open,days 8-14,0.17985177110549205,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,14,,,,,,,,calendar,,,,xgboost,open,days 8-14,0.061696699492168314,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,30,,,,,,,,type,,,,xgboost,open,days 15-30,0.17461927796906593,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,30,,,,,,,,record,,,,xgboost,open,days 15-30,0.25280720918562716,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,30,,,,,,,,calendar,,,,xgboost,open,days 15-30,0.030952673218558963,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,7,,,,,,,,type,,,,xgboost,open,days 1-7,0.12036389076544872,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,7,,,,,,,,record,,,,xgboost,open,days 1-7,0.13211199361460205,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,7,,,,,,,,calendar,,,,xgboost,open,days 1-7,0.05044271039534087,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,14,,,,,,,,type,,,,xgboost,open,days 8-14,0.10205362024516645,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,14,,,,,,,,record,,,,xgboost,open,days 8-14,0.12948105926009418,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,14,,,,,,,,calendar,,,,xgboost,open,days 8-14,0.0569703640377164,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,30,,,,,,,,type,,,,xgboost,open,days 15-30,0.08359712749539311,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,30,,,,,,,,record,,,,xgboost,open,days 15-30,0.16414826251386666,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,30,,,,,,,,calendar,,,,xgboost,open,days 15-30,0.0298127756029453,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,7,,,,,,,,type,,,,xgboost,open,days 1-7,0.0967301809665808,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,7,,,,,,,,record,,,,xgboost,open,days 1-7,0.17022147630236875,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,7,,,,,,,,calendar,,,,xgboost,open,days 1-7,0.03474396814722999,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,14,,,,,,,,type,,,,xgboost,open,days 8-14,0.08284604078077498,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,14,,,,,,,,record,,,,xgboost,open,days 8-14,0.14501573151911154,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,14,,,,,,,,calendar,,,,xgboost,open,days 8-14,0.039407329381496076,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,30,,,,,,,,type,,,,xgboost,open,days 15-30,0.11624057298946253,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,30,,,,,,,,record,,,,xgboost,open,days 15-30,0.26986643269347405,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,30,,,,,,,,calendar,,,,xgboost,open,days 15-30,0.05006366255568433,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,7,,,,,,,,type,,,,xgboost,open,days 1-7,0.135450802478505,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,7,,,,,,,,record,,,,xgboost,open,days 1-7,0.18544205310617368,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,7,,,,,,,,calendar,,,,xgboost,open,days 1-7,0.0404364750409055,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,14,,,,,,,,type,,,,xgboost,open,days 8-14,0.14543807538318354,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,14,,,,,,,,record,,,,xgboost,open,days 8-14,0.22089701998311256,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,14,,,,,,,,calendar,,,,xgboost,open,days 8-14,0.0519277061406607,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,30,,,,,,,,type,,,,xgboost,open,days 15-30,0.10435624929565436,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,30,,,,,,,,record,,,,xgboost,open,days 15-30,0.2731234847946194,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,30,,,,,,,,calendar,,,,xgboost,open,days 15-30,0.037177664234788056,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,7,,,,,,,,type,,,,xgboost,open,days 1-7,0.1131857746758451,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,7,,,,,,,,record,,,,xgboost,open,days 1-7,0.15467006021786278,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,7,,,,,,,,calendar,,,,xgboost,open,days 1-7,0.040696908056083905,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,14,,,,,,,,type,,,,xgboost,open,days 8-14,0.11876997985104304,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,14,,,,,,,,record,,,,xgboost,open,days 8-14,0.16881139546695256,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,14,,,,,,,,calendar,,,,xgboost,open,days 8-14,0.05250052476301037,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,30,,,,,,,,type,,,,xgboost,open,days 15-30,0.11970330693739398,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,30,,,,,,,,record,,,,xgboost,open,days 15-30,0.23998634729689683,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,30,,,,,,,,calendar,,,,xgboost,open,days 15-30,0.03700169390299416,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,7,,,,,,,,type,,,,xgboost,all,days 1-7,0.10019822449284588,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,7,,,,,,,,record,,,,xgboost,all,days 1-7,0.13090471784830662,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,7,,,,,,,,calendar,,,,xgboost,all,days 1-7,0.03716447864085924,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,14,,,,,,,,type,,,,xgboost,all,days 8-14,0.14474218299504718,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,14,,,,,,,,record,,,,xgboost,all,days 8-14,0.17985177110549205,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,14,,,,,,,,calendar,,,,xgboost,all,days 8-14,0.061696699492168314,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,30,,,,,,,,type,,,,xgboost,all,days 15-30,0.17461927796906593,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,30,,,,,,,,record,,,,xgboost,all,days 15-30,0.25280720918562716,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F1,30,,,,,,,,calendar,,,,xgboost,all,days 15-30,0.030952673218558963,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,7,,,,,,,,type,,,,xgboost,all,days 1-7,0.1204045784852683,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,7,,,,,,,,record,,,,xgboost,all,days 1-7,0.13275195603717863,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,7,,,,,,,,calendar,,,,xgboost,all,days 1-7,0.0504684074116066,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,14,,,,,,,,type,,,,xgboost,all,days 8-14,0.10120872155814561,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,14,,,,,,,,record,,,,xgboost,all,days 8-14,0.1307124441965095,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,14,,,,,,,,calendar,,,,xgboost,all,days 8-14,0.05192603411888888,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,30,,,,,,,,type,,,,xgboost,all,days 15-30,0.08658499475331734,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,30,,,,,,,,record,,,,xgboost,all,days 15-30,0.16476437646825748,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F2,30,,,,,,,,calendar,,,,xgboost,all,days 15-30,0.04310770140217312,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,7,,,,,,,,type,,,,xgboost,all,days 1-7,0.0967301809665808,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,7,,,,,,,,record,,,,xgboost,all,days 1-7,0.17022147630236875,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,7,,,,,,,,calendar,,,,xgboost,all,days 1-7,0.03474396814722999,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,14,,,,,,,,type,,,,xgboost,all,days 8-14,0.08284604078077498,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,14,,,,,,,,record,,,,xgboost,all,days 8-14,0.14501573151911154,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,14,,,,,,,,calendar,,,,xgboost,all,days 8-14,0.039407329381496076,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,30,,,,,,,,type,,,,xgboost,all,days 15-30,0.11624057298946253,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,30,,,,,,,,record,,,,xgboost,all,days 15-30,0.26986643269347405,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F3,30,,,,,,,,calendar,,,,xgboost,all,days 15-30,0.05006366255568433,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,7,,,,,,,,type,,,,xgboost,all,days 1-7,0.13766551026766213,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,7,,,,,,,,record,,,,xgboost,all,days 1-7,0.17846269572158013,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,7,,,,,,,,calendar,,,,xgboost,all,days 1-7,0.2146905321174093,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,14,,,,,,,,type,,,,xgboost,all,days 8-14,0.15659381849318843,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,14,,,,,,,,record,,,,xgboost,all,days 8-14,0.22216265444883246,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,14,,,,,,,,calendar,,,,xgboost,all,days 8-14,0.3003875203184945,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,30,,,,,,,,type,,,,xgboost,all,days 15-30,0.11508883698997484,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,30,,,,,,,,record,,,,xgboost,all,days 15-30,0.2755360443875569,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,F4,30,,,,,,,,calendar,,,,xgboost,all,days 15-30,0.07644721095309798,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,7,,,,,,,,type,,,,xgboost,all,days 1-7,0.11374962355308929,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,7,,,,,,,,record,,,,xgboost,all,days 1-7,0.15308521147735854,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,7,,,,,,,,calendar,,,,xgboost,all,days 1-7,0.08426684657927629,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,14,,,,,,,,type,,,,xgboost,all,days 8-14,0.12134769095678904,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,14,,,,,,,,record,,,,xgboost,all,days 8-14,0.16943565031748636,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,14,,,,,,,,calendar,,,,xgboost,all,days 8-14,0.11335439582776195,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,30,,,,,,,,type,,,,xgboost,all,days 15-30,0.12313342067545516,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,30,,,,,,,,record,,,,xgboost,all,days 15-30,0.24074351568372893,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+importance,mean,30,,,,,,,,calendar,,,,xgboost,all,days 15-30,0.050142812032378595,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,7,,,,,,,,type,,,,shrunk_rate,open,days 1-7,0.00025424699594335244,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,7,,,,,,,,record,,,,shrunk_rate,open,days 1-7,0.003670570210623197,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,7,,,,,,,,calendar,,,,shrunk_rate,open,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,14,,,,,,,,type,,,,shrunk_rate,open,days 8-14,0.000639848848978547,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,14,,,,,,,,record,,,,shrunk_rate,open,days 8-14,0.00978264149434356,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,14,,,,,,,,calendar,,,,shrunk_rate,open,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,30,,,,,,,,type,,,,shrunk_rate,open,days 15-30,0.0023589555136168195,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,30,,,,,,,,record,,,,shrunk_rate,open,days 15-30,0.016949971366106327,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,30,,,,,,,,calendar,,,,shrunk_rate,open,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,7,,,,,,,,type,,,,shrunk_rate,open,days 1-7,0.0006175262371090429,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,7,,,,,,,,record,,,,shrunk_rate,open,days 1-7,0.004840926740469637,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,7,,,,,,,,calendar,,,,shrunk_rate,open,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,14,,,,,,,,type,,,,shrunk_rate,open,days 8-14,0.0016083024204115149,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,14,,,,,,,,record,,,,shrunk_rate,open,days 8-14,0.01022016314157356,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,14,,,,,,,,calendar,,,,shrunk_rate,open,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,30,,,,,,,,type,,,,shrunk_rate,open,days 15-30,0.0023299677113425214,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,30,,,,,,,,record,,,,shrunk_rate,open,days 15-30,0.016659144173745154,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,30,,,,,,,,calendar,,,,shrunk_rate,open,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,7,,,,,,,,type,,,,shrunk_rate,open,days 1-7,0.0003787157726969087,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,7,,,,,,,,record,,,,shrunk_rate,open,days 1-7,0.004345834543310635,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,7,,,,,,,,calendar,,,,shrunk_rate,open,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,14,,,,,,,,type,,,,shrunk_rate,open,days 8-14,0.0013807446803280104,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,14,,,,,,,,record,,,,shrunk_rate,open,days 8-14,0.01052491845716151,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,14,,,,,,,,calendar,,,,shrunk_rate,open,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,30,,,,,,,,type,,,,shrunk_rate,open,days 15-30,0.0020142494471097573,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,30,,,,,,,,record,,,,shrunk_rate,open,days 15-30,0.016884224398856215,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,30,,,,,,,,calendar,,,,shrunk_rate,open,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,7,,,,,,,,type,,,,shrunk_rate,open,days 1-7,-0.00014944090683758794,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,7,,,,,,,,record,,,,shrunk_rate,open,days 1-7,0.0049165709810472785,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,7,,,,,,,,calendar,,,,shrunk_rate,open,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,14,,,,,,,,type,,,,shrunk_rate,open,days 8-14,0.00017385478395438747,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,14,,,,,,,,record,,,,shrunk_rate,open,days 8-14,0.011865368076190694,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,14,,,,,,,,calendar,,,,shrunk_rate,open,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,30,,,,,,,,type,,,,shrunk_rate,open,days 15-30,0.0018047241494391659,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,30,,,,,,,,record,,,,shrunk_rate,open,days 15-30,0.01577253919402545,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,30,,,,,,,,calendar,,,,shrunk_rate,open,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,7,,,,,,,,type,,,,shrunk_rate,open,days 1-7,0.000275262024727929,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,7,,,,,,,,record,,,,shrunk_rate,open,days 1-7,0.004443475618862687,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,7,,,,,,,,calendar,,,,shrunk_rate,open,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,14,,,,,,,,type,,,,shrunk_rate,open,days 8-14,0.0009506876834181149,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,14,,,,,,,,record,,,,shrunk_rate,open,days 8-14,0.01059827279231733,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,14,,,,,,,,calendar,,,,shrunk_rate,open,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,30,,,,,,,,type,,,,shrunk_rate,open,days 15-30,0.002126974205377066,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,30,,,,,,,,record,,,,shrunk_rate,open,days 15-30,0.016566469783183286,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,30,,,,,,,,calendar,,,,shrunk_rate,open,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,7,,,,,,,,type,,,,shrunk_rate,all,days 1-7,0.00025424699594335244,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,7,,,,,,,,record,,,,shrunk_rate,all,days 1-7,0.003670570210623197,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,7,,,,,,,,calendar,,,,shrunk_rate,all,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,14,,,,,,,,type,,,,shrunk_rate,all,days 8-14,0.000639848848978547,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,14,,,,,,,,record,,,,shrunk_rate,all,days 8-14,0.00978264149434356,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,14,,,,,,,,calendar,,,,shrunk_rate,all,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,30,,,,,,,,type,,,,shrunk_rate,all,days 15-30,0.0023589555136168195,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,30,,,,,,,,record,,,,shrunk_rate,all,days 15-30,0.016949971366106327,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,30,,,,,,,,calendar,,,,shrunk_rate,all,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,7,,,,,,,,type,,,,shrunk_rate,all,days 1-7,0.00040299621903605533,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,7,,,,,,,,record,,,,shrunk_rate,all,days 1-7,0.0040181135077500185,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,7,,,,,,,,calendar,,,,shrunk_rate,all,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,14,,,,,,,,type,,,,shrunk_rate,all,days 8-14,0.0012121248696142623,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,14,,,,,,,,record,,,,shrunk_rate,all,days 8-14,0.008921857962654454,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,14,,,,,,,,calendar,,,,shrunk_rate,all,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,30,,,,,,,,type,,,,shrunk_rate,all,days 15-30,0.0016357348789143367,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,30,,,,,,,,record,,,,shrunk_rate,all,days 15-30,0.014753737667592238,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,30,,,,,,,,calendar,,,,shrunk_rate,all,days 15-30,0.0026196459466973675,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,7,,,,,,,,type,,,,shrunk_rate,all,days 1-7,0.0003787157726969087,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,7,,,,,,,,record,,,,shrunk_rate,all,days 1-7,0.004345834543310635,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,7,,,,,,,,calendar,,,,shrunk_rate,all,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,14,,,,,,,,type,,,,shrunk_rate,all,days 8-14,0.0013807446803280104,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,14,,,,,,,,record,,,,shrunk_rate,all,days 8-14,0.01052491845716151,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,14,,,,,,,,calendar,,,,shrunk_rate,all,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,30,,,,,,,,type,,,,shrunk_rate,all,days 15-30,0.0020142494471097573,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,30,,,,,,,,record,,,,shrunk_rate,all,days 15-30,0.016884224398856215,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,30,,,,,,,,calendar,,,,shrunk_rate,all,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,7,,,,,,,,type,,,,shrunk_rate,all,days 1-7,-5.5546530952355067e-05,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,7,,,,,,,,record,,,,shrunk_rate,all,days 1-7,0.004714236048355818,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,7,,,,,,,,calendar,,,,shrunk_rate,all,days 1-7,0.011479443488541017,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,14,,,,,,,,type,,,,shrunk_rate,all,days 8-14,-2.7335344263790806e-05,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,14,,,,,,,,record,,,,shrunk_rate,all,days 8-14,0.010990570734761132,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,14,,,,,,,,calendar,,,,shrunk_rate,all,days 8-14,0.009577613746161156,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,30,,,,,,,,type,,,,shrunk_rate,all,days 15-30,0.001280120898990154,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,30,,,,,,,,record,,,,shrunk_rate,all,days 15-30,0.014734578499711954,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,30,,,,,,,,calendar,,,,shrunk_rate,all,days 15-30,0.003036279327779077,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,7,,,,,,,,type,,,,shrunk_rate,all,days 1-7,0.0002451031141809904,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,7,,,,,,,,record,,,,shrunk_rate,all,days 1-7,0.004187188577509916,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,7,,,,,,,,calendar,,,,shrunk_rate,all,days 1-7,0.0028698608721352543,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,14,,,,,,,,type,,,,shrunk_rate,all,days 8-14,0.0008013457636642572,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,14,,,,,,,,record,,,,shrunk_rate,all,days 8-14,0.010054997162230165,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,14,,,,,,,,calendar,,,,shrunk_rate,all,days 8-14,0.002394403436540289,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,30,,,,,,,,type,,,,shrunk_rate,all,days 15-30,0.001822265184657767,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,30,,,,,,,,record,,,,shrunk_rate,all,days 15-30,0.015830627983066684,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,30,,,,,,,,calendar,,,,shrunk_rate,all,days 15-30,0.001413981318619111,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,7,,,,,,,,type,,,,logistic_regression,open,days 1-7,0.00045191925587779124,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,7,,,,,,,,record,,,,logistic_regression,open,days 1-7,0.0025382246724922515,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,7,,,,,,,,calendar,,,,logistic_regression,open,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,14,,,,,,,,type,,,,logistic_regression,open,days 8-14,0.0009659587928552477,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,14,,,,,,,,record,,,,logistic_regression,open,days 8-14,0.0070987198085225465,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,14,,,,,,,,calendar,,,,logistic_regression,open,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,30,,,,,,,,type,,,,logistic_regression,open,days 15-30,0.0028324466150980248,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,30,,,,,,,,record,,,,logistic_regression,open,days 15-30,0.012690808726394434,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,30,,,,,,,,calendar,,,,logistic_regression,open,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,7,,,,,,,,type,,,,logistic_regression,open,days 1-7,0.0009856328158977606,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,7,,,,,,,,record,,,,logistic_regression,open,days 1-7,0.003237585523818955,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,7,,,,,,,,calendar,,,,logistic_regression,open,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,14,,,,,,,,type,,,,logistic_regression,open,days 8-14,0.0021270991183978223,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,14,,,,,,,,record,,,,logistic_regression,open,days 8-14,0.006485888735503486,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,14,,,,,,,,calendar,,,,logistic_regression,open,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,30,,,,,,,,type,,,,logistic_regression,open,days 15-30,0.0029152652895796678,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,30,,,,,,,,record,,,,logistic_regression,open,days 15-30,0.011659846214527071,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,30,,,,,,,,calendar,,,,logistic_regression,open,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,7,,,,,,,,type,,,,logistic_regression,open,days 1-7,0.0004060563436866993,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,7,,,,,,,,record,,,,logistic_regression,open,days 1-7,0.004163679620741796,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,7,,,,,,,,calendar,,,,logistic_regression,open,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,14,,,,,,,,type,,,,logistic_regression,open,days 8-14,0.0013541515024661278,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,14,,,,,,,,record,,,,logistic_regression,open,days 8-14,0.009722965696706044,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,14,,,,,,,,calendar,,,,logistic_regression,open,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,30,,,,,,,,type,,,,logistic_regression,open,days 15-30,0.0022887806406807205,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,30,,,,,,,,record,,,,logistic_regression,open,days 15-30,0.01636860684728978,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,30,,,,,,,,calendar,,,,logistic_regression,open,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,7,,,,,,,,type,,,,logistic_regression,open,days 1-7,-9.997689451664738e-05,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,7,,,,,,,,record,,,,logistic_regression,open,days 1-7,0.0038139621784797273,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,7,,,,,,,,calendar,,,,logistic_regression,open,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,14,,,,,,,,type,,,,logistic_regression,open,days 8-14,0.00018016090350524928,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,14,,,,,,,,record,,,,logistic_regression,open,days 8-14,0.008921574190062285,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,14,,,,,,,,calendar,,,,logistic_regression,open,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,30,,,,,,,,type,,,,logistic_regression,open,days 15-30,0.0014410308938299532,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,30,,,,,,,,record,,,,logistic_regression,open,days 15-30,0.013461819681492293,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,30,,,,,,,,calendar,,,,logistic_regression,open,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,7,,,,,,,,type,,,,logistic_regression,open,days 1-7,0.00043590788023640094,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,7,,,,,,,,record,,,,logistic_regression,open,days 1-7,0.0034383629988831823,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,7,,,,,,,,calendar,,,,logistic_regression,open,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,14,,,,,,,,type,,,,logistic_regression,open,days 8-14,0.001156842579306112,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,14,,,,,,,,record,,,,logistic_regression,open,days 8-14,0.008057287107698591,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,14,,,,,,,,calendar,,,,logistic_regression,open,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,30,,,,,,,,type,,,,logistic_regression,open,days 15-30,0.002369380859797092,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,30,,,,,,,,record,,,,logistic_regression,open,days 15-30,0.013545270367425895,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,30,,,,,,,,calendar,,,,logistic_regression,open,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,7,,,,,,,,type,,,,logistic_regression,all,days 1-7,0.00045191925587779124,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,7,,,,,,,,record,,,,logistic_regression,all,days 1-7,0.0025382246724922515,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,7,,,,,,,,calendar,,,,logistic_regression,all,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,14,,,,,,,,type,,,,logistic_regression,all,days 8-14,0.0009659587928552477,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,14,,,,,,,,record,,,,logistic_regression,all,days 8-14,0.0070987198085225465,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,14,,,,,,,,calendar,,,,logistic_regression,all,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,30,,,,,,,,type,,,,logistic_regression,all,days 15-30,0.0028324466150980248,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,30,,,,,,,,record,,,,logistic_regression,all,days 15-30,0.012690808726394434,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,30,,,,,,,,calendar,,,,logistic_regression,all,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,7,,,,,,,,type,,,,logistic_regression,all,days 1-7,0.0006792149155537791,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,7,,,,,,,,record,,,,logistic_regression,all,days 1-7,0.0028328873599487614,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,7,,,,,,,,calendar,,,,logistic_regression,all,days 1-7,-7.366818161126387e-06,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,14,,,,,,,,type,,,,logistic_regression,all,days 8-14,0.0017901570771572883,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,14,,,,,,,,record,,,,logistic_regression,all,days 8-14,0.006225002812029623,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,14,,,,,,,,calendar,,,,logistic_regression,all,days 8-14,3.908610986829486e-05,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,30,,,,,,,,type,,,,logistic_regression,all,days 15-30,0.002597351926988611,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,30,,,,,,,,record,,,,logistic_regression,all,days 15-30,0.012248495546423911,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,30,,,,,,,,calendar,,,,logistic_regression,all,days 15-30,0.002245803326191666,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,7,,,,,,,,type,,,,logistic_regression,all,days 1-7,0.0004060563436866993,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,7,,,,,,,,record,,,,logistic_regression,all,days 1-7,0.004163679620741796,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,7,,,,,,,,calendar,,,,logistic_regression,all,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,14,,,,,,,,type,,,,logistic_regression,all,days 8-14,0.0013541515024661278,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,14,,,,,,,,record,,,,logistic_regression,all,days 8-14,0.009722965696706044,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,14,,,,,,,,calendar,,,,logistic_regression,all,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,30,,,,,,,,type,,,,logistic_regression,all,days 15-30,0.0022887806406807205,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,30,,,,,,,,record,,,,logistic_regression,all,days 15-30,0.01636860684728978,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,30,,,,,,,,calendar,,,,logistic_regression,all,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,7,,,,,,,,type,,,,logistic_regression,all,days 1-7,3.838124023764544e-05,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,7,,,,,,,,record,,,,logistic_regression,all,days 1-7,0.003667358039060593,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,7,,,,,,,,calendar,,,,logistic_regression,all,days 1-7,0.00768645098495281,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,14,,,,,,,,type,,,,logistic_regression,all,days 8-14,0.00011313105914260712,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,14,,,,,,,,record,,,,logistic_regression,all,days 8-14,0.008529948574147876,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,14,,,,,,,,calendar,,,,logistic_regression,all,days 8-14,0.008914945341693596,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,30,,,,,,,,type,,,,logistic_regression,all,days 15-30,0.00107458007421727,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,30,,,,,,,,record,,,,logistic_regression,all,days 15-30,0.012680002757354597,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,30,,,,,,,,calendar,,,,logistic_regression,all,days 15-30,0.0038113182260149448,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,7,,,,,,,,type,,,,logistic_regression,all,days 1-7,0.00039389293883897874,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,7,,,,,,,,record,,,,logistic_regression,all,days 1-7,0.0033005374230608503,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,7,,,,,,,,calendar,,,,logistic_regression,all,days 1-7,0.001919771041697921,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,14,,,,,,,,type,,,,logistic_regression,all,days 8-14,0.0010558496079053176,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,14,,,,,,,,record,,,,logistic_regression,all,days 8-14,0.007894159222851522,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,14,,,,,,,,calendar,,,,logistic_regression,all,days 8-14,0.002238507862890473,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,30,,,,,,,,type,,,,logistic_regression,all,days 15-30,0.0021982898142461566,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,30,,,,,,,,record,,,,logistic_regression,all,days 15-30,0.013496978469365681,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,30,,,,,,,,calendar,,,,logistic_regression,all,days 15-30,0.0015142803880516527,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,7,,,,,,,,type,,,,xgboost,open,days 1-7,0.0005477604883182513,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,7,,,,,,,,record,,,,xgboost,open,days 1-7,0.001509726775613119,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,7,,,,,,,,calendar,,,,xgboost,open,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,14,,,,,,,,type,,,,xgboost,open,days 8-14,0.001086807668756939,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,14,,,,,,,,record,,,,xgboost,open,days 8-14,0.004582735069764494,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,14,,,,,,,,calendar,,,,xgboost,open,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,30,,,,,,,,type,,,,xgboost,open,days 15-30,0.0027108233246157837,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,30,,,,,,,,record,,,,xgboost,open,days 15-30,0.008678599892390192,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,30,,,,,,,,calendar,,,,xgboost,open,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,7,,,,,,,,type,,,,xgboost,open,days 1-7,0.0013166845586542763,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,7,,,,,,,,record,,,,xgboost,open,days 1-7,0.0022798504645055793,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,7,,,,,,,,calendar,,,,xgboost,open,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,14,,,,,,,,type,,,,xgboost,open,days 8-14,0.00258141123005504,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,14,,,,,,,,record,,,,xgboost,open,days 8-14,0.00434866846310821,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,14,,,,,,,,calendar,,,,xgboost,open,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,30,,,,,,,,type,,,,xgboost,open,days 15-30,0.00285502740874408,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,30,,,,,,,,record,,,,xgboost,open,days 15-30,0.007693089531270083,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,30,,,,,,,,calendar,,,,xgboost,open,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,7,,,,,,,,type,,,,xgboost,open,days 1-7,0.0005689857919837465,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,7,,,,,,,,record,,,,xgboost,open,days 1-7,0.0025985172313000866,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,7,,,,,,,,calendar,,,,xgboost,open,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,14,,,,,,,,type,,,,xgboost,open,days 8-14,0.0015918404440902745,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,14,,,,,,,,record,,,,xgboost,open,days 8-14,0.006337892089467418,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,14,,,,,,,,calendar,,,,xgboost,open,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,30,,,,,,,,type,,,,xgboost,open,days 15-30,0.002479791210273579,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,30,,,,,,,,record,,,,xgboost,open,days 15-30,0.013203140133380958,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,30,,,,,,,,calendar,,,,xgboost,open,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,7,,,,,,,,type,,,,xgboost,open,days 1-7,8.722422403440456e-05,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,7,,,,,,,,record,,,,xgboost,open,days 1-7,0.0030423280025499238,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,7,,,,,,,,calendar,,,,xgboost,open,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,14,,,,,,,,type,,,,xgboost,open,days 8-14,0.0008804915916852263,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,14,,,,,,,,record,,,,xgboost,open,days 8-14,0.007310318792648147,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,14,,,,,,,,calendar,,,,xgboost,open,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,30,,,,,,,,type,,,,xgboost,open,days 15-30,0.0025209473930754363,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,30,,,,,,,,record,,,,xgboost,open,days 15-30,0.011166949054710957,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,30,,,,,,,,calendar,,,,xgboost,open,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,7,,,,,,,,type,,,,xgboost,open,days 1-7,0.0006301637657476697,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,7,,,,,,,,record,,,,xgboost,open,days 1-7,0.002357605618492177,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,7,,,,,,,,calendar,,,,xgboost,open,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,14,,,,,,,,type,,,,xgboost,open,days 8-14,0.00153513773364687,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,14,,,,,,,,record,,,,xgboost,open,days 8-14,0.005644903603747068,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,14,,,,,,,,calendar,,,,xgboost,open,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,30,,,,,,,,type,,,,xgboost,open,days 15-30,0.0026416473341772193,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,30,,,,,,,,record,,,,xgboost,open,days 15-30,0.010185444652938047,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,30,,,,,,,,calendar,,,,xgboost,open,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,7,,,,,,,,type,,,,xgboost,all,days 1-7,0.0005477604883182513,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,7,,,,,,,,record,,,,xgboost,all,days 1-7,0.001509726775613119,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,7,,,,,,,,calendar,,,,xgboost,all,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,14,,,,,,,,type,,,,xgboost,all,days 8-14,0.001086807668756939,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,14,,,,,,,,record,,,,xgboost,all,days 8-14,0.004582735069764494,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,14,,,,,,,,calendar,,,,xgboost,all,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,30,,,,,,,,type,,,,xgboost,all,days 15-30,0.0027108233246157837,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,30,,,,,,,,record,,,,xgboost,all,days 15-30,0.008678599892390192,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F1,30,,,,,,,,calendar,,,,xgboost,all,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,7,,,,,,,,type,,,,xgboost,all,days 1-7,0.0009491037744244529,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,7,,,,,,,,record,,,,xgboost,all,days 1-7,0.001999429403183896,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,7,,,,,,,,calendar,,,,xgboost,all,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,14,,,,,,,,type,,,,xgboost,all,days 8-14,0.0022968890071243973,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,14,,,,,,,,record,,,,xgboost,all,days 8-14,0.004156320504998843,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,14,,,,,,,,calendar,,,,xgboost,all,days 8-14,3.586223894965379e-05,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,30,,,,,,,,type,,,,xgboost,all,days 15-30,0.002758446878658756,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,30,,,,,,,,record,,,,xgboost,all,days 15-30,0.007724005663406927,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F2,30,,,,,,,,calendar,,,,xgboost,all,days 15-30,0.000809883785829828,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,7,,,,,,,,type,,,,xgboost,all,days 1-7,0.0005689857919837465,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,7,,,,,,,,record,,,,xgboost,all,days 1-7,0.0025985172313000866,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,7,,,,,,,,calendar,,,,xgboost,all,days 1-7,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,14,,,,,,,,type,,,,xgboost,all,days 8-14,0.0015918404440902745,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,14,,,,,,,,record,,,,xgboost,all,days 8-14,0.006337892089467418,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,14,,,,,,,,calendar,,,,xgboost,all,days 8-14,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,30,,,,,,,,type,,,,xgboost,all,days 15-30,0.002479791210273579,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,30,,,,,,,,record,,,,xgboost,all,days 15-30,0.013203140133380958,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F3,30,,,,,,,,calendar,,,,xgboost,all,days 15-30,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,7,,,,,,,,type,,,,xgboost,all,days 1-7,0.00023680775922600594,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,7,,,,,,,,record,,,,xgboost,all,days 1-7,0.003017923409145477,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,7,,,,,,,,calendar,,,,xgboost,all,days 1-7,0.00820732185237803,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,14,,,,,,,,type,,,,xgboost,all,days 8-14,0.0006324806435044101,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,14,,,,,,,,record,,,,xgboost,all,days 8-14,0.006882663512992768,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,14,,,,,,,,calendar,,,,xgboost,all,days 8-14,0.009390379024154287,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,30,,,,,,,,type,,,,xgboost,all,days 15-30,0.0019628108741616915,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,30,,,,,,,,record,,,,xgboost,all,days 15-30,0.010599590100298048,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,F4,30,,,,,,,,calendar,,,,xgboost,all,days 15-30,0.0040397831588112,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,7,,,,,,,,type,,,,xgboost,all,days 1-7,0.0005756644534881142,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,7,,,,,,,,record,,,,xgboost,all,days 1-7,0.0022813992048106445,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,7,,,,,,,,calendar,,,,xgboost,all,days 1-7,0.0020518304630945073,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,14,,,,,,,,type,,,,xgboost,all,days 8-14,0.0014020044408690052,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,14,,,,,,,,record,,,,xgboost,all,days 8-14,0.00548990279430588,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,14,,,,,,,,calendar,,,,xgboost,all,days 8-14,0.0023565603157759854,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,30,,,,,,,,type,,,,xgboost,all,days 15-30,0.0024779680719274524,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,30,,,,,,,,record,,,,xgboost,all,days 15-30,0.010051333947369031,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+permutation,mean,30,,,,,,,,calendar,,,,xgboost,all,days 15-30,0.0012124167361602571,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+stability,,,,,,,,,,,,,,shrunk_rate,,days 1-7,,record > type > calendar,True,4,1.0,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+stability,,,,,,,,,,,,,,shrunk_rate,,days 8-14,,record > type > calendar,True,4,1.0,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+stability,,,,,,,,,,,,,,shrunk_rate,,days 15-30,,record > type > calendar,True,4,1.0,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+stability,,,,,,,,,,,,,,logistic_regression,,days 1-7,,record > type > calendar,True,4,1.0,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+stability,,,,,,,,,,,,,,logistic_regression,,days 8-14,,record > type > calendar,True,4,1.0,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+stability,,,,,,,,,,,,,,logistic_regression,,days 15-30,,record > type > calendar,True,4,1.0,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+stability,,,,,,,,,,,,,,xgboost,,days 1-7,,record > type > calendar,True,4,1.0,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+stability,,,,,,,,,,,,,,xgboost,,days 8-14,,record > type > calendar,True,4,1.0,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+stability,,,,,,,,,,,,,,xgboost,,days 15-30,,record > type > calendar,True,4,1.0,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+learned_details,,,,,,,,,,,,,,logistic_regression,,days 1-7,,,,,,,0.023513593213858448,0.1928986365043412,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+learned_details,,,,,,,,,,,,,,logistic_regression,,days 8-14,,,,,,,0.02384608297378037,0.20487171538766755,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+learned_details,,,,,,,,,,,,,,logistic_regression,,days 15-30,,,,,,,0.04783188890945615,0.26239850330358727,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+learned_details,,,,,,,,,,,,,,xgboost,,days 1-7,,,,,,,0.01571052361125167,0.15467006021786278,0.04890214587601207,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+learned_details,,,,,,,,,,,,,,xgboost,,days 8-14,,,,,,,0.02989526190141545,0.16881139546695256,0.08728725064475712,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+learned_details,,,,,,,,,,,,,,xgboost,,days 15-30,,,,,,,0.0678712509898432,0.23998634729689683,0.11116369871108348,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+record_correlation,,,,,,,,,,,,,,,,days 1-7,,,,,,,,,,shrunk_rate,logistic_regression,0.930907707561258,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+record_correlation,,,,,,,,,,,,,,,,days 8-14,,,,,,,,,,shrunk_rate,logistic_regression,0.9266232424516018,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+record_correlation,,,,,,,,,,,,,,,,days 15-30,,,,,,,,,,shrunk_rate,logistic_regression,0.8975374757827007,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+record_correlation,,,,,,,,,,,,,,,,days 1-7,,,,,,,,,,shrunk_rate,xgboost,0.8994584398520444,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+record_correlation,,,,,,,,,,,,,,,,days 8-14,,,,,,,,,,shrunk_rate,xgboost,0.8812859486450462,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+record_correlation,,,,,,,,,,,,,,,,days 15-30,,,,,,,,,,shrunk_rate,xgboost,0.8646141536449732,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+record_correlation,,,,,,,,,,,,,,,,days 1-7,,,,,,,,,,logistic_regression,xgboost,0.8885508583452376,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+record_correlation,,,,,,,,,,,,,,,,days 8-14,,,,,,,,,,logistic_regression,xgboost,0.8941850579330427,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+record_correlation,,,,,,,,,,,,,,,,days 15-30,,,,,,,,,,logistic_regression,xgboost,0.8765227359917491,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+driver_after_refit,pooled,7,,,,4573,,,,,,,,,,,,,,,,,,,,,,,0.9597638311830309,0.9632626284714629,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+driver_after_refit,pooled,14,,,,5168,,,,,,,,,,,,,,,,,,,,,,,0.9601393188854489,0.9746517027863777,0.9994195046439629,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+driver_after_refit,pooled,30,,,,5346,,,,,,,,,,,,,,,,,,,,,,,0.9567901234567902,0.9762439206883652,0.998129442573887,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+driver_after_refit,F2,7,,,,1527,,,,,,,,,,,,,,,,,,,,,,,0.9941060903732809,1.0,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+driver_after_refit,F2,14,,,,1768,,,,,,,,,,,,,,,,,,,,,,,0.9892533936651584,1.0,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+driver_after_refit,F2,30,,,,1889,,,,,,,,,,,,,,,,,,,,,,,0.9878242456326098,0.9973530968766543,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+driver_after_refit,F3,7,,,,1493,,,,,,,,,,,,,,,,,,,,,,,0.9035498995311454,0.9048894842598795,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+driver_after_refit,F3,14,,,,1653,,,,,,,,,,,,,,,,,,,,,,,0.9074410163339383,0.9346642468239564,0.9981851179673321,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+driver_after_refit,F3,30,,,,1722,,,,,,,,,,,,,,,,,,,,,,,0.90534262485482,0.9390243902439024,0.9941927990708479,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+driver_after_refit,F4,7,,,,1553,,,,,,,,,,,,,,,,,,,,,,,0.9800386349001932,0.9832582099162911,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+driver_after_refit,F4,14,,,,1747,,,,,,,,,,,,,,,,,,,,,,,0.9805380652547224,0.9868345735546652,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+driver_after_refit,F4,30,,,,1735,,,,,,,,,,,,,,,,,,,,,,,0.9740634005763689,0.9902017291066283,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,8495,,,,,,,,,,,,,,,,,,,,,,,,,,quality,all,0.7345379713910437,0.6999704182341715,0.765044241984848,347933,279,follows,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,647,,,,,,,,,,,,,,,,,,,,,,,,,,quality,0-90,0.647451963241437,0.5459862399110627,0.7348377495741969,2394,80,follows weakly,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,838,,,,,,,,,,,,,,,,,,,,,,,,,,quality,91-180,0.6776376499538603,0.5842695436146037,0.7670909125330516,3251,109,follows weakly,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,1632,,,,,,,,,,,,,,,,,,,,,,,,,,quality,181-365,0.6766493055555556,0.5982528900248735,0.7493286906281469,12672,132,follows weakly,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,3931,,,,,,,,,,,,,,,,,,,,,,,,,,quality,366-730,0.7419305859577645,0.6983234598244431,0.7828707123975918,79033,204,follows,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,1447,,,,,,,,,,,,,,,,,,,,,,,,,,quality,over 730,0.7830473149749457,0.7311144226433266,0.8299384675167689,22551,109,follows,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,8495,,,,,,,,,,,,,,,,,,,,,,,,,,true 7-day risk,all,0.7157306034163469,0.6834840644800828,0.745423721833311,337495,279,follows,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,647,,,,,,,,,,,,,,,,,,,,,,,,,,true 7-day risk,0-90,0.5898078529657477,0.49926720949806164,0.6747100089379909,2394,80,does not follow,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,838,,,,,,,,,,,,,,,,,,,,,,,,,,true 7-day risk,91-180,0.594916849701914,0.5072810055645965,0.6801837553658653,3187,109,follows weakly,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,1632,,,,,,,,,,,,,,,,,,,,,,,,,,true 7-day risk,181-365,0.6624624868196934,0.593056088058454,0.7289909769120372,12329,132,follows weakly,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,3931,,,,,,,,,,,,,,,,,,,,,,,,,,true 7-day risk,366-730,0.7372247744791466,0.6979950765252257,0.7736625216504354,77709,204,follows,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,1447,,,,,,,,,,,,,,,,,,,,,,,,,,true 7-day risk,over 730,0.7818647201023842,0.7319340290455977,0.8219798399639127,21097,109,follows,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,8495,,,,,,,,,,,,,,,,,,,,,,,,,,true 14-day risk,all,0.7199115921743554,0.6879674445957316,0.7497158362233679,347933,279,follows,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,647,,,,,,,,,,,,,,,,,,,,,,,,,,true 14-day risk,0-90,0.5906432748538012,0.49942042775612583,0.6772226206475949,2394,80,does not follow,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,838,,,,,,,,,,,,,,,,,,,,,,,,,,true 14-day risk,91-180,0.6013534297139341,0.5128620818071321,0.6862757464991088,3251,109,follows weakly,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,1632,,,,,,,,,,,,,,,,,,,,,,,,,,true 14-day risk,181-365,0.6671796085858586,0.5970474654819425,0.7341339503469119,12672,132,follows weakly,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,3931,,,,,,,,,,,,,,,,,,,,,,,,,,true 14-day risk,366-730,0.7398808092821986,0.7010463494218203,0.7756809480163757,79033,204,follows,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,1447,,,,,,,,,,,,,,,,,,,,,,,,,,true 14-day risk,over 730,0.7850871358254623,0.73387592736417,0.8256472906694841,22551,109,follows,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,8495,,,,,,,,,,,,,,,,,,,,,,,,,,true 30-day risk,all,0.7267060037420998,0.6946662787056362,0.756478003291322,347933,279,follows,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,647,,,,,,,,,,,,,,,,,,,,,,,,,,true 30-day risk,0-90,0.6010860484544696,0.5102233989581737,0.6888402520858316,2394,80,follows weakly,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,838,,,,,,,,,,,,,,,,,,,,,,,,,,true 30-day risk,91-180,0.6111965549061827,0.5233076090069702,0.6940347564158066,3251,109,follows weakly,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,1632,,,,,,,,,,,,,,,,,,,,,,,,,,true 30-day risk,181-365,0.6716777146464646,0.5993949377729109,0.7389374779054163,12672,132,follows weakly,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,3931,,,,,,,,,,,,,,,,,,,,,,,,,,true 30-day risk,366-730,0.7460934040211051,0.7071931538850459,0.7826158934674932,79033,204,follows,,,,,,,,,,,,,,,,,,SIMULATED
+truth,,,,,,1447,,,,,,,,,,,,,,,,,,,,,,,,,,true 30-day risk,over 730,0.792891667775265,0.7418978760896274,0.8325437095046271,22551,109,follows,,,,,,,,,,,,,,,,,,SIMULATED
+size_slope,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,true 7-day risk,,,0.868439902484664,1.140685563366013,,,,1.0021694827897674,,,,,,,,,,,,,,,,,SIMULATED
+size_slope,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,true 14-day risk,,,0.8489663768685102,1.1011313328435905,,,,0.9727905751774336,,,,,,,,,,,,,,,,,SIMULATED
+size_slope,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,true 30-day risk,,,0.8038922720633993,1.0377786760511336,,,,0.916332600133349,,,,,,,,,,,,,,,,,SIMULATED
+examples,,30,0.6375734786805298,,,,,,,,,,,,,,,,,,,,,0.24722742690442714,,,,,,,,,,,,,,,,,Highest risk,SIM-0251,2025-05-26,overlock,876,66,0.7058823529411765,0.9009255840706553,0.016124678485698263,0.0,"Higher than average for the next 30 days; main risk driver: its own record, 66 recorded breakdowns in 876 days (about 26 is average).",,,,,,SIMULATED
+examples,,30,0.6375734786805298,,,,,,,,,,,,,,,,,,,,,0.03055893290590772,,,,,,,,,,,,,,,,,Middle risk,SIM-0157,2025-05-26,lockstitch,473,16,0.5644391408114559,0.6335427975508147,-0.034589614035622884,0.0,"About average for the next 30 days, with 16 recorded breakdowns in 473 days (about 14 is average).",,,,,,SIMULATED
+examples,,30,0.6375734786805298,,,,,,,,,,,,,,,,,,,,,-0.26218789061562686,,,,,,,,,,,,,,,,,Lowest risk,SIM-0119,2025-05-26,lockstitch,876,8,0.7058823529411765,0.34434145065570104,-0.031044137409201894,0.0,"Lower than average for the next 30 days; main risk driver: its own record, 8 recorded breakdowns in 876 days (about 26 is average).",,,,,,SIMULATED
+examples,,30,0.6375734786805298,,,,,,,,,,,,,,,,,,,,,-0.07612009760812469,,,,,,,,,,,,,,,,,Shortest record,SIM-0187,2025-05-26,lockstitch,150,2,0.2912621359223301,0.4960281552468527,-0.06542522582555245,0.0,"Lower than average for the next 30 days; main risk driver: its own record, 2 recorded breakdowns in 150 days (about 4 is average). With 150 days of records, this is still mostly based on the average for its type.",,,,,,SIMULATED
+examples,,7,0.2186639728301133,,,,,,,,,,,,,,,,,,,,,0.005937031095991422,,,,,,,,,,,,,,,,,Closure week,SIM-0069,2025-04-14,lockstitch,834,27,0.69557964970809,5.145372484810718e-07,-0.006033457804783033,-0.2185670315840732,Lower than average for the next 7 days; main risk driver: no planned working days in the next 7 days (6 is normal).,,,,,,SIMULATED
+examples,,30,0.6262349565106243,,,,,,,,,,,,,,,,,,,,,0.0,,,,,,,,,,,,,,,,,New machine,SIM-0065,2024-07-01,overlock,0,0,0.0,0.6944598911617694,0.0682249346511451,0.0,"Higher than average for the next 30 days; main risk driver: its machine type (overlock), with more breakdowns than average. There are no records yet, so this is based on the average for its type.",,,,,,SIMULATED
+drivers,,7,,,,2440,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,about,none named,,,,SIMULATED
+drivers,,7,,,,2338,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,higher,record,,,,SIMULATED
+drivers,,7,,,,355,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,higher,type,,,,SIMULATED
+drivers,,7,,,,252,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,lower,calendar,,,,SIMULATED
+drivers,,7,,,,2601,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,lower,record,,,,SIMULATED
+drivers,,7,,,,509,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,lower,type,,,,SIMULATED
+drivers,,14,,,,1598,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,about,none named,,,,SIMULATED
+drivers,,14,,,,2510,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,higher,record,,,,SIMULATED
+drivers,,14,,,,524,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,higher,type,,,,SIMULATED
+drivers,,14,,,,495,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,lower,calendar,,,,SIMULATED
+drivers,,14,,,,2727,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,lower,record,,,,SIMULATED
+drivers,,14,,,,641,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,lower,type,,,,SIMULATED
+drivers,,30,,,,1329,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,about,none named,,,,SIMULATED
+drivers,,30,,,,2553,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,higher,record,,,,SIMULATED
+drivers,,30,,,,604,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,higher,type,,,,SIMULATED
+drivers,,30,,,,471,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,lower,calendar,,,,SIMULATED
+drivers,,30,,,,2836,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,lower,record,,,,SIMULATED
+drivers,,30,,,,702,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,lower,type,,,,SIMULATED
+cases,,7,,,,252,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,closure week,,,SIMULATED
+cases,,7,,,,2276,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,little history,,,SIMULATED
+cases,,7,,,,832,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"little history, own record named as driver",,,SIMULATED
+cases,,7,,,,7,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,new machine,,,SIMULATED
+cases,,14,,,,506,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,closure week,,,SIMULATED
+cases,,14,,,,2276,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,little history,,,SIMULATED
+cases,,14,,,,888,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"little history, own record named as driver",,,SIMULATED
+cases,,14,,,,7,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,new machine,,,SIMULATED
+cases,,30,,,,1024,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,closure week,,,SIMULATED
+cases,,30,,,,2276,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,little history,,,SIMULATED
+cases,,30,,,,918,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"little history, own record named as driver",,,SIMULATED
+cases,,30,,,,7,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,new machine,,,SIMULATED
+settings,F1,,,,,2107,,,,,,,,shrunk_rate,,,,,,,,,,,,,,,,,,,,,,,,242,,,,,,,,,,,,,,,,,"{""k"": 180}",2107,SIMULATED
+settings,F2,,,,,2291,,,,,,,,shrunk_rate,,,,,,,,,,,,,,,,,,,,,,,,263,,,,,,,,,,,,,,,,,"{""k"": 180}",1773,SIMULATED
+settings,F3,,,,,2108,,,,,,,,shrunk_rate,,,,,,,,,,,,,,,,,,,,,,,,266,,,,,,,,,,,,,,,,,"{""k"": 365}",2108,SIMULATED
+settings,F4,,,,,1989,,,,,,,,shrunk_rate,,,,,,,,,,,,,,,,,,,,,,,,254,,,,,,,,,,,,,,,,,"{""k"": 365}",1483,SIMULATED
+settings,F1,,,,,2107,,,,,,,,logistic_regression,,,,,,,,,,,,,,,,,,,,,,,,242,,,,,,,,,,,,,,,,,"{""C"": 0.01}",2107,SIMULATED
+settings,F2,,,,,2291,,,,,,,,logistic_regression,,,,,,,,,,,,,,,,,,,,,,,,263,,,,,,,,,,,,,,,,,"{""C"": 0.01}",1773,SIMULATED
+settings,F3,,,,,2108,,,,,,,,logistic_regression,,,,,,,,,,,,,,,,,,,,,,,,266,,,,,,,,,,,,,,,,,"{""C"": 0.01}",2108,SIMULATED
+settings,F4,,,,,1989,,,,,,,,logistic_regression,,,,,,,,,,,,,,,,,,,,,,,,254,,,,,,,,,,,,,,,,,"{""C"": 0.001}",1483,SIMULATED
+settings,F1,,,,,2107,,,,,,,,xgboost,,,,,,,,,,,,,,,,,,,,,,,,242,,,,,,,,,,,,,,,,,"{""max_depth"": 2, ""n_estimators"": 50}",2107,SIMULATED
+settings,F2,,,,,2291,,,,,,,,xgboost,,,,,,,,,,,,,,,,,,,,,,,,263,,,,,,,,,,,,,,,,,"{""max_depth"": 2, ""n_estimators"": 50}",1773,SIMULATED
+settings,F3,,,,,2108,,,,,,,,xgboost,,,,,,,,,,,,,,,,,,,,,,,,266,,,,,,,,,,,,,,,,,"{""max_depth"": 2, ""n_estimators"": 150}",2108,SIMULATED
+settings,F4,,,,,1989,,,,,,,,xgboost,,,,,,,,,,,,,,,,,,,,,,,,254,,,,,,,,,,,,,,,,,"{""max_depth"": 2, ""n_estimators"": 50}",1483,SIMULATED

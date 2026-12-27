@@ -1,0 +1,23 @@
+{
+ "simulated": true,
+ "protocol": "7d5134bdae337296e4de78e9f387c653208317d5bd97a2fb7bfb8c070ba342df",
+ "rules": "20f5b382ffd1d7040a00871e9ed5b967a7f707b7b638f0d979720f1ab4b7a618",
+ "results": "3531f609d7382fc80448208f78c0279709042208cf646347ef540be6d5ec0783",
+ "data": {
+  "simulated_v1_calibrated_factory_like_s42/features.csv.gz": "40ad8f40a5b627bdfeed388dfe9043c2fbe7af22482e089b2078c44a70a92ce1",
+  "simulated_v1_calibrated_factory_like_s42/labels_recorded.csv.gz": "62723467ca7fec0b80848716a7f4a086cc40d9346718719cf71bd50afb9b10d0",
+  "simulated_v1_calibrated_factory_like_s42_truth/labels_true.csv.gz": "60c451ebce45246b7d6dddc6256a08541b40b647f9732faa548d0f00c251f8e9"
+ },
+ "environment": {
+  "python": "3.13.2",
+  "numpy": "2.2.6",
+  "pandas": "2.3.2",
+  "scikit-learn": "1.7.1",
+  "scipy": "1.18.1",
+  "xgboost": "3.0.5",
+  "git_commit": "8b60f62341c60feecf54f2c428230d16e39f4660",
+  "uncommitted_code": false,
+  "shap": "0.54.1",
+  "matplotlib": "3.11.2"
+ }
+}
