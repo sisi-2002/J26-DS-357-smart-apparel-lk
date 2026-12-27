@@ -80,6 +80,19 @@ def true_breakdowns(run: Path) -> pd.DataFrame:
                          "logged": out["logged"].astype(bool)}).reset_index(drop=True)
 
 
+def hidden_quality(run: Path) -> pd.Series:
+    """The simulator's lasting hidden quality per machine (frailty; higher = more breakdowns).
+
+    For the truth check of the explanations (protocol/explanations_v1.yaml, part 3).
+    """
+    run, name = Path(run), "ground_truth/machine_latent.csv"
+    files = json.loads((run / "run_meta.json").read_text(encoding="utf-8"))["files"]
+    if hashlib.sha256((run / name).read_bytes()).hexdigest() != files[name]:
+        raise TruthError(f"{name} does not match the hash in run_meta.json")
+    d = pd.read_csv(run / name, usecols=["machine_id", "frailty"], dtype={"machine_id": str})
+    return d.set_index("machine_id")["frailty"]
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m dataset.truth_labels", description=NOTICE)
     ap.add_argument("--run", required=True, type=Path, help="simulator run folder")
