@@ -2,7 +2,7 @@
 
 > **SIMULATED DATA.** Counts only: no model has been trained. Written by `dataset/fold_report.py`.
 
-- Protocol `protocol_v1`, sha256 `102a3a6cd8802b4c`. Development seed 42, config `v1_calibrated` (sha256 `de45d5240900016d`).
+- Protocol `protocol_v1`, sha256 `7d5134bdae337296`. Development seed 42, config `v1_calibrated` (sha256 `de45d5240900016d`).
 - Weekly landmarks from 2023-01-02. A landmark is in a block only if days t to t+29 all lie inside it, so each quarter keeps 8 or 9 of its 13 weeks.
 - Positives and prevalence are for 7 / 14 / 30 days. Weekly windows overlap, so the number of machines is closer to the real sample size than the number of landmarks.
 - The final test (2025-07-01 to 2025-12-31, 5 reserved seeds) is not part of this report. Later rows of the development seed are not written.
@@ -114,6 +114,75 @@ Days observed at evaluation go beyond anything seen in training, so models shoul
 | F4 | typical | 2,400 | 600 / 600 / 600 | 0.115 / 0.250 / 0.610 | 0.241 / 0.414 / 0.677 |
 | F4 | poor | 2,400 | 600 / 600 / 600 | 0.115 / 0.250 / 0.610 | 0.241 / 0.414 / 0.677 |
 | F4 | factory_like | 1,989 | 506 / 506 / 506 | 0.117 / 0.253 / 0.615 | 0.245 / 0.419 / 0.678 |
+
+## Weeks whose window includes a planned closure, by block
+
+From the calendar alone; no final-test data has been read.
+
+| Fold | Block | Weeks | With a closure 7 / 14 / 30 |
+|---|---|---|---|
+| F1 | train | 61 | 4 / 6 / 10 |
+| F1 | calibration | 9 | 2 / 3 / 3 |
+| F1 | evaluation | 9 | 0 / 0 / 0 |
+| F2 | train | 74 | 6 / 9 / 15 |
+| F2 | calibration | 9 | 0 / 0 / 0 |
+| F2 | evaluation | 9 | 0 / 0 / 2 |
+| F3 | train | 87 | 6 / 9 / 15 |
+| F3 | calibration | 9 | 0 / 0 / 2 |
+| F3 | evaluation | 8 | 0 / 0 / 0 |
+| F4 | train | 101 | 6 / 9 / 17 |
+| F4 | calibration | 8 | 0 / 0 / 0 |
+| F4 | evaluation | 8 | 2 / 2 / 2 |
+| FINAL | train | 113 | 8 / 12 / 21 |
+| FINAL | calibration | 8 | 2 / 2 / 2 |
+| FINAL | evaluation | 22 | 0 / 0 / 1 |
+
+## Rows for fitting breakdown_only_nocal
+
+This feature set cannot see closures, so rows whose own horizon window includes one are left out of training and calibration (protocol: fitting_row_rules). The other feature sets keep every row, and all sets are evaluated on every row. FINAL is the seed-42 fit of the frozen model.
+
+| Fold | Block | Preset | All rows | Rows kept 7 / 14 / 30 | Recorded prevalence, all rows | Recorded prevalence, rows kept |
+|---|---|---|---|---|---|---|
+| F1 | train | complete | 18,300 | 17,100 / 16,500 / 15,300 | 0.207 / 0.367 / 0.621 | 0.215 / 0.380 / 0.634 |
+| F1 | train | typical | 13,031 | 12,167 / 11,736 / 10,879 | 0.191 / 0.341 / 0.586 | 0.198 / 0.353 / 0.599 |
+| F1 | train | poor | 9,128 | 8,517 / 8,216 / 7,624 | 0.155 / 0.281 / 0.500 | 0.161 / 0.290 / 0.514 |
+| F1 | train | factory_like | 8,965 | 8,368 / 8,073 / 7,491 | 0.187 / 0.333 / 0.576 | 0.194 / 0.344 / 0.590 |
+| F1 | calibration | complete | 2,700 | 2,100 / 1,800 / 1,800 | 0.195 / 0.354 / 0.623 | 0.227 / 0.404 / 0.661 |
+| F1 | calibration | typical | 2,307 | 1,797 / 1,542 / 1,542 | 0.182 / 0.331 / 0.587 | 0.212 / 0.383 / 0.626 |
+| F1 | calibration | poor | 2,025 | 1,583 / 1,363 / 1,363 | 0.145 / 0.272 / 0.507 | 0.166 / 0.314 / 0.547 |
+| F1 | calibration | factory_like | 1,895 | 1,478 / 1,270 / 1,270 | 0.174 / 0.320 / 0.575 | 0.198 / 0.365 / 0.618 |
+| F2 | train | complete | 22,200 | 20,400 / 19,500 / 17,700 | 0.206 / 0.366 / 0.619 | 0.216 / 0.382 / 0.636 |
+| F2 | train | typical | 16,340 | 14,966 / 14,280 / 12,918 | 0.191 / 0.341 / 0.584 | 0.200 / 0.356 / 0.602 |
+| F2 | train | poor | 12,012 | 10,959 / 10,438 / 9,411 | 0.154 / 0.280 / 0.499 | 0.161 / 0.293 / 0.518 |
+| F2 | train | factory_like | 11,674 | 10,660 / 10,157 / 9,163 | 0.185 / 0.332 / 0.574 | 0.194 / 0.347 / 0.594 |
+| F2 | calibration | complete | 2,700 | 2,700 / 2,700 / 2,700 | 0.224 / 0.389 / 0.648 | 0.224 / 0.389 / 0.648 |
+| F2 | calibration | typical | 2,466 | 2,466 / 2,466 / 2,466 | 0.207 / 0.362 / 0.618 | 0.207 / 0.362 / 0.618 |
+| F2 | calibration | poor | 2,302 | 2,302 / 2,302 / 2,302 | 0.166 / 0.294 / 0.520 | 0.166 / 0.294 / 0.520 |
+| F2 | calibration | factory_like | 2,107 | 2,107 / 2,107 / 2,107 | 0.206 / 0.357 / 0.609 | 0.206 / 0.357 / 0.609 |
+| F3 | train | complete | 26,100 | 24,300 / 23,400 / 21,600 | 0.208 / 0.368 / 0.622 | 0.216 / 0.381 / 0.637 |
+| F3 | train | typical | 19,863 | 18,489 / 17,803 / 16,441 | 0.192 / 0.342 / 0.588 | 0.200 / 0.355 / 0.603 |
+| F3 | train | poor | 15,274 | 14,221 / 13,700 / 12,673 | 0.156 / 0.282 / 0.503 | 0.162 / 0.292 / 0.519 |
+| F3 | train | factory_like | 14,663 | 13,649 / 13,146 / 12,152 | 0.188 / 0.335 / 0.580 | 0.195 / 0.347 / 0.596 |
+| F3 | calibration | complete | 2,700 | 2,700 / 2,700 / 2,100 | 0.221 / 0.393 / 0.634 | 0.221 / 0.393 / 0.650 |
+| F3 | calibration | typical | 2,594 | 2,594 / 2,594 / 2,012 | 0.201 / 0.360 / 0.596 | 0.201 / 0.360 / 0.610 |
+| F3 | calibration | poor | 2,537 | 2,537 / 2,537 / 1,963 | 0.162 / 0.296 / 0.514 | 0.162 / 0.296 / 0.532 |
+| F3 | calibration | factory_like | 2,291 | 2,291 / 2,291 / 1,773 | 0.204 / 0.368 / 0.610 | 0.204 / 0.368 / 0.626 |
+| F4 | train | complete | 30,300 | 28,500 / 27,600 / 25,200 | 0.209 / 0.372 / 0.624 | 0.217 / 0.383 / 0.639 |
+| F4 | train | typical | 23,870 | 22,496 / 21,810 / 19,866 | 0.194 / 0.346 / 0.591 | 0.200 / 0.357 / 0.605 |
+| F4 | train | poor | 19,157 | 18,104 / 17,583 / 15,982 | 0.157 / 0.286 / 0.506 | 0.162 / 0.294 / 0.520 |
+| F4 | train | factory_like | 18,181 | 17,167 / 16,664 / 15,152 | 0.191 / 0.342 / 0.586 | 0.197 / 0.352 / 0.602 |
+| F4 | calibration | complete | 2,400 | 2,400 / 2,400 / 2,400 | 0.233 / 0.408 / 0.666 | 0.233 / 0.408 / 0.666 |
+| F4 | calibration | typical | 2,400 | 2,400 / 2,400 / 2,400 | 0.217 / 0.380 / 0.630 | 0.217 / 0.380 / 0.630 |
+| F4 | calibration | poor | 2,400 | 2,400 / 2,400 / 2,400 | 0.180 / 0.321 / 0.554 | 0.180 / 0.321 / 0.554 |
+| F4 | calibration | factory_like | 2,108 | 2,108 / 2,108 / 2,108 | 0.217 / 0.374 / 0.622 | 0.217 / 0.374 / 0.622 |
+| FINAL | train | complete | 33,900 | 31,500 / 30,300 / 27,600 | 0.209 / 0.372 / 0.625 | 0.218 / 0.385 / 0.641 |
+| FINAL | train | typical | 27,457 | 25,485 / 24,504 / 22,266 | 0.194 / 0.346 / 0.592 | 0.202 / 0.359 / 0.608 |
+| FINAL | train | poor | 22,739 | 21,088 / 20,274 / 18,382 | 0.157 / 0.286 / 0.508 | 0.164 / 0.297 / 0.525 |
+| FINAL | train | factory_like | 21,338 | 19,794 / 19,031 / 17,260 | 0.192 / 0.342 / 0.588 | 0.200 / 0.355 / 0.604 |
+| FINAL | calibration | complete | 2,400 | 1,800 / 1,800 / 1,800 | 0.210 / 0.373 / 0.660 | 0.241 / 0.414 / 0.677 |
+| FINAL | calibration | typical | 2,400 | 1,800 / 1,800 / 1,800 | 0.191 / 0.343 / 0.622 | 0.218 / 0.380 / 0.641 |
+| FINAL | calibration | poor | 2,400 | 1,800 / 1,800 / 1,800 | 0.155 / 0.286 / 0.541 | 0.177 / 0.318 / 0.559 |
+| FINAL | calibration | factory_like | 1,989 | 1,483 / 1,483 / 1,483 | 0.192 / 0.345 / 0.622 | 0.220 / 0.384 / 0.643 |
 
 ## Landmarks lost because a machine's records end early
 

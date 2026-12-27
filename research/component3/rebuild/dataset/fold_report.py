@@ -10,6 +10,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from .calendars import load_calendar
+from .landmarks import grid
 from .protocol import BLOCKS, HORIZONS, Protocol, common_rows, load_protocol
 from .tables import read_meta, read_table
 
@@ -47,6 +49,32 @@ def _positives(df: pd.DataFrame, suffix: str = "") -> tuple[str, str]:
 def _table(header, rows) -> list[str]:
     return ["| " + " | ".join(header) + " |", "|" + "---|" * len(header),
             *("| " + " | ".join(str(v) for v in r) + " |" for r in rows)]
+
+
+def _closure_weeks(protocol: Protocol) -> list[tuple]:
+    """Weekly dates whose window contains a planned closure. Calendar only, so FINAL can be included."""
+    calendar = load_calendar(protocol.simulated_calendar)
+    weeks = pd.Series(grid(pd.Timestamp(protocol.folds[0].train.start), pd.Timestamp(protocol.final.evaluation.end),
+                           protocol.first_landmark, protocol.step_days))
+    rows = []
+    for fold in [*protocol.folds, protocol.final]:
+        for block in BLOCKS:
+            t = weeks[getattr(fold, block).mask(weeks)]
+            rows.append((fold.name, block, len(t), _three(str(int(calendar.has_closure(t, h).sum())) for h in HORIZONS)))
+    return rows
+
+
+def _nocal_fitting_rows(tables: dict[str, pd.DataFrame], protocol: Protocol) -> list[tuple]:
+    rows = []
+    for fold in [*protocol.folds, protocol.final]:
+        for block in ("train", "calibration"):
+            for p, df in tables.items():
+                every, kept = ({h: df[protocol.block_rows(df, fold, block, s, h)] for h in HORIZONS}
+                               for s in ("breakdown_only", "breakdown_only_nocal"))
+                rows.append((fold.name, block, p, f"{len(every[7]):,}", _three(f"{len(kept[h]):,}" for h in HORIZONS),
+                             _three(f"{every[h][f'y{h}'].mean():.3f}" for h in HORIZONS),
+                             _three(f"{kept[h][f'y{h}'].mean():.3f}" for h in HORIZONS)))
+    return rows
 
 
 def render(data: dict[str, tuple[pd.DataFrame, dict]], protocol: Protocol) -> str:
@@ -108,6 +136,15 @@ def render(data: dict[str, tuple[pd.DataFrame, dict]], protocol: Protocol) -> st
             "", "## Evaluation rows whose window includes a planned closure", "",
             *_table(("Fold", "Preset", "Landmarks", "With a closure 7 / 14 / 30", "True prevalence, closure",
                      "True prevalence, no closure"), closures),
+            "", "## Weeks whose window includes a planned closure, by block", "",
+            "From the calendar alone; no final-test data has been read.", "",
+            *_table(("Fold", "Block", "Weeks", "With a closure 7 / 14 / 30"), _closure_weeks(protocol)),
+            "", "## Rows for fitting breakdown_only_nocal", "",
+            "This feature set cannot see closures, so rows whose own horizon window includes one are left out of "
+            "training and calibration (protocol: fitting_row_rules). The other feature sets keep every row, and all "
+            "sets are evaluated on every row. FINAL is the seed-42 fit of the frozen model.", "",
+            *_table(("Fold", "Block", "Preset", "All rows", "Rows kept 7 / 14 / 30", "Recorded prevalence, all rows",
+                     "Recorded prevalence, rows kept"), _nocal_fitting_rows(tables, protocol)),
             "", "## Landmarks lost because a machine's records end early", "",
             "Weeks when the machine was still there, but fewer than 30 days of records were left.", "",
             *_table(("Preset", "Machines in source", "Machines with landmarks", "Landmarks lost", "Landmarks kept"),

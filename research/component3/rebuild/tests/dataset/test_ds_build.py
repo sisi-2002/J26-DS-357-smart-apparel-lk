@@ -1,6 +1,7 @@
 """The build, truth and report commands on every source."""
 import json
 import shutil
+from dataclasses import replace
 from datetime import timedelta
 
 import pandas as pd
@@ -165,9 +166,8 @@ def test_overwrite_only_replaces_datasets(runs, built, tmp_path):
 
 def test_fold_report(built, tmp_path, monkeypatch, capsys):
     """Counts agree with a direct calculation. The small run (seed 7) covers fold F1 only."""
-    small = type("SmallProtocol", (), {})()
-    small.__dict__.update({k: getattr(P, k) for k in ("name", "sha256", "first_landmark", "final", "reserved_seeds",
-                                                      "presets")}, development_seed=SEED, folds=P.folds[:1])
+    # The small run ends in 2024, so F2 stands in for the FINAL fold.
+    small = replace(P, development_seed=SEED, folds=P.folds[:1], final=replace(P.folds[1], name="FINAL"))
     monkeypatch.setattr(fold_report, "load_protocol", lambda: small)
     prefix = read_meta(next(d for d in built.iterdir() if d.name.endswith("_poor_s7")))["name"].removesuffix("_poor_s7")
     args = ["--datasets", str(built), "--prefix", prefix, "--out"]
@@ -186,6 +186,11 @@ def test_fold_report(built, tmp_path, monkeypatch, capsys):
         assert f"| {d.landmark.nunique()} | {len(d):,} | {d.machine_id.nunique()} | {positives} |" in line
         keys = set(zip(d.machine_id, d.landmark))
         common = keys if common is None else common & keys
+    d = read_table(built / f"{prefix}_factory_like_s7" / "labels_recorded.csv.gz")
+    d = d[(d.landmark >= "2024-04-01") & (d.landmark <= "2024-06-01")]  # F1 calibration
+    april = [(d.landmark <= "2024-04-19") & (d.landmark + pd.Timedelta(days=h - 1) >= "2024-04-13") for h in (7, 14, 30)]
+    kept = " / ".join(f"{int((~a).sum()):,}" for a in april)
+    assert f"| F1 | calibration | factory_like | {len(d):,} | {kept} |" in text and april[0].sum() < april[1].sum()
     section = text.split("## Common rows")[1]
     assert f"| F1 | {len(common):,} | {len({m for m, _ in common})} |" in section
 
@@ -197,6 +202,5 @@ def test_fold_report_refuses_another_protocol_version(built, tmp_path, capsys):
     meta = read_meta(folder)
     meta["protocol"]["sha256"] = "0" * 64
     write_meta(meta, folder)
-    small = type("SmallProtocol", (), {"development_seed": SEED, "sha256": P.sha256})()
     with pytest.raises(fold_report.ReportError, match="another version of the protocol"):
-        fold_report.load_preset(copy, folder.name.removesuffix("_complete_s7"), "complete", small)
+        fold_report.load_preset(copy, folder.name.removesuffix("_complete_s7"), "complete", replace(P, development_seed=SEED))
