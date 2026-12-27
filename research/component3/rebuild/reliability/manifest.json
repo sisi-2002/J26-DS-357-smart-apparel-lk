@@ -1,0 +1,39 @@
+{
+ "simulated": true,
+ "protocol": "7d5134bdae337296e4de78e9f387c653208317d5bd97a2fb7bfb8c070ba342df",
+ "candidates": "f4371c7bb2f74f68f2a1c436b3691131688372a3988881c5ce994ca0ea1e191b",
+ "plan": "dbd106191c016b7e627e6af0d01a5f0133419b2e24c2f5b3e5f79ae1831bba37",
+ "results": "479147641f62de3b8bcdee86b68942236a0141e86bdaadd9f24cf27722407f1e",
+ "data": {
+  "simulated_v1_calibrated_complete_s42/features.csv.gz": "adbc649dcabc205089109805af6c14ce926834c2d4341d3e755a8b05942e0f3d",
+  "simulated_v1_calibrated_complete_s42/labels_recorded.csv.gz": "3db735fb6467034a3aae20cd7a89c562d27723e18fdc468feb4d4c246c79f833",
+  "simulated_v1_calibrated_complete_s42_truth/labels_true.csv.gz": "bba9b3c70d2ac95d7642f1eb7bb2a85e8a44078e3ba010b39a2342ddc8d09273",
+  "simulated_v1_calibrated_complete_s42/ground_truth/true_events.csv": "0ec4c5fcc9639d1063041660a61cf82edc870723b9d3896c0aaa2c0b294fad5f",
+  "simulated_v1_calibrated_complete_s42/ground_truth/recording_log.csv": "5c45b2f5f2c4bdd6a57fa62cc5048145215d38d698dfc06e5b854957f03b011c",
+  "simulated_v1_calibrated_typical_s42/features.csv.gz": "7c518c7584aebc6ba6d9fe53f7609c85377e126a5a89d6cda0ef7da647a8e972",
+  "simulated_v1_calibrated_typical_s42/labels_recorded.csv.gz": "00ab34fd57b0ed51e4f881689b6aed6da20040cee14f0d18aabe0ec85c8e2fb4",
+  "simulated_v1_calibrated_typical_s42_truth/labels_true.csv.gz": "0f98f0a0de240b69e17cfaa8a4b32e713412021ed8476dd577c56e80b8d7cec1",
+  "simulated_v1_calibrated_typical_s42/ground_truth/true_events.csv": "0ec4c5fcc9639d1063041660a61cf82edc870723b9d3896c0aaa2c0b294fad5f",
+  "simulated_v1_calibrated_typical_s42/ground_truth/recording_log.csv": "4f87f93a935fa50d63c783522634f959a69129bd3f944b9bfe5ce07493c46816",
+  "simulated_v1_calibrated_poor_s42/features.csv.gz": "81ab5491af5b654fc29db2a0e361bc1ed9f2b6b7e815f01f2b1656bfdc8aad72",
+  "simulated_v1_calibrated_poor_s42/labels_recorded.csv.gz": "a101895b5406cb5615a602a1f15da235efb169bcecc1ad22ee6edeaf82ec1d0a",
+  "simulated_v1_calibrated_poor_s42_truth/labels_true.csv.gz": "a1ffba1a284aee2e28100e34abed3d0f96c39855db1b6d066c21c1496f49bcdd",
+  "simulated_v1_calibrated_poor_s42/ground_truth/true_events.csv": "0ec4c5fcc9639d1063041660a61cf82edc870723b9d3896c0aaa2c0b294fad5f",
+  "simulated_v1_calibrated_poor_s42/ground_truth/recording_log.csv": "5595e48a2b59895f52a7c37a876e54ed7e1406739ffa342685b539a7ee7e4385",
+  "simulated_v1_calibrated_factory_like_s42/features.csv.gz": "40ad8f40a5b627bdfeed388dfe9043c2fbe7af22482e089b2078c44a70a92ce1",
+  "simulated_v1_calibrated_factory_like_s42/labels_recorded.csv.gz": "62723467ca7fec0b80848716a7f4a086cc40d9346718719cf71bd50afb9b10d0",
+  "simulated_v1_calibrated_factory_like_s42_truth/labels_true.csv.gz": "60c451ebce45246b7d6dddc6256a08541b40b647f9732faa548d0f00c251f8e9",
+  "simulated_v1_calibrated_factory_like_s42/ground_truth/true_events.csv": "0ec4c5fcc9639d1063041660a61cf82edc870723b9d3896c0aaa2c0b294fad5f",
+  "simulated_v1_calibrated_factory_like_s42/ground_truth/recording_log.csv": "b230c02c264208d424b47e633f8401934b457927090aacc4cb375231238e7ec6"
+ },
+ "environment": {
+  "python": "3.13.2",
+  "numpy": "2.2.6",
+  "pandas": "2.3.2",
+  "scikit-learn": "1.7.1",
+  "scipy": "1.18.1",
+  "xgboost": "3.0.5",
+  "git_commit": "ab0a8c4c49513092f149b5a7d610747c4e35e48a",
+  "uncommitted_code": false
+ }
+}
