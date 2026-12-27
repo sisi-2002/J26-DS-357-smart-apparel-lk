@@ -66,6 +66,7 @@ class Protocol:
     simulated_calendar: Path
     folds: tuple[Fold, ...]
     final: Fold
+    closure_free_blocks: dict[str, tuple[str, ...]]  # feature set -> blocks fitted without closure windows
     raw: dict = field(repr=False)
 
     def eligibility_mode(self, data_source: str) -> str:
@@ -73,6 +74,22 @@ class Protocol:
             return self.eligibility_by_source[data_source]
         except KeyError:
             raise ProtocolError(f"no eligibility rule for data_source {data_source!r}") from None
+
+    def block_rows(self, labels: pd.DataFrame, fold: Fold, block: str, feature_set: str, horizon: int) -> pd.Series:
+        """Mask of the rows to use for one block, feature set and horizon. Use this for every fit and evaluation.
+
+        ``labels`` has landmark, eligible_h and closure_h. Evaluation rows never depend on the feature set.
+        """
+        if feature_set not in self.raw["feature_sets"] or block not in BLOCKS or horizon not in HORIZONS:
+            raise ProtocolError(f"unknown feature set, block or horizon: {feature_set!r}, {block!r}, {horizon!r}")
+        rows = (fold.assign(labels["landmark"]) == block).fillna(False).astype(bool)
+        rows &= labels[f"eligible_{horizon}"].astype(bool)
+        if block in self.closure_free_blocks.get(feature_set, ()):
+            closure = labels[f"closure_{horizon}"]
+            if closure[rows].isna().any():
+                raise ProtocolError(f"{feature_set!r} is fitted without closure windows, but this data has no calendar")
+            rows &= ~closure.fillna(False).astype(bool)
+        return rows
 
 
 def _fold(raw: Mapping, problems: list[str]) -> Optional[Fold]:
@@ -112,6 +129,12 @@ def parse_protocol(raw: Mapping, path: Path = DEFAULT_PROTOCOL, sha256: str = ""
             problems.append("final evaluation overlaps a development fold")
         if data["development_end"] != max(f.evaluation.end for f in folds):
             problems.append("data.development_end must be the end of the last development fold")
+    rules = {name: tuple(rule["exclude_closure_windows_from"]) for name, rule in raw["fitting_row_rules"].items()}
+    for name, blocks in rules.items():
+        if name not in raw["feature_sets"]:
+            problems.append(f"fitting_row_rules: unknown feature set {name!r}")
+        if not set(blocks) <= {"train", "calibration"}:
+            problems.append(f"fitting_row_rules.{name}: only train and calibration rows may be left out")
     seeds = data["reserved_seeds"]
     if len(set(seeds)) != len(seeds) or data["development_seed"] in seeds:
         problems.append("data.reserved_seeds must be distinct and must not include the development seed")
@@ -121,7 +144,8 @@ def parse_protocol(raw: Mapping, path: Path = DEFAULT_PROTOCOL, sha256: str = ""
         name=raw["name"], path=path, sha256=sha256, first_landmark=marks["first"], step_days=marks["step_days"],
         eligibility_by_source=dict(modes), development_seed=data["development_seed"],
         development_end=data["development_end"], reserved_seeds=tuple(seeds), presets=tuple(data["presets"]),
-        simulated_calendar=path.parent / data["simulated_calendar"], folds=tuple(folds), final=final, raw=dict(raw),
+        simulated_calendar=path.parent / data["simulated_calendar"], folds=tuple(folds), final=final,
+        closure_free_blocks=rules, raw=dict(raw),
     )
 
 

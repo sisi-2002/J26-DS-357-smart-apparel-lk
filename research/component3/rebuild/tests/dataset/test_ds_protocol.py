@@ -7,6 +7,7 @@ import pandas as pd
 import pytest
 import yaml
 
+from dataset.calendars import load_calendar
 from dataset.protocol import (
     DEFAULT_PROTOCOL,
     ProtocolError,
@@ -75,6 +76,9 @@ def test_purge_boundary():
     (lambda r: r["data"].update(reserved_seeds=[42, 910101]), "development seed"),
     (lambda r: r["data"].update(development_end=date(2025, 12, 31)), "development_end"),
     (lambda r: r["eligibility"]["by_source"].update(factory="any"), "per_horizon"),
+    (lambda r: r["fitting_row_rules"]["breakdown_only_nocal"].update(exclude_closure_windows_from=["evaluation"]),
+     "only train and calibration"),
+    (lambda r: r["fitting_row_rules"].update(other={"exclude_closure_windows_from": []}), "unknown feature set"),
 ])
 def test_bad_protocols_are_rejected(raw, change, message):
     change(raw)
@@ -89,6 +93,60 @@ def test_declared_choices(raw):
     assert "IMPOSSIBLE IN A REAL FACTORY" in raw["comparisons_between_presets"]["diagnostic"]["status"]
     assert P.eligibility_mode("factory") == "per_horizon" and P.eligibility_mode("simulated") == "shared"
     assert factory_feature_set(False) == "breakdown_only_nocal" and factory_feature_set(True) == "breakdown_only"
+
+
+# ----------------------------------------------------------------- rows for fitting
+
+
+def label_rows():
+    cal = load_calendar(P.simulated_calendar)
+    out = pd.DataFrame({"landmark": WEEKS[WEEKS <= "2025-12-29"]})
+    for h in (7, 14, 30):
+        out[f"eligible_{h}"], out[f"closure_{h}"] = True, cal.has_closure(out["landmark"], h)
+    return out
+
+
+def dates(rows, fold, block, feature_set, h):
+    return set(rows.landmark[P.block_rows(rows, fold, block, feature_set, h)].dt.strftime("%Y-%m-%d"))
+
+
+def test_only_nocal_fitting_leaves_out_closure_windows_per_horizon():
+    rows = label_rows()
+    left_out = {}
+    for fold in [*P.folds, P.final]:
+        for block in ("train", "calibration", "evaluation"):
+            for h in (7, 14, 30):
+                every = dates(rows, fold, block, "breakdown_only", h)
+                assert every == dates(rows, fold, block, "full", h)
+                assert every == set(rows.landmark[(fold.assign(rows.landmark) == block).fillna(False)].dt.strftime("%Y-%m-%d"))
+                left_out[fold.name, block, h] = every - dates(rows, fold, block, "breakdown_only_nocal", h)
+    assert not any(gone for (_, block, _), gone in left_out.items() if block == "evaluation")
+    april_2025 = {"2025-04-07", "2025-04-14"}  # closure 13 to 19 April
+    assert all(left_out["FINAL", "calibration", h] == april_2025 for h in (7, 14, 30))
+    # Closure 24 to 31 December 2024 is out of reach of the 7- and 14-day windows in F3's calibration block.
+    assert left_out["F3", "calibration", 7] == left_out["F3", "calibration", 14] == set()
+    assert left_out["F3", "calibration", 30] == {"2024-11-25", "2024-12-02"}
+    # A week is left out only for the horizons whose own window reaches the closure.
+    assert "2024-04-01" not in left_out["F1", "calibration", 7] and "2024-04-01" in left_out["F1", "calibration", 14]
+
+
+def test_reason_for_the_amendment():
+    rows = label_rows()
+    test = rows[P.block_rows(rows, P.final, "evaluation", "breakdown_only_nocal", 30)]
+    assert [int(test[f"closure_{h}"].sum()) for h in (7, 14, 30)] == [0, 0, 1] and len(test) == 22
+
+
+def test_block_rows_respects_eligibility_and_needs_a_calendar():
+    rows = label_rows()
+    rows["eligible_30"] = False
+    assert not P.block_rows(rows, P.folds[0], "train", "breakdown_only", 30).any()
+    assert P.block_rows(rows, P.folds[0], "train", "breakdown_only", 7).any()
+    rows["closure_7"] = pd.NA
+    with pytest.raises(ProtocolError, match="no calendar"):
+        P.block_rows(rows, P.folds[0], "train", "breakdown_only_nocal", 7)
+    assert P.block_rows(rows, P.folds[0], "evaluation", "breakdown_only_nocal", 7).any()
+    with pytest.raises(ProtocolError, match="unknown feature set"):
+        P.block_rows(rows, P.folds[0], "train", "breakdown_only_nocall", 7)
 
 
 # ----------------------------------------------------------------- reserved seeds

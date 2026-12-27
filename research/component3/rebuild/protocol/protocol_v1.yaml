@@ -2,6 +2,18 @@
 # Any change after a model has been run needs a new file (protocol_v2.yaml) and a reason.
 name: protocol_v1
 
+amendments:
+  - date: 2026-12-27
+    models_run_before_this_change: none
+    change: "fitting_row_rules added: breakdown_only_nocal is fitted without closure windows"
+    reason: >
+      breakdown_only_nocal cannot see a planned closure. The FINAL calibration block (2025 Q2)
+      contains the April closure in 2 of its 8 weeks, but the 7- and 14-day final test rows contain
+      no closure (30 days: 1 week of 22). Calibrated on all of 2025 Q2, its probabilities would be
+      too low in the test. Seed 42, factory_like, recorded prevalence in that block with and without
+      closure windows: 0.192 and 0.220 (7 days), 0.345 and 0.384 (14), 0.622 and 0.643 (30).
+      Fold F1 has the same mismatch. Only calendar dates and label counts were looked at.
+
 landmarks:
   first: 2023-01-02        # a Monday; the weekly grid runs both ways from this date
   step_days: 7             # always at 00:00
@@ -41,9 +53,23 @@ feature_sets:
     A model trained with working_days_next_* is never given blanks for them. A source without a
     declared calendar can only use breakdown_only_nocal.
 
+# Applies to fitting only. Every feature set is evaluated on all rows (see reporting.closures).
+fitting_row_rules:
+  breakdown_only_nocal:
+    exclude_closure_windows_from: [train, calibration]
+    how: >
+      For horizon h, a row is left out if days t .. t+h-1 contain a declared closure day, separately
+      for each h. Weekly days off are not closures. In a hazard composition, the stage that extends
+      the forecast to h uses the rule for h. Applies wherever this feature set is fitted, including
+      the true-label diagnostic, the refits on reserved seeds and the frozen model.
+    meaning: >
+      Its probabilities are for a window without a planned closure, so they are expected to be too
+      high in closure weeks. It differs from breakdown_only in its fitting rows as well as its
+      features.
+
 training:
   labels: recorded          # all a real factory would have
-  rows: "each preset trains and calibrates on its own eligible rows"
+  rows: "each preset trains and calibrates on its own eligible rows, after fitting_row_rules"
   tuning: >
     Inside the training block only. Phase 6 commits its model list and parameter grids before the
     first run.
@@ -100,4 +126,5 @@ real_factory:
     - "Held-out book rows, rows without a machine number and weeks with no entries are reported beside the results."
   limitations:
     - "Rent end may depend on breakdowns, so dropping a machine's last weeks may not be neutral."
+    - "Without declared closure dates, results cannot be split by closure, and breakdown_only_nocal is expected to read too high in closure weeks."
     - "Missing pages and unassigned rows read as 'no breakdown' inside the record window."
