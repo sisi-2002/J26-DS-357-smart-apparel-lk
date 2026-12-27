@@ -18,7 +18,8 @@ around ONE canonical maintenance-event format so the same pipeline runs on:
    published studies + expert elicitation, each parameter source-tagged)
 3. Real factory logbook / recording-form data (real-world check)
 
-Reuse, do not reinvent: strict-past feature logic, inclusive (t, t+h] labels,
+Reuse, do not reinvent: strict-past feature logic, day-based labels
+(a breakdown on days t..t+h-1, i.e. [t, t+h) with t at 00:00),
 conditional-hazard composition P14 = P7 + (1-P7)h2, P30 = P14 + (1-P14)h3,
 chronological sigmoid calibration (see
 research/component3/experimental_multihorizon_v3/methods_v3.py and
@@ -47,7 +48,7 @@ new pipeline reproduces equivalent results on Azure.
 2. Simulator v1 (YAML config, source-tagged parameters, outputs canonical
    records + hidden ground-truth probabilities).
 3. Adapters: Azure -> canonical, simulator -> canonical, CSV/logbook -> canonical.
-4. Feature + label pipeline on canonical data (daily landmarks, apparel
+4. Feature + label pipeline on canonical data (weekly landmarks at 00:00, apparel
    features: PM vs breakdown counts, fault repeats, MTTR, downtime, recency).
 5. Validation protocol config (rolling-origin folds + locked final test),
    committed before results.

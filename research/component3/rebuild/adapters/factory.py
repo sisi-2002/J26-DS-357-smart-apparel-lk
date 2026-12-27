@@ -31,7 +31,7 @@ HELD_COLUMNS = ("file", "row", "reasons", "line", "machine_no", "machine_type", 
                 "date", "time_stopped", "problem", "downtime_min", "mechanic_late_min")
 OUTPUT_FILES = ("machines.csv", "events.csv", "held_rows.csv", "import_report.md", "import_meta.json")
 UNKNOWN_TYPE = "unknown"
-MISSING_TIME = time(8, 0)  # same placeholder as the simulator's day rounding; never midnight (README)
+MISSING_TIME = time(8, 0)  # same placeholder as the simulator's day rounding (README)
 NO_LINE = "(no line written)"
 
 REASONS = {

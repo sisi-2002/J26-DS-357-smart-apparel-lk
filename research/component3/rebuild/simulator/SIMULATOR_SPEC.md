@@ -186,7 +186,7 @@ runs/<run_id>/
 
 **True risk definition.** For machine i at date t (start of day, before that day's events):
 `p_h_true = 1 − exp(−∫ Σ_m h_m ds)` over the next h days of operating hours, using the
-machine's state at t and the PM events actually realised in (t, t+h], assuming no breakdown
+machine's state at t and the PM events actually realised on days t…t+h−1, assuming no breakdown
 occurs in the window (first-event probability). Computed deterministically from the latent
 state — no Monte Carlo needed. Labels in later phases use **recorded** events; the true risk is
 used only for N2 analysis and simulator checks, never as a model feature.
@@ -330,7 +330,7 @@ These settle points that §1–§8 leave open or get slightly wrong. Values intr
   - A staggered start of U{0..29} working days.
   - An interval of 30 working days counted from the *planned* date.
   - Compliance: 85% on time, 10% delayed by U{1..10} working days, 5% skipped.
-  - Because the schedule is fixed, "PM events actually realised in (t, t+h]" is a
+  - Because the schedule is fixed, "PM events actually realised in the window" is a
     valid assumption for truth.
 - **Missing σ.** PM duration, minor-stop duration and both repair times use
   lognormal σ = 0.5. Waiting σ = ln(30/8)/1.2816 ≈ 1.03, from the given median and
@@ -408,9 +408,10 @@ These settle points that §1–§8 leave open or get slightly wrong. Values intr
 
 ### True risk
 - **Window.** p_h_true for machine i on date t starts at 00:00 of t and covers the days
-  t … t+h−1 (h days). In timestamp terms this is (t, t+h] with t = 00:00 of the date.
-  Phase 4 must use 00:00 landmarks with inclusive (t, t+h] labels, or truth and labels
-  will not line up.
+  t … t+h−1 (h days). In timestamp terms this is [t, t+h) with t = 00:00 of the date.
+  Phase 4 uses 00:00 landmarks and labels on the same days. Features use events strictly
+  before t, so every event falls on exactly one side. (Earlier versions said (t, t+h],
+  which differs only for an event at exactly 00:00.)
 - **Computation.** From the state at the start of day t (before that day's PM), the
   engine's own daily steps are replayed with no breakdowns: the realised (fixed) PM,
   then ΔH from the same hazard function with that day's age and hours, then the day's

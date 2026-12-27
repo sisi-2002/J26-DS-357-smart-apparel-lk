@@ -65,7 +65,8 @@ Ask the factory for three things first. They have no defaults:
   not an install date: rented machines have an unknown age, so `install_date` stays blank.
 - **Machine numbers** must match exactly, apart from spaces at either end. Numbers that differ
   only by case, spaces or punctuation are listed in the report and never merged.
-- **08:00, not midnight,** for a missing time: Phase 4 predicts at 00:00, and an event
-  at exactly 00:00 would count towards the day before.
+- **08:00, not midnight,** for a missing time, as in the simulator's day rounding. Labels and
+  features work on whole days, so only the date matters; 08:00 is a placeholder, not a guess
+  about when the machine stopped.
 - **Weeks with no entries** count every dated row, including held ones, because a held row
   still shows that the page exists.
