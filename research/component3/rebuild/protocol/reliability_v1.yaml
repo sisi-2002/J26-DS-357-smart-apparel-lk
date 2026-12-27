@@ -1,0 +1,111 @@
+# Phase 7a: prediction reliability (N2). Rules and limits, committed before any result is computed.
+# Used under protocol_v1.yaml and candidates_v1.yaml. Any change after a result has been seen needs
+# a new file and a reason. SIMULATED DATA only.
+name: reliability_v1
+protocol: protocol_v1
+candidates: candidates_v1
+declared: 2026-12-27
+
+scope:
+  data: "seed 42, evaluation blocks of F1-F4. No reserved seed. No simulator change."
+  model: shrunk_rate            # selected in Phase 6a, refitted from its saved settings; must reproduce the saved predictions
+  feature_set: breakdown_only
+  labels: "true labels unless stated"
+  already_seen: >
+    Brier, average precision, bias and gap closed per preset (MODEL_COMPARISON.md). So the limits in part D,
+    and the size of the bias that part C corrects, were known when this file was written.
+  later: "The same analysis, unchanged, should be repeated on the reserved seeds in the final evaluation."
+bootstrap: {draws: 2000, seed: 42, cluster: machine, interval: 0.95}
+
+A_ranges:
+  meaning: "a range for the machine's RISK. It does not say whether the machine will break down."
+  model: >
+    rate ~ Gamma(shape = k * type_rate + breakdowns, rate = k + days_observed), per calendar day. Its mean is the
+    shrunk rate. Range ends are its quantiles, passed through the same exposure, stage calibration and
+    combination as the forecast. Exact while every calibration slope is positive, which is checked.
+  not_included: "uncertainty of the type rate and of the calibration, so ranges are slightly too narrow"
+  levels: [0.80, 0.90]
+  k: "the value tuned for Brier in Phase 6a, per fold"
+  rows: "each preset's own evaluation rows, pooled over folds"
+  contains: {tolerance: 0.001}  # needed when the factory is closed all week: the true 7-day risk is exactly 0
+  days_bins: [0, 90, 180, 365, 730]   # 0-90, 91-180, 181-365, 366-730, over 730
+  pass:
+    judged_on: "complete without correction, and factory_like with exact c"
+    overall_within: 0.05        # of the nominal level, for every horizon and both levels
+    every_bin_within: 0.10
+    bin_counts_if: {min_rows: 200, min_machines: 20}
+  alternative:
+    only_if: "the tuned k does not pass"
+    k: "maximum negative-binomial likelihood on the training block, each machine once at its last training row"
+    limits: [10, 100000]        # days; reported when a limit is reached
+    use: "ranges only, with its own calibration; the selected model does not change"
+  may_be_shown_to_users_if: "it passes, and factory_like also passes with c from the 4-week audit"
+  fallback_if_not:
+    app_shows_range: false
+    app_shows_instead:
+      - days observed
+      - recorded breakdowns
+      - "days / (days + k): the share of the forecast rate that comes from the machine's own history"
+    wording: "how much of this estimate is from this machine's own record"
+    never_called: [confidence, reliability]
+
+B_evidence:
+  formula: "logit P(y) = a + b*logit(p) + c*E + d*E*logit(p)"
+  p: "calibrated forecast"
+  E: ["log(1 + days_observed)", "log(1 + recorded breakdowns)"]   # centred; the 1 is needed for rows with zero
+  rows: "evaluation rows pooled over folds, without rows that have 0 days observed or 0 planned working days in the window"
+  errors: "clustered by machine"
+  test: "joint Wald test of c = d = 0"
+  main_family: {preset: factory_like, model: shrunk_rate, labels: recorded, tests: "3 horizons x 2 E", adjustment: holm}
+  secondary: ["other presets", "true labels", "separate intercept per fold"]
+  complete_note: "in complete, days observed is the same for every machine on a date, so it only measures calendar time"
+  effect: >
+    mean over rows of |recalibrated p with E - recalibrated p without E|, with 500 draws of whole machines.
+    It cannot be negative, so chance alone makes it larger than 0.
+  effect_draws: 500
+  verdict:
+    evidence_matters: "adjusted p < 0.05 and effect >= 0.02"
+    no_material_effect: "95th percentile of the effect's draws < 0.02"
+    unclear: "anything else"
+  alpha: 0.05
+  effect_limit: 0.02
+  raw_rate_diagnostic: >
+    breakdowns / days_observed without shrinkage, same exposure and calibration; half a breakdown where none is
+    recorded, because the log-odds would be infinite. Diagnostic only, never a candidate.
+
+C_correction:
+  formula: "p_corrected = 1 - (1 - p)^(1/c), after calibration, for p7, p14 and p30; c = share of breakdowns written down"
+  rows: "common rows of the four presets"
+  presets: [typical, poor, factory_like]
+  exact_c: "logged / all true breakdowns inside the record windows, from 2023-01-01 to the end of the fold's calibration block"
+  audit_weeks: [2, 4, 8]
+  audit_c: "logged / all true breakdowns, whole floor, in the last weeks before the fold's evaluation block starts"
+  no_breakdowns_in_audit: "c = 1, no correction"
+  wrong_c: 0.10                 # exact c plus and minus this, at most 1
+  sweep: {from: 0.30, to: 1.00, step: 0.01}   # one c for all folds
+  unneeded: {preset: complete, c: 0.90}
+  pass:
+    judged_with: "c from the 4-week audit, per preset"
+    brier: "mean over horizons and folds improves, 95% interval below 0"
+    max_abs_bias: 0.02          # mean over folds, at every horizon
+  worse: "95% interval of the Brier change above 0, or a larger mean absolute bias over horizons"
+  audit_size:                   # descriptive, not a pass/fail test
+    repeats: 500
+    who: ["the whole floor", "50 random machines"]
+    when: "random start day; the audit ends before the first evaluation block (2024-07-01)"
+    machines_50: "drawn from machines under record for the whole audit"
+    reported: "share of audits whose c lowers mean Brier according to the sweep; c = 1 changes nothing and is counted apart"
+  limits_of_the_test:
+    - "The simulator misses breakdowns at random within a line, which is what the formula assumes. This is a best case."
+    - "Recorded labels cannot confirm the correction: against them, corrected forecasts look worse."
+    - "People may log better during an audit, so a real audit may overstate c."
+
+D_ranking_vs_probability:
+  comparison: "each preset minus complete, common rows, true labels, mean over horizons and folds, same draws for every metric"
+  metrics: [average_precision, top10_hits, brier, bias]
+  ranking_kept: {average_precision_interval_within: 0.02, top10_hits_interval_within: 0.5}
+  probabilities_damaged: {bias_beyond: 0.02, or: "Brier interval above 0"}
+  wording:
+    both: "ranking survives, probabilities do not"
+    ranking_not_kept: "ranking falls slightly, with the interval; 'ranking falls' if a whole interval is beyond the limit. Never 'ranking survives'."
+  limits_are_fixed: "They stay as written here even if a result narrowly fails."

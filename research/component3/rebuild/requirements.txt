@@ -8,3 +8,4 @@ PyYAML==6.0.4
 # Model comparison (comparison/). scikit-learn: same pin as backend/requirements.txt.
 scikit-learn==1.7.1
 xgboost==3.0.5
+matplotlib==3.11.2
