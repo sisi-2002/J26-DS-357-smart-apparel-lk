@@ -166,10 +166,13 @@ def build_report(out: Path, datasets: Path, prefix: str, protocol: Protocol, gap
 
     # ---- paired comparisons
     learned = [m for m in selection["order"] if m in LEARNED]
-    pairs = [(winner, runner, "winner vs runner-up")]
     simple_vs = (learned[0], "shrunk_rate", "best learned model vs shrunk rate") if winner in SIMPLE else \
                 (winner, "shrunk_rate", "winner vs shrunk rate")
-    if simple_vs[:2] != pairs[0][:2]:
+    pairs = [(winner, runner, "winner vs runner-up")]
+    if set(simple_vs[:2]) == {winner, runner}:
+        pairs = [(winner, runner, f"winner vs runner-up (also {simple_vs[2]})")]
+        simple_vs = pairs[0]
+    else:
         pairs.append(simple_vs)
     if winner != "prevalence":
         pairs.append((winner, "prevalence", "winner vs prevalence"))
@@ -184,7 +187,9 @@ def build_report(out: Path, datasets: Path, prefix: str, protocol: Protocol, gap
     verdict = [f"- **Selected: {NAMES[winner]}**, by the declared rule. Runner-up: {NAMES[runner]}."]
     if len(tied) > 1:
         verdict.append(f"- **It is a tie on Brier.** {len(tied)} models are within {width} of the lowest: "
-                       f"{', '.join(NAMES[m] for m in tied)}. Average precision decided.")
+                       f"{', '.join(NAMES[m] for m in tied)}. Average precision decided"
+                       + (", and the winner also has the lowest Brier." if min(selection["scores"], key=lambda m: selection["scores"][m]["brier"]) == winner
+                          else "; the winner does not have the lowest Brier."))
     else:
         verdict.append(f"- No other model is within {width} of its mean Brier.")
     if winner in SIMPLE:
@@ -195,8 +200,9 @@ def build_report(out: Path, datasets: Path, prefix: str, protocol: Protocol, gap
     word = (f"{NAMES[a]} is better" if learned_ci["high"] < 0 else f"{NAMES[b]} is better") if _clear(learned_ci) else \
         "the interval includes 0, so no clear difference is shown"
     verdict.append(f"- {NAMES[a]} minus {NAMES[b]}, mean Brier: {_ci(learned_ci)}; {word}.")
-    verdict.append(f"- On true labels the selected model closes {_closed(tru[winner].brier.mean(), ref)} of the floor-to-best gap, and the shrunk "
-                   f"rate {_closed(tru['shrunk_rate'].brier.mean(), ref)}. 100% cannot be reached (see the gap section).")
+    other = runner if winner == "shrunk_rate" else "shrunk_rate"
+    verdict.append(f"- On true labels, {NAMES[winner]} closes {_closed(tru[winner].brier.mean(), ref)} of the floor-to-best gap and {NAMES[other]} "
+                   f"{_closed(tru[other].brier.mean(), ref)}. 100% cannot be reached (see the gap section).")
 
     md = ["# Phase 6a: model comparison on the development folds", "",
           "> **SIMULATED DATA** (seed 42, folds F1 to F4). These are not results from a real factory. The final test has not been run "
@@ -299,7 +305,8 @@ def build_report(out: Path, datasets: Path, prefix: str, protocol: Protocol, gap
                          ", ".join(NAMES[m] for m in t if m != order[0]) or "–"))
     md += _table(("Preset", "Feature set", *(NAMES[m] for m in MODELS), "Winner of the cell", "Tied with it"), rows)
     md += ["", "`breakdown_only_nocal` cannot see closures and is also fitted without closure windows. Any difference from `breakdown_only` mixes "
-           "both changes, so it does not measure what the calendar is worth. Under `factory_like`, `full` adds only fault features.", "",
+           "both changes, so it does not measure what the calendar is worth. Under `factory_like`, `full` adds only fault features. The shrunk rate "
+           "uses only breakdown counts, days observed, type and planned working days, so `full` and `breakdown_only` give it the same result.", "",
            "Mean average precision, same rows:", ""]
     md += _table(("Preset", "Feature set", *(NAMES[m] for m in MODELS)),
                  [(p, s, *(f"{pick(preset=p, feature_set=s, model=m, scored_on='recorded').average_precision.mean():.4f}" for m in MODELS))
@@ -312,7 +319,9 @@ def build_report(out: Path, datasets: Path, prefix: str, protocol: Protocol, gap
            f"{NAMES[winner]} in every cell, scored on the same {sum(common_n):,} machine-weeks. This is the declared comparison between presets.", "",
            "- **Trained on recorded labels:** the total effect of poor records.",
            "- **Trained on true labels:** the same recorded features, but true labels for training and calibration. "
-           "**IMPOSSIBLE IN A REAL FACTORY.** It separates damage to the features from damage to the labels, and is never used for selection.", ""]
+           "**IMPOSSIBLE IN A REAL FACTORY.** It separates damage to the features from damage to the labels, and is never used for selection.",
+           "- **A negative gap closed** means worse than a constant that knows the true breakdown rate. The column \"mean forecast minus true "
+           "rate\" shows how much of this comes from breakdowns that were never logged.", ""]
     rows = []
     for s in FEATURE_SETS:
         for p in protocol.presets:
@@ -337,6 +346,8 @@ def build_report(out: Path, datasets: Path, prefix: str, protocol: Protocol, gap
            "- One simulated factory (seed 42). The reserved seeds will show how far this carries over.",
            "- Weekly windows overlap, so the number of machines, not rows, is the real sample size.",
            "- The simulator's settings are mostly assumptions, still to be reviewed by the maintenance expert.",
+           "- The simulator gives every machine a lasting hidden quality and a rate that depends on its type. That is close to what the shrunk "
+           "rate assumes, so this data may favour it. Real machines may behave differently.",
            "- Many comparisons are shown. Only the primary cell was used to choose a model type.",
            f"- Files: `metrics.csv` has every score; `manifest.json` has settings, hashes and package versions. Fitting took "
            f"{seconds / 60:.0f} minutes of computing time for the recorded-label models."]
