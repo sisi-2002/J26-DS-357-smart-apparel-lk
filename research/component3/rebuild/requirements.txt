@@ -5,3 +5,6 @@ pydantic==2.13.4
 pytest==8.3.5
 # Simulator config files. Installed in the backend venv but not pinned there.
 PyYAML==6.0.4
+# Model comparison (comparison/). scikit-learn: same pin as backend/requirements.txt.
+scikit-learn==1.7.1
+xgboost==3.0.5

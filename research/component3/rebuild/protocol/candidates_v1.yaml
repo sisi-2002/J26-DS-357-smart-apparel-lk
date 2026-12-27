@@ -1,0 +1,98 @@
+# Candidate models and tuning grids for Phase 6a. Committed before any model is run.
+# Used under protocol_v1.yaml. Any change after a model has been run needs a new file and a reason.
+name: candidates_v1
+protocol: protocol_v1
+declared: 2026-12-27
+
+structure:
+  stages: {7: "days 0-6", 14: "days 7-13, given no breakdown in days 0-6", 30: "days 14-29, given none in days 0-13"}
+  combine: "p7 = h1;  p14 = p7 + (1 - p7) h2;  p30 = p14 + (1 - p14) h3, so p7 <= p14 <= p30"
+  rows: >
+    The stage that ends at day h uses Protocol.block_rows(..., h), without rows whose breakdown came
+    before the stage starts. Every candidate, including the two simple ones, has this structure.
+  secondary_check: >
+    Primary cell only: the four learned models refitted separately for each horizon with the settings
+    tuned for the staged model, each horizon calibrated on its own. Ordering violations are counted.
+
+calibration:
+  how: >
+    Sigmoid on the log-odds of each stage's probability (clipped to 1e-6 .. 1-1e-6), fitted on the
+    calibration block's rows for that stage. Calibrating p7, p14 and p30 directly could break their order.
+
+tuning:
+  inner_validation: "the last two whole quarters of the training block"
+  inner_training: "all earlier training weeks; days t .. t+29 must end before the inner quarter starts"
+  score: "mean Brier of p7, p14 and p30, uncalibrated, same training labels, equal weight per horizon and quarter"
+  exact_tie: "the setting listed first (simplest first)"
+
+# Listed from simplest to most complex. All six can be selected.
+models:
+  prevalence:
+    what: "the training share of positives in each stage; the same for every row. It uses no features and no calendar."
+    grid: [{}]
+  shrunk_rate:
+    what: "each machine's past breakdown rate, shrunk towards its type's average"
+    formula: |
+      Past rate, per CALENDAR day:
+        type_rate = sum(bd_count_all) / sum(days_observed) over the machines of the type,
+                    each at its last training row (all machines together for an unseen type)
+        rate      = (bd_count_all + k * type_rate) / (days_observed + k)
+                    with nothing observed, bd_count_all counts as 0, so rate = type_rate
+      Stage length in calendar days:      D1 = 7,  D2 = 7,  D3 = 16
+      Stage length in planned working days (feature sets with working_days_next_*):
+        W1 = next_7,  W2 = next_14 - next_7,  W3 = next_30 - next_14
+      Working days per calendar day:
+        r = sum(next_7) / (7 * rows) over the training rows. Weekly 7-day windows do not
+        overlap, so r is the average over the training period, closures and Sundays included.
+      Exposure in calendar-equivalent days, the same unit as the rate:
+        E = W / r    where the feature set has the calendar and it is not blank
+        E = D        for breakdown_only_nocal, and for any row whose calendar is blank
+      Stage probability:  h = 1 - exp(-rate * E)
+    approximation: >
+      r is one average for all machines, so a machine whose own short history held an unusual share
+      of closure days is converted slightly wrongly.
+    grid: [{k: 730}, {k: 365}, {k: 180}, {k: 90}, {k: 30}]
+  logistic_regression:
+    preparation: "median fill with missing flags, scaling, one-hot machine type"
+    fixed: {penalty: l2, max_iter: 5000}
+    grid: [{C: 0.001}, {C: 0.01}, {C: 0.1}, {C: 1.0}]
+  random_forest:
+    preparation: "one-hot machine type; missing values handled by the trees"
+    fixed: {n_estimators: 200, max_features: sqrt, max_samples: 0.25}
+    grid: [{min_samples_leaf: 150}, {min_samples_leaf: 50}, {min_samples_leaf: 20}]
+  hist_gradient_boosting:
+    preparation: "one-hot machine type; missing values handled by the trees"
+    fixed: {learning_rate: 0.05, min_samples_leaf: 100, l2_regularization: 5.0, early_stopping: false}
+    grid:
+      - {max_leaf_nodes: 4, max_iter: 50}
+      - {max_leaf_nodes: 4, max_iter: 150}
+      - {max_leaf_nodes: 8, max_iter: 50}
+      - {max_leaf_nodes: 8, max_iter: 150}
+  xgboost:
+    preparation: "one-hot machine type; missing values handled by the trees"
+    fixed: {learning_rate: 0.05, min_child_weight: 20, reg_lambda: 5.0, subsample: 0.8, colsample_bytree: 0.8, tree_method: hist}
+    grid:
+      - {max_depth: 2, n_estimators: 50}
+      - {max_depth: 2, n_estimators: 150}
+      - {max_depth: 3, n_estimators: 50}
+      - {max_depth: 3, n_estimators: 150}
+
+common:
+  random_state: 42
+  threads_per_model: 1       # results must not depend on the number of workers
+  class_weights: none        # weights and resampling distort probabilities
+  blank_columns: "a column that is blank in all training rows of a stage is dropped for that stage"
+
+gap_check:                   # done before any model is fitted
+  best: "Brier of the simulator's true probability on true labels, evaluation blocks"
+  floor: "a constant per horizon: true-label prevalence of the fold's calibration block"
+  rows: "common rows of the four presets"
+  stop_for_review_if:
+    mean_expected_gap_below: 0.005      # equal weight per horizon and fold; five tie widths
+    or: "the machine-clustered 95% interval of the realised gap includes 0"
+  flag_horizon_if_expected_gap_below: 0.002
+  then: "The simulator is never changed because of this result."
+
+bootstrap: {draws: 2000, seed: 42, cluster: machine, interval: 0.95}
+ece: {bins: 10, kind: equal_width}
+top10: "per landmark date; machines with equal scores share the remaining places"
