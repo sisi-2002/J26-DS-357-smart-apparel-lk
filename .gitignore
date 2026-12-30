@@ -1,22 +1,50 @@
 # Python
 __pycache__/
 *.py[cod]
-.venv/
-venv/
-env/
+*.pyc
+*.pyo
+*.egg-info/
+*.egg
 .python-version
 .pytest_cache/
 .ipynb_checkpoints/
 
-# Node / frontend
-node_modules/
-dist/
-.vite/
+# Virtual environments
+.venv/
+.venv*/
+venv/
+env/
 
-# Secrets (keep the template)
+# Environment files (may contain credentials)
 .env
 .env.*
 !.env.example
+
+# Node / frontend
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# IDE / OS
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Storage (uploaded images, generated overlays)
+storage/
 
 # Factory records never enter Git (keep the .gitkeep placeholders)
 /data/*
@@ -35,19 +63,20 @@ research/**/datasets/*
 *.xls
 *.parquet
 
-# Model artifacts
+# Model artifacts / weights (large binaries)
 *.pkl
 *.joblib
 *.pt
+*.pth
 *.h5
 *.onnx
 *.cbm
 *.ubj
 
-# OS / IDE
-.DS_Store
-Thumbs.db
-.idea/
+# Processed datasets (large, machine-specific paths)
+data-preprocessing/fabricDD_processed_*/
+data-preprocessing/training_runs/
+data-preprocessing/.venv*/
 
 # NOTE: research/component2/reports/ is intentionally NOT ignored --
 # figures and markdown reports are assessment evidence.
