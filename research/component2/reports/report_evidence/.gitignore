@@ -1,0 +1,9 @@
+# Generated evidence can contain proprietary aggregate categories or coefficients.
+dataset_profiles/**
+preprocessing/**
+features/**
+elasticnet/**
+evaluation/**
+figures/**
+documentation/generated/**
+__pycache__/
