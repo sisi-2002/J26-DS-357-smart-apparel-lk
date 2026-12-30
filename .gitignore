@@ -1,20 +1,33 @@
 # Python
 __pycache__/
+*.py[cod]
 *.pyc
 *.pyo
 *.egg-info/
 *.egg
+.python-version
+.pytest_cache/
+.ipynb_checkpoints/
 
 # Virtual environments
 .venv/
 .venv*/
 venv/
+env/
 
 # Environment files (may contain credentials)
 .env
+.env.*
 !.env.example
 
-# IDE
+# Node / frontend
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# IDE / OS
 .vscode/
 .idea/
 *.suo
@@ -23,12 +36,7 @@ venv/
 *.sln
 *.sw?
 .DS_Store
-
-# Node
-node_modules/
-dist/
-dist-ssr/
-*.local
+Thumbs.db
 
 # Logs
 logs/
@@ -38,15 +46,37 @@ npm-debug.log*
 # Storage (uploaded images, generated overlays)
 storage/
 
-# Model weights (large binaries)
+# Factory records never enter Git (keep the .gitkeep placeholders)
+/data/*
+!/data/raw/
+!/data/processed/
+!/data/results/
+/data/raw/*
+/data/processed/*
+/data/results/*
+!/data/*/.gitkeep
+research/**/datasets/*
+!research/**/datasets/.gitkeep
+
+# Spreadsheets / columnar data
+*.xlsx
+*.xls
+*.parquet
+
+# Model artifacts / weights (large binaries)
+*.pkl
+*.joblib
 *.pt
 *.pth
+*.h5
 *.onnx
-
-# Pytest
-.pytest_cache/
+*.cbm
+*.ubj
 
 # Processed datasets (large, machine-specific paths)
 data-preprocessing/fabricDD_processed_*/
 data-preprocessing/training_runs/
 data-preprocessing/.venv*/
+
+# NOTE: research/component2/reports/ is intentionally NOT ignored --
+# figures and markdown reports are assessment evidence.
