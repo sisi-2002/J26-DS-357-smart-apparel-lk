@@ -80,3 +80,8 @@ data-preprocessing/.venv*/
 
 # NOTE: research/component2/reports/ is intentionally NOT ignored --
 # figures and markdown reports are assessment evidence.
+*_lock.json
+*_sha256.json
+**/artifacts/
+*.npz
+*.err
